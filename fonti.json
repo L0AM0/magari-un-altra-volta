@@ -62,7 +62,7 @@
  "biglietti": {
   "prezzo": "Non ancora pubblicato per questo film. Le tariffe cambiano per sala, giorno e orario.",
   "dove": [
-   {"nome": "The Space Cinema", "dettaglio": "La scheda del film è già online, senza spettacoli. I biglietti si comprano sul sito e nell'app «The Space Cinema». Il controllo rilegge la scheda ogni 30 minuti e avvisa quando compaiono orari o biglietti.", "link": "https://www.thespacecinema.it/film/magari-un-altra-volta", "letto": "2026-11-26"},
+   {"nome": "The Space Cinema", "dettaglio": "La scheda del film è già online, senza spettacoli. I biglietti si comprano sul sito e nell'app «The Space Cinema». Il 27 novembre il sito ha risposto «accesso negato» (HTTP 403) al controllo che gira su GitHub: riprova ogni 30 minuti, e intanto le notizie sui biglietti arrivano dai giornali.", "link": "https://www.thespacecinema.it/film/magari-un-altra-volta", "letto": "2026-11-26"},
    {"nome": "UCI Cinemas", "dettaglio": "Biglietti sul sito e nell'app «Webtic UCI CINEMAS ITALIA». Il sito mette in sala d'attesa i programmi automatici, quindi il controllo non lo legge: le notizie di UCI arrivano dai giornali.", "link": "https://www.ucicinemas.it/", "letto": "2026-11-26"},
    {"nome": "Gli altri cinema", "dettaglio": "Ogni cinema vende alla sua cassa e sul suo sito. Le pagine dei film di Medusa non vendono biglietti: rimandano a «Trova il cinema più vicino a te».", "link": "https://www.medusa.it/", "letto": "2026-11-26"}
   ]
