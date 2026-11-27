@@ -268,6 +268,10 @@ function disegnaStato() {
   if (minuti > 120) {
     riga.classList.add('fermo');
     testo += ` · più di ${Math.floor(minuti / 60)} ore fa: il controllo potrebbe essere fermo`;
+  } else if (Date.now() > new Date(g.prossimo).getTime() + 10 * 60000) {
+    // GitHub a volte fa partire i giri pianificati in ritardo o li salta: la pagina non promette un orario già passato.
+    riga.classList.add('fermo');
+    testo += ` · il giro delle ${fmtOraBreve.format(new Date(g.prossimo))} è in ritardo`;
   } else {
     riga.classList.remove('fermo');
     testo += ` · il prossimo verso le ${fmtOraBreve.format(new Date(g.prossimo))}`;
