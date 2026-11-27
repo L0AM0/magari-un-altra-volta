@@ -1,4 +1,5 @@
 {
+ "pagine_ferme": [{"nome": "The Space Cinema: scheda del film", "tipo": "segnali", "url": "https://www.thespacecinema.it/film/magari-un-altra-volta", "deve_contenere": "magari un'altra volta", "minimo": 200, "segnali": {"acquista": "biglietti", "bigliett": "biglietti", "prevendit": "biglietti", "orari": "biglietti", "anteprim": "anteprima", "trailer": "trailer", "data di uscita": "conferma"}, "motivo": "il 27 novembre 2026 risponde HTTP 403 ai computer di GitHub e 200 da casa, con le stesse intestazioni: il sito non vuole i programmi automatici da quei computer"}],
  "film": {
   "titolo": "Magari un'altra volta",
   "trio": "Aldo, Giovanni e Giacomo",
@@ -54,7 +55,6 @@
  "pagine": [
   {"nome": "Medusa: notizie", "tipo": "elenco", "url": "https://www.medusa.it/notizia/", "deve_contenere": "medusa", "link_contiene": "/notizia/", "filtro": ["magari", "aldo", "giovanni e giacomo"], "gruppo": "notizia"},
   {"nome": "Medusa: scheda del film", "tipo": "esiste", "url": "https://www.medusa.it/movie/magari-unaltra-volta/", "gruppo": "trailer"},
-  {"nome": "The Space Cinema: scheda del film", "tipo": "segnali", "url": "https://www.thespacecinema.it/film/magari-un-altra-volta", "deve_contenere": "magari un'altra volta", "minimo": 200, "segnali": {"acquista": "biglietti", "bigliett": "biglietti", "prevendit": "biglietti", "orari": "biglietti", "anteprim": "anteprima", "trailer": "trailer", "data di uscita": "conferma"}},
   {"nome": "ComingSoon: scheda del film", "tipo": "campo", "url": "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/", "deve_contenere": "magari un'altra volta", "campo": "data di uscita: (.+?) genere", "gruppo": "data"},
   {"nome": "MYmovies: scheda del film", "tipo": "segnali", "url": "https://www.mymovies.it/film/2027/magari-unaltra-volta/cast/", "deve_contenere": "magari un'altra volta", "segnali": {"anteprim": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti"}},
   {"nome": "Sito del trio", "tipo": "segnali", "url": "https://www.aldogiovanniegiacomo.it/", "deve_contenere": "aldo", "segnali": {"magari un'altra volta": "notizia", "magari un altra volta": "notizia", "saluti in sala": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti", "nei cinema": "notizia", "al cinema": "notizia"}}
@@ -62,7 +62,7 @@
  "biglietti": {
   "prezzo": "Non ancora pubblicato per questo film. Le tariffe cambiano per sala, giorno e orario.",
   "dove": [
-   {"nome": "The Space Cinema", "dettaglio": "La scheda del film è già online, senza spettacoli. I biglietti si comprano sul sito e nell'app «The Space Cinema». Il 27 novembre il sito ha risposto «accesso negato» (HTTP 403) al controllo che gira su GitHub: riprova ogni 30 minuti, e intanto le notizie sui biglietti arrivano dai giornali.", "link": "https://www.thespacecinema.it/film/magari-un-altra-volta", "letto": "2026-11-26"},
+   {"nome": "The Space Cinema", "dettaglio": "La scheda del film è già online, senza spettacoli. I biglietti si comprano sul sito e nell'app «The Space Cinema». Il sito non si lascia leggere dai computer di GitHub (HTTP 403 dal 27 novembre), quindi il controllo non la legge: le notizie sulle prevendite arrivano dai giornali.", "link": "https://www.thespacecinema.it/film/magari-un-altra-volta", "letto": "2026-11-26"},
    {"nome": "UCI Cinemas", "dettaglio": "Biglietti sul sito e nell'app «Webtic UCI CINEMAS ITALIA». Il sito mette in sala d'attesa i programmi automatici, quindi il controllo non lo legge: le notizie di UCI arrivano dai giornali.", "link": "https://www.ucicinemas.it/", "letto": "2026-11-26"},
    {"nome": "Gli altri cinema", "dettaglio": "Ogni cinema vende alla sua cassa e sul suo sito. Le pagine dei film di Medusa non vendono biglietti: rimandano a «Trova il cinema più vicino a te».", "link": "https://www.medusa.it/", "letto": "2026-11-26"}
   ]

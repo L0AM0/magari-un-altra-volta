@@ -6,7 +6,7 @@ La pagina per il telefono: https://l0am0.github.io/magari-un-altra-volta/
 
 ## Come funziona
 
-- Ogni 30 minuti GitHub Actions lancia `controlla.py`. Lo script legge 13 fonti (Google News, Bing News, i canali YouTube di Medusa e del trio, BadTaste, Movieplayer, Cinefilos) e sorveglia 6 pagine (notizie e scheda del film di Medusa, The Space Cinema, ComingSoon, MYmovies, sito del trio).
+- Ogni 30 minuti GitHub Actions lancia `controlla.py`. Lo script legge 13 fonti (Google News, Bing News, i canali YouTube di Medusa e del trio, BadTaste, Movieplayer, Cinefilos) e sorveglia 5 pagine (notizie e scheda del film di Medusa, ComingSoon, MYmovies, sito del trio). The Space Cinema e UCI non si lasciano leggere dai computer di GitHub.
 - Non usa intelligenza artificiale e non installa niente: solo la libreria standard di Python.
 - Notifiche con ntfy: subito per anteprime, incontri, biglietti e cambi di data; le altre notizie in un riepilogo dopo le 20. Il primo giro fa solo da partenza e non manda niente.
 - La memoria sta in `stato/stato.json`, salvata dal workflow. La pagina sta in `docs/` ed è pubblicata su GitHub Pages; i dati (`docs/notizie.json`) li scrive lo script a ogni giro.
