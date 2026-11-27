@@ -1,0 +1,8 @@
+# nascono a ogni giro e la pagina li riceve da GitHub, non dal repository
+docs/notizie.json
+stato/stato-rotto-*.json
+*.tmp
+__pycache__/
+*.pyc
+# impostazioni locali per provare la pagina sul computer
+.claude/

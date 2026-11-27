@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magari un'altra volta · notizie</title>
+<meta name="description" content="Pagina personale e non ufficiale: le notizie pubbliche sul film di Aldo, Giovanni e Giacomo, ognuna con la sua fonte e l'ora.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<meta name="theme-color" content="#9e1f2b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trio film">
+<style>
+:root {
+  --sfondo: #f6f2ec; --carta: #ffffff; --testo: #1c1a17; --tenue: #665d54; --linea: #e3dbd0;
+  --accento: #9e1f2b; --su-accento: #ffffff;
+  --biglietto: #9e1f2b; --su-biglietto: #ffffff;
+  --urgente-sfondo: #fcebec; --urgente-bordo: #e2a9af;
+  --avviso-sfondo: #fff3d4; --avviso-testo: #5e4100;
+  --ok: #2d6a3e; --errore: #b3261e;
+  --c-anteprima: #9e1f2b; --c-biglietti: #8a5a00; --c-data: #1f5fa8; --c-trailer: #6a3fa0;
+  --c-conferma: #2d6a3e; --c-notizia: #665d54; --c-nuova: #9e1f2b;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sfondo: #121110; --carta: #1c1a18; --testo: #f1ece6; --tenue: #a99f95; --linea: #332d29;
+    --accento: #ff8f8f; --su-accento: #1c1a18;
+    --biglietto: #a12a37; --su-biglietto: #fff3f1;
+    --urgente-sfondo: #33181b; --urgente-bordo: #6e2f36;
+    --avviso-sfondo: #342a12; --avviso-testo: #ffd57d;
+    --ok: #8fd3a2; --errore: #ff9a8f;
+    --c-anteprima: #ff8f8f; --c-biglietti: #f2c66d; --c-data: #8cb8f0; --c-trailer: #c6a6f2;
+    --c-conferma: #8fd3a2; --c-notizia: #a99f95; --c-nuova: #ff8f8f;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--sfondo); color: var(--testo);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accento); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; border-radius: 6px; }
+.pagina {
+  max-width: 680px; margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+}
+header { padding-bottom: 18px; }
+.sopra { margin: 0; color: var(--tenue); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+h1 { margin: 2px 0 16px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.1; letter-spacing: -0.01em; }
+.biglietto {
+  display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-items: center;
+  background: var(--biglietto); color: var(--su-biglietto); border-radius: 16px; padding: 16px 18px; position: relative;
+}
+.biglietto::before, .biglietto::after {
+  content: ""; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+  border-radius: 50%; background: var(--sfondo);
+}
+.biglietto::before { left: -9px; } .biglietto::after { right: -9px; }
+.giorni { font-size: 3rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; padding-right: 16px; border-right: 2px dashed currentColor; }
+.giorni-testo { font-size: 1rem; line-height: 1.3; }
+.giorni-testo strong { display: block; font-size: 1.1rem; }
+.fonte-data { margin: 10px 2px 0; color: var(--tenue); font-size: 0.85rem; }
+.avviso { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--avviso-sfondo); color: var(--avviso-testo); font-size: 0.92rem; }
+.stato { display: flex; gap: 8px; align-items: baseline; margin: 14px 2px 0; font-size: 0.88rem; color: var(--tenue); }
+.pallino { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); transform: translateY(1px); }
+.stato.fermo .pallino { background: var(--errore); }
+section { margin-top: 26px; }
+h2 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.25; }
+.vuoto { margin: 0; padding: 14px; border: 1px dashed var(--linea); border-radius: 12px; color: var(--tenue); font-size: 0.95rem; }
+ul.elenco { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.voce { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; }
+.voce.urgente { background: var(--urgente-sfondo); border-color: var(--urgente-bordo); }
+.etichette { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.chip { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--c-notizia); }
+.chip-anteprima { color: var(--c-anteprima); } .chip-biglietti { color: var(--c-biglietti); }
+.chip-data { color: var(--c-data); } .chip-trailer { color: var(--c-trailer); }
+.chip-conferma { color: var(--c-conferma); } .chip-nuova { color: var(--su-accento); background: var(--c-nuova); padding: 0 6px; border-radius: 4px; }
+.titolo { margin: 0; font-weight: 600; line-height: 1.35; }
+.titolo a { color: var(--testo); text-decoration: none; }
+.titolo a:hover { text-decoration: underline; }
+.meta { margin: 4px 0 0; color: var(--tenue); font-size: 0.82rem; }
+.filtri { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.filtri::-webkit-scrollbar { display: none; }
+.filtro {
+  flex: none; font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  background: var(--carta); color: var(--testo); border: 1px solid var(--linea);
+}
+.filtro[aria-pressed="true"] { background: var(--testo); color: var(--sfondo); border-color: var(--testo); }
+.altre { margin-top: 10px; }
+button.piu { font: inherit; font-size: 0.9rem; margin-top: 10px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--linea); background: var(--carta); color: var(--testo); cursor: pointer; }
+dl.dove { margin: 0; display: grid; gap: 10px; }
+dl.dove div { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; }
+dl.dove dt { font-weight: 700; } dl.dove dd { margin: 2px 0 0; font-size: 0.92rem; }
+.prezzo { margin: 10px 2px 0; font-size: 0.92rem; }
+ol.storia { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 0.95rem; }
+ol.storia .meta { margin-top: 2px; }
+details { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 14px; }
+summary { cursor: pointer; font-weight: 600; }
+ul.controlli { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.85rem; }
+ul.controlli li { display: flex; gap: 8px; align-items: baseline; }
+ul.controlli .pallino.no { background: var(--errore); }
+.installa { margin-top: 26px; padding: 14px; border-radius: 12px; background: var(--carta); border: 1px solid var(--linea); font-size: 0.92rem; }
+.installa p { margin: 0; } .installa p + p { margin-top: 6px; }
+footer { margin-top: 30px; color: var(--tenue); font-size: 0.82rem; }
+footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <p class="sopra">Aldo, Giovanni e Giacomo</p>
+    <h1>Magari un'altra volta</h1>
+    <div class="biglietto" id="biglietto" aria-live="polite">
+      <div class="giorni" id="giorni">…</div>
+      <div class="giorni-testo" id="giorni-testo">Leggo le notizie…</div>
+    </div>
+    <p class="fonte-data" id="fonte-data"></p>
+    <div id="altre-date"></div>
+    <p class="stato" id="stato" aria-live="polite"><span class="pallino" aria-hidden="true"></span><span id="stato-testo">Carico…</span></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="t-urgenti">
+      <h2 id="t-urgenti">Da non perdere</h2>
+      <div id="urgenti"></div>
+    </section>
+
+    <section aria-labelledby="t-biglietti">
+      <h2 id="t-biglietti">Biglietti: dove e quanto</h2>
+      <div id="biglietti"></div>
+    </section>
+
+    <section aria-labelledby="t-notizie">
+      <h2 id="t-notizie">Tutte le notizie</h2>
+      <div class="filtri" id="filtri" role="group" aria-label="Filtra le notizie"></div>
+      <div id="notizie"></div>
+    </section>
+
+    <section aria-labelledby="t-storia">
+      <h2 id="t-storia">Che cosa aspettarsi: le anteprime di prima</h2>
+      <div id="storia"></div>
+    </section>
+
+    <section aria-labelledby="t-controlli">
+      <h2 id="t-controlli">Che cosa controlla l'app</h2>
+      <details id="controlli"><summary id="controlli-sommario">Fonti e pagine</summary></details>
+    </section>
+
+    <div class="installa" id="installa" hidden>
+      <p><strong>Per averla sul telefono come un'app.</strong></p>
+      <p>iPhone: in Safari tocca Condividi, poi «Aggiungi alla schermata Home».</p>
+      <p>Android: in Chrome tocca il menu ⋮, poi «Aggiungi a schermata Home».</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Pagina personale e non ufficiale. Raccoglie notizie pubbliche: ogni notizia porta la fonte, il giorno in cui è uscita (con l'ora, quando la fonte la dà) e l'ora in cui l'app l'ha trovata. Non inventa niente: se una cosa non è uscita, qui non c'è.</p>
+    <p>Il controllo gira in rete ogni 30 minuti, anche a computer spento. La pagina si aggiorna da sola ogni 5 minuti.</p>
+  </footer>
+</div>
+
+<script>
+'use strict';
+const NOMI = { anteprima: 'Anteprima o incontro', biglietti: 'Biglietti', data: "Data d'uscita",
+  trailer: 'Trailer e immagini', conferma: 'Conferma della data', notizia: 'Notizia' };
+const FILTRI = [
+  ['tutte', 'Tutte', () => true],
+  ['anteprima', 'Anteprime', n => n.etichette.includes('anteprima')],
+  ['biglietti', 'Biglietti', n => n.etichette.includes('biglietti')],
+  ['data', 'Data', n => n.etichette.includes('data') || n.etichette.includes('conferma')],
+  ['trailer', 'Trailer e immagini', n => n.etichette.includes('trailer')],
+  ['notizia', 'Altre', n => n.etichette.includes('notizia')],
+];
+const PER_PAGINA = 30;
+const fmtOra = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const fmtOraBreve = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
+const fmtGiorno = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'long', year: 'numeric' });
+const fmtGiornoBreve = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short', year: 'numeric' });
+let filtro = 'tutte';
+try { filtro = localStorage.getItem('filtro-film') || 'tutte'; } catch (e) { /* senza memoria del browser si parte da Tutte */ }
+let quante = PER_PAGINA;
+let dati = null;
+let ultimoCarico = 0;
+
+function h(tag, props, ...figli) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') e.className = v; else e.setAttribute(k, v);
+  }
+  for (const f of figli.flat()) {
+    if (f === null || f === undefined || f === false) continue;
+    e.append(f instanceof Node ? f : document.createTextNode(String(f)));
+  }
+  return e;
+}
+function sicuro(url) {
+  try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null; }
+  catch (e) { return null; }
+}
+function ora(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : fmtOra.format(d); }
+function giornoBreve(iso) { const d = new Date(iso); return isNaN(d) ? '' : fmtGiornoBreve.format(d); }
+function giorno(isoData) {
+  const [y, m, d] = isoData.split('-').map(Number);
+  return fmtGiorno.format(new Date(Date.UTC(y, m - 1, d, 12)));
+}
+function giorniA(isoData) {
+  const oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const [y, m, d] = isoData.split('-').map(Number);
+  const [yo, mo, go] = oggi.split('-').map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(yo, mo - 1, go)) / 86400000);
+}
+function collegamento(testo, url) {
+  const link = sicuro(url);
+  return link ? h('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, testo) : h('span', null, testo);
+}
+function voce(n) {
+  const meta = [n.testata || n.fonte];
+  // quando la fonte dà solo il giorno (Google News mette a tutti le 07:00 GMT) l'ora non si scrive
+  if (n.data) meta.push('pubblicata ' + (n.solo_giorno ? giornoBreve(n.data) : ora(n.data)));
+  meta.push('trovata ' + ora(n.trovata));
+  const chip = n.etichette.filter(g => g !== 'notizia').map(g => h('span', { class: 'chip chip-' + g }, NOMI[g] || g));
+  if (n.nuova) chip.push(h('span', { class: 'chip chip-nuova' }, 'nuova'));
+  return h('li', { class: 'voce' + (n.urgente ? ' urgente' : '') },
+    chip.length ? h('div', { class: 'etichette' }, chip) : null,
+    h('p', { class: 'titolo' }, collegamento(n.titolo, n.link)),
+    h('p', { class: 'meta' }, meta.join(' · ')));
+}
+
+function disegnaUscita() {
+  const u = dati.uscita;
+  const g = giorniA(u.data);
+  const numero = document.getElementById('giorni');
+  const testo = document.getElementById('giorni-testo');
+  numero.textContent = g > 0 ? String(g) : (g === 0 ? 'Oggi' : '✓');
+  testo.replaceChildren(
+    h('strong', null, g > 1 ? "giorni all'uscita" : g === 1 ? "giorno all'uscita" : g === 0 ? 'esce oggi' : 'è in sala'),
+    (g >= 0 ? 'In sala dal ' : 'In sala dal ') + giorno(u.data));
+  const fonte = u.fonte_nota;
+  const parti = ['Data nota da ', collegamento(fonte.testata, fonte.link), ', ' + giorno(fonte.data)];
+  if (u.citazioni) parti.push(u.citazioni === 1 ? " · citata in 1 notizia trovata dall'app"
+    : ` · citata in ${u.citazioni} notizie trovate dall'app`);
+  document.getElementById('fonte-data').replaceChildren(...parti);
+  const box = document.getElementById('altre-date');
+  box.replaceChildren();
+  if (u.cambiata) {
+    box.append(h('p', { class: 'avviso' }, `Le notizie degli ultimi 14 giorni citano un'altra data: il conto alla rovescia segue ${giorno(u.data)}. Prima era ${giorno(u.nota)}.`));
+  }
+  if (u.altre && u.altre.length) {
+    box.append(h('p', { class: 'avviso' }, 'Altre date citate: ',
+      u.altre.map((a, i) => [i ? '; ' : '', giorno(a.data) + ` (${a.citazioni}, l'ultima: `,
+        a.esempio ? collegamento(a.esempio.testata || 'fonte', a.esempio.link) : 'fonte', ')']),
+      '. Controlla le fonti prima di fidarti.'));
+  }
+}
+
+function disegnaStato() {
+  const g = dati.giro;
+  const minuti = (Date.now() - new Date(g.quando).getTime()) / 60000;
+  const riga = document.getElementById('stato');
+  let testo = `Ultimo controllo ${ora(g.quando)}`;
+  if (minuti > 120) {
+    riga.classList.add('fermo');
+    testo += ` · più di ${Math.floor(minuti / 60)} ore fa: il controllo potrebbe essere fermo`;
+  } else {
+    riga.classList.remove('fermo');
+    testo += ` · il prossimo verso le ${fmtOraBreve.format(new Date(g.prossimo))}`;
+  }
+  testo += ` · fonti lette ${g.feed_ok} su ${g.feed_tot}, pagine ${g.pagine_ok} su ${g.pagine_tot}`;
+  if (!g.notifiche_attive) testo += ' · notifiche sul telefono non ancora accese';
+  document.getElementById('stato-testo').textContent = testo;
+}
+
+function disegnaUrgenti() {
+  const box = document.getElementById('urgenti');
+  box.replaceChildren(dati.urgenti.length
+    ? h('ul', { class: 'elenco' }, dati.urgenti.map(voce))
+    : h('p', { class: 'vuoto' }, 'Per ora nessuna anteprima, incontro, prevendita o cambio di data. Quando esce, compare qui e arriva subito sul telefono.'));
+}
+
+function disegnaBiglietti() {
+  const box = document.getElementById('biglietti');
+  const notizie = dati.notizie.filter(n => n.etichette.includes('biglietti'));
+  const b = dati.biglietti || {};
+  box.replaceChildren(
+    notizie.length ? h('ul', { class: 'elenco' }, notizie.slice(0, 5).map(voce))
+      : h('p', { class: 'vuoto' }, 'Nessuna notizia di prevendite fino all\'ultimo controllo.'),
+    (b.dove || []).length ? h('dl', { class: 'dove', style: 'margin-top:10px' }, b.dove.map(d =>
+      h('div', null, h('dt', null, collegamento(d.nome, d.link)),
+        h('dd', null, d.dettaglio, d.letto ? h('span', { class: 'meta' }, ' Letto il ' + giorno(d.letto) + '.') : null)))) : null,
+    b.prezzo ? h('p', { class: 'prezzo' }, h('strong', null, 'Prezzo: '), b.prezzo) : null);
+}
+
+function disegnaFiltri() {
+  const box = document.getElementById('filtri');
+  box.replaceChildren(...FILTRI.map(([chiave, nome, prova]) => {
+    const pulsante = h('button', { type: 'button', class: 'filtro', 'aria-pressed': String(filtro === chiave) },
+      `${nome} ${dati.notizie.filter(prova).length}`);
+    pulsante.addEventListener('click', () => {
+      filtro = chiave; quante = PER_PAGINA;
+      try { localStorage.setItem('filtro-film', chiave); } catch (e) { /* niente */ }
+      disegnaFiltri(); disegnaNotizie();
+    });
+    return pulsante;
+  }));
+}
+
+function disegnaNotizie() {
+  const prova = (FILTRI.find(f => f[0] === filtro) || FILTRI[0])[2];
+  const lista = dati.notizie.filter(prova);
+  const box = document.getElementById('notizie');
+  if (!lista.length) { box.replaceChildren(h('p', { class: 'vuoto' }, 'Nessuna notizia di questo tipo per ora.')); return; }
+  const parti = [h('ul', { class: 'elenco' }, lista.slice(0, quante).map(voce))];
+  if (lista.length > quante) {
+    const piu = h('button', { type: 'button', class: 'piu' }, `Mostra altre ${Math.min(PER_PAGINA, lista.length - quante)}`);
+    piu.addEventListener('click', () => { quante += PER_PAGINA; disegnaNotizie(); });
+    parti.push(piu);
+  }
+  box.replaceChildren(...parti);
+}
+
+function disegnaStoria() {
+  document.getElementById('storia').replaceChildren(h('ol', { class: 'storia' }, (dati.storia || []).map(s =>
+    h('li', null, s.testo, h('p', { class: 'meta' }, 'Fonte: ', s.link ? collegamento(s.fonte, s.link) : s.fonte)))));
+}
+
+function disegnaControlli() {
+  const c = dati.controlli;
+  const tutti = [...c.feed, ...c.pagine];
+  const ok = tutti.filter(x => x.ok).length;
+  document.getElementById('controlli-sommario').textContent = `${tutti.length} fonti e pagine, ${ok} lette all'ultimo controllo`;
+  const box = document.getElementById('controlli');
+  box.querySelectorAll('ul').forEach(u => u.remove());
+  box.append(h('ul', { class: 'controlli' }, tutti.map(x =>
+    h('li', null, h('span', { class: 'pallino' + (x.ok ? '' : ' no'), 'aria-hidden': 'true' }),
+      h('span', null, x.url ? collegamento(x.nome, x.url) : x.nome,
+        x.ok ? (x.voci !== undefined ? ` · ${x.pertinenti} notizie utili su ${x.voci}` : (x.nota ? ' · ' + x.nota : ''))
+          : ' · non letta: ' + (x.nota || 'errore'))))));
+}
+
+function disegna() {
+  disegnaUscita(); disegnaStato(); disegnaUrgenti(); disegnaBiglietti();
+  disegnaFiltri(); disegnaNotizie(); disegnaStoria(); disegnaControlli();
+}
+
+async function carica() {
+  ultimoCarico = Date.now();
+  try {
+    const r = await fetch('notizie.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    dati = await r.json();
+    disegna();
+  } catch (e) {
+    const testo = document.getElementById('stato-testo');
+    document.getElementById('stato').classList.add('fermo');
+    testo.textContent = dati ? `Non riesco ad aggiornare (${e.message}): restano le notizie di prima. Riprovo fra 5 minuti.`
+      : `Non riesco a leggere le notizie (${e.message}). Riprovo fra un minuto.`;
+    if (!dati) setTimeout(carica, 60000);
+  }
+}
+
+const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+document.getElementById('installa').hidden = standalone;
+carica();
+setInterval(carica, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && Date.now() - ultimoCarico > 2 * 60 * 1000) carica();
+});
+</script>
+</body>
+</html>

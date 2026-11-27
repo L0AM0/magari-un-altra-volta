@@ -1,0 +1,76 @@
+{
+ "film": {
+  "titolo": "Magari un'altra volta",
+  "trio": "Aldo, Giovanni e Giacomo",
+  "regia": "Tobia Passigato",
+  "distribuzione": "Medusa Film",
+  "uscita_nota": "2027-01-28",
+  "fonte_uscita": {
+   "testata": "Sky TG24",
+   "data": "2026-07-02",
+   "link": "https://tg24.sky.it/spettacolo/cinema/video/2026/07/02/aldo-giovanni-giacomo-film-magari-un-altra-volta-1109138"
+  }
+ },
+ "notifiche": {
+  "tutto_subito": false,
+  "ora_riepilogo": 20,
+  "massimo_per_giro": 4
+ },
+ "regole": {
+  "data_minima": "2026-05-01",
+  "titolo": ["magari un'altra volta", "magari un altra volta", "magari unaltra volta"],
+  "contesto": ["aldo", "giovanni e giacomo", "trio", "medusa", "passigato", "film", "cinema", "sala", "trailer", "teaser", "poster", "locandina", "uscita", "set", "riprese", "commedia", "cast", "anteprim", "bigliett", "prevendit"],
+  "trio": ["aldo", "giovanni", "giacomo"],
+  "parole_film": ["nuovo film", "anteprim", "saluti in sala", "in sala dal", "al cinema dal", "nelle sale dal", "medusa", "passigato", "riprese", "sul set", "prevendit", "bigliett", "magari un"],
+  "escludi_senza_titolo": ["stasera in tv", "in tv stasera", "film in tv", "in onda", "palinsesto", "canale 5", "italia 1", "rete 4", "tv8", "rai 1", "rai 2", "rai 3", "rai movie", "netflix", "prime video", "sky cinema"],
+  "gruppi": {
+   "anteprima": ["anteprim", "saluti in sala", "saluto in sala", "salutano il pubblico", "saluteranno", "incontra il pubblico", "incontrano il pubblico", "incontreranno il pubblico", "incontro con il pubblico", "incontro con il cast", "con il cast in sala", "cast in sala", "in sala con", "in persona", "tour nei cinema", "tour nelle sale", "tour promozionale", "red carpet", "premiere", "prima nazionale", "prima assoluta", "evento speciale", "ospiti in sala", "gratis al cinema", "registrazione gratuita", "posti limitati"],
+   "biglietti": ["bigliett", "prevendit", "in vendita", "acquista", "sold out", "esaurit", "prenota il", "posti disponibili"],
+   "data": ["rinvi", "slitt", "posticip", "anticipa l'uscita", "uscita anticipata", "anticipata al", "anticipato al", "nuova data", "cambia data", "cambio di data", "uscita spostata", "spostata al", "spostato al"],
+   "trailer": ["trailer", "teaser", "locandina", "poster", "prime immagini", "primo sguardo", "first look", "clip"]
+  },
+  "anteprima_forte": ["anteprime", "anteprima nazionale", "anteprima con", "anteprima alla presenza", "saluti in sala", "saluteranno", "incontrano il pubblico", "incontra il pubblico", "incontro con il pubblico", "in persona", "red carpet", "premiere", "prima nazionale", "gratis al cinema", "registrazione gratuita"],
+  "urgenti": ["anteprima", "biglietti", "data"],
+  "pagine_scheda": [
+   {"testata": "MYmovies", "titolo": "Trailer Magari un'altra volta", "motivo": "pagina fissa dell'archivio: il 27 novembre 2026 non ha nessun trailer del film, solo quelli di altri film a lato"},
+   {"testata": "MYmovies", "titolo": "Cast completo del film Magari un'altra volta", "motivo": "pagina fissa dell'archivio con l'elenco del cast, non una notizia"}
+  ]
+ },
+ "feed": [
+  {"nome": "Google News: il titolo", "etichetta": "Google News", "tipo": "google", "q": "\"Magari un'altra volta\""},
+  {"nome": "Google News: titolo e trio", "etichetta": "Google News", "tipo": "google", "q": "\"Magari un'altra volta\" Aldo Giovanni Giacomo"},
+  {"nome": "Google News: il trio e il film", "etichetta": "Google News", "tipo": "google", "q": "\"Aldo Giovanni e Giacomo\" nuovo film"},
+  {"nome": "Google News: anteprime e incontri", "etichetta": "Google News", "tipo": "google", "q": "Aldo Giovanni Giacomo anteprima OR \"saluti in sala\" OR \"incontrano il pubblico\""},
+  {"nome": "Google News: biglietti", "etichetta": "Google News", "tipo": "google", "q": "Aldo Giovanni Giacomo biglietti OR prevendita"},
+  {"nome": "Google News: il regista", "etichetta": "Google News", "tipo": "google", "q": "\"Tobia Passigato\""},
+  {"nome": "Bing News: titolo e trio", "etichetta": "Bing News", "tipo": "bing", "q": "\"Magari un'altra volta\" Aldo Giovanni Giacomo"},
+  {"nome": "Bing News: anteprime", "etichetta": "Bing News", "tipo": "bing", "q": "\"Aldo Giovanni e Giacomo\" anteprima"},
+  {"nome": "YouTube: Medusa Film", "etichetta": "YouTube Medusa Film", "tipo": "youtube", "channel_id": "UCuDqeGdhlLCmPLWAeZriz9w", "solo_titolo": true},
+  {"nome": "YouTube: Aldo Giovanni e Giacomo", "etichetta": "YouTube del trio", "tipo": "youtube", "channel_id": "UCH_UdXZzIQpqGm-zUC4U8lg", "solo_titolo": true, "parole_extra": ["trailer", "teaser", "nuovo film", "al cinema", "nelle sale", "in sala"]},
+  {"nome": "BadTaste", "etichetta": "BadTaste", "tipo": "rss", "url": "https://www.badtaste.it/feed"},
+  {"nome": "Movieplayer", "etichetta": "Movieplayer", "tipo": "rss", "url": "https://movieplayer.it/feed/"},
+  {"nome": "Cinefilos", "etichetta": "Cinefilos", "tipo": "rss", "url": "https://www.cinefilos.it/feed"}
+ ],
+ "pagine": [
+  {"nome": "Medusa: notizie", "tipo": "elenco", "url": "https://www.medusa.it/notizia/", "deve_contenere": "medusa", "link_contiene": "/notizia/", "filtro": ["magari", "aldo", "giovanni e giacomo"], "gruppo": "notizia"},
+  {"nome": "Medusa: scheda del film", "tipo": "esiste", "url": "https://www.medusa.it/movie/magari-unaltra-volta/", "gruppo": "trailer"},
+  {"nome": "The Space Cinema: scheda del film", "tipo": "segnali", "url": "https://www.thespacecinema.it/film/magari-un-altra-volta", "deve_contenere": "magari un'altra volta", "minimo": 200, "segnali": {"acquista": "biglietti", "bigliett": "biglietti", "prevendit": "biglietti", "orari": "biglietti", "anteprim": "anteprima", "trailer": "trailer", "data di uscita": "conferma"}},
+  {"nome": "ComingSoon: scheda del film", "tipo": "campo", "url": "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/", "deve_contenere": "magari un'altra volta", "campo": "data di uscita: (.+?) genere", "gruppo": "data"},
+  {"nome": "MYmovies: scheda del film", "tipo": "segnali", "url": "https://www.mymovies.it/film/2027/magari-unaltra-volta/cast/", "deve_contenere": "magari un'altra volta", "segnali": {"anteprim": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti"}},
+  {"nome": "Sito del trio", "tipo": "segnali", "url": "https://www.aldogiovanniegiacomo.it/", "deve_contenere": "aldo", "segnali": {"magari un'altra volta": "notizia", "magari un altra volta": "notizia", "saluti in sala": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti", "nei cinema": "notizia", "al cinema": "notizia"}}
+ ],
+ "biglietti": {
+  "prezzo": "Non ancora pubblicato per questo film. Le tariffe cambiano per sala, giorno e orario.",
+  "dove": [
+   {"nome": "The Space Cinema", "dettaglio": "La scheda del film è già online, senza spettacoli. I biglietti si comprano sul sito e nell'app «The Space Cinema». Il controllo rilegge la scheda ogni 30 minuti e avvisa quando compaiono orari o biglietti.", "link": "https://www.thespacecinema.it/film/magari-un-altra-volta", "letto": "2026-11-26"},
+   {"nome": "UCI Cinemas", "dettaglio": "Biglietti sul sito e nell'app «Webtic UCI CINEMAS ITALIA». Il sito mette in sala d'attesa i programmi automatici, quindi il controllo non lo legge: le notizie di UCI arrivano dai giornali.", "link": "https://www.ucicinemas.it/", "letto": "2026-11-26"},
+   {"nome": "Gli altri cinema", "dettaglio": "Ogni cinema vende alla sua cassa e sul suo sito. Le pagine dei film di Medusa non vendono biglietti: rimandano a «Trova il cinema più vicino a te».", "link": "https://www.medusa.it/", "letto": "2026-11-26"}
+  ]
+ },
+ "storia": [
+  {"testo": "Nel 2026 Medusa annuncia gli incontri con il cast in una notizia intitolata «saluti in sala con il cast», con città, cinema e orari. Per «La notte delle fragole» gli incontri erano dal 26 al 29 novembre, nei giorni dell'uscita. La notizia non dice come si prenotano i posti.", "fonte": "Medusa Film, notizia letta il 26 novembre 2026", "link": "https://www.medusa.it/notizia/la-notte-delle-fragole-saluti-in-sala-con-il-cast/"},
+  {"testo": "«Odio l'estate» (in sala dal 30 gennaio 2020): anteprime gratuite per il pubblico il 27 e il 28 gennaio in 9 sale, con registrazione su un sito apposito, annunciate il 22 gennaio, otto giorni prima dell'uscita. L'articolo non dice che il trio fosse in sala.", "fonte": "Cinefilos.it, 22 gennaio 2020", "link": "https://www.cinefilos.it/cinema-news/2020/odio-lestate-gratis-al-cinema-423085"},
+  {"testo": "«Odio l'estate»: il trio era presente il 29 gennaio 2020 a un'anteprima su invito per i clienti di una banca, non in vendita.", "fonte": "Sanfelice 1893 Banca Popolare", "link": "https://www.sanfelice1893.it/news-eventi/sanfelice-1893-ha-presentato-anteprima-il-nuovo-film-di-aldo-giovanni-e-giacomo-odio"},
+  {"testo": "«Il grande giorno» (in sala dal 22 dicembre 2022) e «Il ricco, il povero e il maggiordomo» (2014): nessun incontro del trio in sala trovato. Un incontro con il pubblico può arrivare, ma non è sicuro.", "fonte": "ricerca del 26 novembre 2026", "link": ""}
+ ]
+}
