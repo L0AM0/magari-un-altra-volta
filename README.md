@@ -2,7 +2,7 @@
 
 Pagina personale e non ufficiale. Segue solo il film di Aldo, Giovanni e Giacomo (Medusa Film, in sala dal 28 gennaio 2027 secondo le notizie di luglio 2026): data d'uscita, trailer, anteprime e incontri con il trio, biglietti. Ogni notizia porta la fonte, il giorno in cui è uscita (con l'ora, quando la fonte la dà) e l'ora in cui l'app l'ha trovata.
 
-Al 27 novembre 2026 la pianificazione ogni 30 minuti e la pagina su GitHub Pages non sono ancora accese.
+La pagina per il telefono: https://l0am0.github.io/magari-un-altra-volta/
 
 ## Come funziona
 
@@ -18,7 +18,7 @@ Al 27 novembre 2026 la pianificazione ogni 30 minuti e la pagina su GitHub Pages
 | `controlla.py` | lo script del controllo |
 | `fonti.json` | fonti, pagine sorvegliate, parole delle regole, biglietti, anteprime dei film passati |
 | `docs/index.html` | la pagina da aprire dal telefono |
-| `.github/workflows/controlla.yml` | la pianificazione ogni 30 minuti (si carica quando si accende) |
+| `.github/workflows/controlla.yml` | la pianificazione ogni 30 minuti |
 | `prove/prova_giro.py` | prova senza rete delle regole e delle notifiche |
 | `strumenti/icone.py` | disegna le icone (serve Pillow, una volta sola) |
 

@@ -1,0 +1,125 @@
+# Ogni 30 minuti: legge le fonti, manda le notifiche, salva la memoria e pubblica la pagina.
+# Gira sui computer di GitHub, non su quello di casa. I minuti 7 e 37 evitano l'inizio dell'ora,
+# quando GitHub è più carico e ritarda i giri.
+name: Notizie del film
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      prova_notifica:
+        description: "Manda solo la notifica di prova"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # salvare la memoria (stato/stato.json)
+  pages: write      # pubblicare la pagina
+  id-token: write   # richiesto da GitHub Pages
+  actions: write    # tenere accesa la pianificazione
+
+concurrency:
+  group: notizie-del-film
+  cancel-in-progress: false
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblica.outputs.page_url }}
+    env:
+      PROVA: ${{ inputs.prova_notifica && 'si' || 'no' }}
+    steps:
+      - name: Prende il codice e la memoria
+        uses: actions/checkout@v7
+
+      - name: Legge l'indirizzo della pagina
+        id: pagine
+        uses: actions/configure-pages@v6
+
+      - name: Manda la notifica di prova
+        if: env.PROVA == 'si'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PAGINA_URL: ${{ steps.pagine.outputs.base_url }}/
+        run: python3 controlla.py --prova-notifica
+
+      - name: Controlla fonti e pagine
+        if: env.PROVA != 'si'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PAGINA_URL: ${{ steps.pagine.outputs.base_url }}/
+        run: python3 controlla.py
+
+      # In un repository pubblico GitHub spegne la pianificazione dopo 60 giorni senza attività.
+      # Due difese: la memoria si salva almeno una volta al giorno, e alle 6 la pianificazione
+      # viene confermata. Nessuna delle due è garantita dalla documentazione di GitHub.
+      - name: Tiene accesa la pianificazione
+        if: env.PROVA != 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(TZ=Europe/Rome date +%H)" = "06" ]; then
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/controlla.yml/enable"
+            echo "pianificazione confermata"
+          fi
+
+      - name: Salva la memoria
+        if: env.PROVA != 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stato/stato.json
+          if git diff --cached --quiet; then
+            echo "memoria uguale: niente commit"
+          else
+            git commit --quiet -m "Memoria del controllo, $(TZ=Europe/Rome date '+%d/%m/%Y %H:%M')"
+            git pull --rebase --quiet
+            git push --quiet
+          fi
+
+      - name: Prepara la pagina
+        if: env.PROVA != 'si'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - name: Pubblica la pagina
+        if: env.PROVA != 'si'
+        id: pubblica
+        uses: actions/deploy-pages@v5
+
+      # Un solo avviso quando un giro va male dopo uno andato bene: i giri rotti dopo non suonano.
+      - name: Avvisa sul telefono se il controllo si rompe
+        if: failure() && env.PROVA != 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PAGINA_URL: ${{ steps.pagine.outputs.base_url }}/
+        run: |
+          prima=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow controlla.yml --limit 2 \
+                  --json conclusion --jq '.[1].conclusion' || true)
+          if [ "$prima" != "success" ] || [ -z "$NTFY_TOPIC" ]; then
+            echo "nessun avviso: il giro prima era già rotto, o manca l'argomento ntfy"
+            exit 0
+          fi
+          python3 - <<'FINE'
+          import json, os, urllib.request
+          pacchetto = {
+              "topic": os.environ["NTFY_TOPIC"],
+              "title": "Il controllo del film si è fermato",
+              "message": "L'ultimo giro è finito con un errore. GitHub manda un'email con i dettagli. "
+                         "La pagina tiene le notizie di prima.",
+              "priority": 4,
+              "tags": ["warning"],
+          }
+          if os.environ.get("PAGINA_URL", "").startswith("https://"):
+              pacchetto["click"] = os.environ["PAGINA_URL"]
+          richiesta = urllib.request.Request("https://ntfy.sh/", data=json.dumps(pacchetto).encode(),
+                                             headers={"Content-Type": "application/json"})
+          urllib.request.urlopen(richiesta, timeout=20)
+          FINE
