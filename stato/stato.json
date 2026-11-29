@@ -48,7 +48,8 @@
   "96c1fa1b2ab1ae9a": "2026-11-27",
   "d75a06e2961c78a3": "2026-11-27",
   "ffd658a5ea83ff7c": "2026-11-27",
-  "f4562afd2da2245a": "2026-11-27"
+  "f4562afd2da2245a": "2026-11-27",
+  "2f0ff18d851f7f01": "2026-11-29"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -99,7 +100,8 @@
   "\"magari un'altra volta\": aldo, giovanni e giacomo svelano nuovo film · video": "2026-11-27",
   "aldo giovanni e giacomo tornano al cinema con una commedia ambientata fra le televendite degli anni ottanta e novanta, diretta da tobia pass": "2026-11-27",
   "ecco aldo, giovanni e giacomo sul set del loro nuovo film magari un'altra volta (video)": "2026-11-27",
-  "e online la pagina «medusa: scheda del film»": "2026-11-27"
+  "e online la pagina «medusa: scheda del film»": "2026-11-27",
+  "aldo, giovanni e giacomo, prime foto di magari un'altra volta, in sala dal 28 gennaio 2027": "2026-11-29"
  },
  "notizie": [
   {
@@ -474,6 +476,25 @@
    "urgente": false,
    "date_uscita": [],
    "partenza": true
+  },
+  {
+   "id": "2f0ff18d851f7f01",
+   "titolo": "Aldo, Giovanni e Giacomo, prime foto di Magari un'altra volta, in sala dal 28 gennaio 2027",
+   "link": "https://tg24.sky.it/spettacolo/cinema/video/2026/07/02/aldo-giovanni-giacomo-film-magari-un-altra-volta-1109138",
+   "testata": "Sky",
+   "fonte": "Bing News",
+   "data": "2026-07-02T10:50:00+02:00",
+   "solo_giorno": false,
+   "trovata": "2026-11-29T19:12:36+01:00",
+   "ts": 1782982200,
+   "etichette": [
+    "trailer",
+    "conferma"
+   ],
+   "urgente": false,
+   "date_uscita": [
+    "2027-01-28"
+   ]
   },
   {
    "id": "dda2ebdeb604fd0b",
@@ -957,7 +978,7 @@
    "letta": true
   },
   "https://www.medusa.it/movie/magari-unaltra-volta/": {
-   "esiste": false,
+   "esiste": true,
    "letta": true
   },
   "https://www.thespacecinema.it/film/magari-un-altra-volta": {},
