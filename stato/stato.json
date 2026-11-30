@@ -978,7 +978,7 @@
    "letta": true
   },
   "https://www.medusa.it/movie/magari-unaltra-volta/": {
-   "esiste": false,
+   "esiste": true,
    "letta": true
   },
   "https://www.thespacecinema.it/film/magari-un-altra-volta": {},
