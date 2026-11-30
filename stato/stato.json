@@ -978,7 +978,7 @@
    "letta": true
   },
   "https://www.medusa.it/movie/magari-unaltra-volta/": {
-   "esiste": true,
+   "esiste": false,
    "letta": true
   },
   "https://www.thespacecinema.it/film/magari-un-altra-volta": {},
@@ -1002,7 +1002,7 @@
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
  "da_mandare": [],
- "battito": "2026-11-29",
+ "battito": "2026-11-30",
  "versione": 1,
  "ultimo_riepilogo": "2026-11-27"
 }
