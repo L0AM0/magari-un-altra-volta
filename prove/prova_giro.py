@@ -113,6 +113,7 @@ controlla_che(any(t.startswith("Anteprima") for t in titoli)
               and any(t.startswith("Riepilogo del giorno: 2 notizie") for t in titoli),
               "una notifica subito per l'anteprima e un riepilogo con le altre due")
 controlla_che(mandate and mandate[0].get("priority") == 5, "l'anteprima ha la priorità massima")
+controlla_che(c.PRIORITA["biglietti"] == 5, "la prevendita dei biglietti ha la priorità massima, come chiesto il 29 novembre")
 controlla_che(all(len(json.dumps(p, ensure_ascii=False).encode()) < 4096 for p in mandate),
               "ogni notifica sta sotto i 4.096 byte di ntfy")
 mandate.clear()

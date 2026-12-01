@@ -80,7 +80,7 @@ NOMI_GRUPPI = {
 }
 EMOJI = {"anteprima": "rotating_light", "biglietti": "ticket", "data": "calendar",
          "trailer": "clapper", "conferma": "calendar", "notizia": "newspaper"}
-PRIORITA = {"anteprima": 5, "biglietti": 4, "data": 4}
+PRIORITA = {"anteprima": 5, "biglietti": 5, "data": 4}
 
 
 # ---------------------------------------------------------------- piccoli attrezzi
