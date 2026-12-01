@@ -6,164 +6,402 @@
 <title>Magari un'altra volta · notizie</title>
 <meta name="description" content="Pagina personale e non ufficiale: le notizie pubbliche sul film di Aldo, Giovanni e Giacomo, ognuna con la sua fonte e l'ora.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icona-192.png">
 <link rel="apple-touch-icon" href="icona-180.png">
-<meta name="theme-color" content="#9e1f2b" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#8e1b2a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#5e1420" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trio film">
 <style>
+/* Ogni colore ha un ruolo: il velluto dell'icona, la carta del biglietto, il timbro, lo schermo. */
 :root {
-  --sfondo: #f6f2ec; --carta: #ffffff; --testo: #1c1a17; --tenue: #665d54; --linea: #e3dbd0;
-  --accento: #9e1f2b; --su-accento: #ffffff;
-  --biglietto: #9e1f2b; --su-biglietto: #ffffff;
-  --urgente-sfondo: #fcebec; --urgente-bordo: #e2a9af;
-  --avviso-sfondo: #fff3d4; --avviso-testo: #5e4100;
-  --ok: #2d6a3e; --errore: #b3261e;
-  --c-anteprima: #9e1f2b; --c-biglietti: #8a5a00; --c-data: #1f5fa8; --c-trailer: #6a3fa0;
-  --c-conferma: #2d6a3e; --c-notizia: #665d54; --c-nuova: #9e1f2b;
   color-scheme: light dark;
+  --velluto: #8e1b2a; --su-velluto: #fff4e2; --su-velluto-tenue: #f4d3c4;
+  --biglietto: #f9de7e; --su-biglietto: #231b1d; --su-biglietto-tenue: #5e4b2a;
+  --perforazione: rgb(35 27 29 / 0.32); --ombra-biglietto: rgb(40 6 12 / 0.3);
+  --timbro: #b5162a; --via: #17653a;
+  --schermo: #f4f5f7; --carta: #fdfdfe; --testo: #1e1a1d; --tenue: #5a5860;
+  --linea: #dcdde2; --linea-forte: #8a8c96;
+  --accento: #8e1b2a; --fuoco: #8e1b2a; --spunta: #8e1b2a; --tocco: rgb(142 27 42 / 0.14);
+  --primario: #8e1b2a; --su-primario: #fff4e2;
+  --ok: #2e7d4f; --ritardo: #b26a00; --fermo: #b5162a;
+  --urgente: #fbe8e9; --avviso: #fff1cc; --su-avviso: #5e4100;
+  --e-anteprima: #9e1f2b; --e-biglietti: #8a5a00; --e-data: #1f5fa8; --e-trailer: #6a3fa0; --e-conferma: #2d6a3e;
+  /* solo caratteri del sistema: l'insegna stretta, il testo del telefono, la stampa dei biglietti */
+  --insegna: "Bahnschrift", "sans-serif-condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --stampa: ui-monospace, "Cascadia Mono", "SF Mono", "Roboto Mono", "Droid Sans Mono", Menlo, Consolas, monospace;
+  --scritto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --s0: 2px; --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-piccolo: 6px; --r-riga: 12px; --r-biglietto: 20px; --tacca: 11px; --pallino: 12px;
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+  /* la grana del timbro di gomma: rumore disegnato qui in SVG, nessuna immagine da fuori */
+  --grana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 0 0 0 6.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --tacche-destra:
+    radial-gradient(circle at 100% 0, #0000 var(--tacca), #000 calc(var(--tacca) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 var(--tacca), #000 calc(var(--tacca) + 0.5px)) bottom / 100% 51% no-repeat;
+  --tacche-sinistra:
+    radial-gradient(circle at 0 0, #0000 var(--tacca), #000 calc(var(--tacca) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 0 100%, #0000 var(--tacca), #000 calc(var(--tacca) + 0.5px)) bottom / 100% 51% no-repeat;
+  --tacche-sotto:
+    radial-gradient(circle at 0 100%, #0000 var(--tacca), #000 calc(var(--tacca) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 var(--tacca), #000 calc(var(--tacca) + 0.5px)) right / 51% 100% no-repeat;
+  --tacche-sopra:
+    radial-gradient(circle at 0 0, #0000 var(--tacca), #000 calc(var(--tacca) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 0, #0000 var(--tacca), #000 calc(var(--tacca) + 0.5px)) right / 51% 100% no-repeat;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --sfondo: #121110; --carta: #1c1a18; --testo: #f1ece6; --tenue: #a99f95; --linea: #332d29;
-    --accento: #ff8f8f; --su-accento: #1c1a18;
-    --biglietto: #a12a37; --su-biglietto: #fff3f1;
-    --urgente-sfondo: #33181b; --urgente-bordo: #6e2f36;
-    --avviso-sfondo: #342a12; --avviso-testo: #ffd57d;
-    --ok: #8fd3a2; --errore: #ff9a8f;
-    --c-anteprima: #ff8f8f; --c-biglietti: #f2c66d; --c-data: #8cb8f0; --c-trailer: #c6a6f2;
-    --c-conferma: #8fd3a2; --c-notizia: #a99f95; --c-nuova: #ff8f8f;
+    --velluto: #5e1420; --su-velluto-tenue: #e7bdb2;
+    --biglietto: #ebcf72; --su-biglietto-tenue: #57452a; --ombra-biglietto: rgb(0 0 0 / 0.55);
+    --schermo: #121317; --carta: #1b1c22; --testo: #eeecef; --tenue: #a9a7b1;
+    --linea: #2e2f37; --linea-forte: #6e6f7a;
+    --accento: #ff9aa2; --fuoco: #ff9aa2; --spunta: #d9475a; --tocco: rgb(255 154 162 / 0.2);
+    --primario: #ff9aa2; --su-primario: #2a0f14;
+    --ok: #5fbf85; --ritardo: #e0a030; --fermo: #ff7b7b;
+    --urgente: #33181c; --avviso: #342a12; --su-avviso: #ffd57d;
+    --e-anteprima: #ff8f8f; --e-biglietti: #f2c66d; --e-data: #8cb8f0; --e-trailer: #c6a6f2; --e-conferma: #8fd3a2;
   }
 }
+
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--sfondo); color: var(--testo);
-  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: var(--tocco); accent-color: var(--spunta); }
+body { margin: 0; background: var(--schermo); color: var(--testo); font: 17px/1.5 var(--scritto); overflow-wrap: break-word; }
+p { margin: 0; }
+a { color: var(--accento); text-underline-offset: 3px; overflow-wrap: anywhere; }
+:where(a, button, input, summary, [tabindex="-1"]):focus-visible { outline: 3px solid var(--fuoco); outline-offset: 2px; border-radius: var(--r-piccolo); }
+/* il campo della data riceve il fuoco nelle sue parti interne (giorno, mese, anno, calendario): il contorno va sul campo intero */
+input[type="date"]:focus-within { outline: 3px solid var(--fuoco); outline-offset: 2px; }
+button, input, label, summary { touch-action: manipulation; }
+.salta { position: absolute; z-index: 20; inset-block-start: calc(var(--s2) + env(safe-area-inset-top, 0px)); inset-inline-start: var(--s4); padding: var(--s2) var(--s4); border-radius: var(--r-riga); background: var(--carta); color: var(--testo); font-weight: 600; --fuoco: var(--su-velluto); }
+.salta:not(:focus) { clip-path: inset(50%); inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; white-space: nowrap; }
+.nascosto { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.colonna {
+  max-width: 680px; margin-inline: auto;
+  padding-inline: max(var(--s4), env(safe-area-inset-left, 0px)) max(var(--s4), env(safe-area-inset-right, 0px));
 }
-a { color: var(--accento); text-underline-offset: 2px; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; border-radius: 6px; }
-.pagina {
-  max-width: 680px; margin: 0 auto;
-  padding: calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+
+/* La fascia di velluto: finisce a metà del biglietto, che sporge sullo schermo. */
+.velluto {
+  background: linear-gradient(var(--velluto) calc(100% - 56px), transparent 0);
+  padding-top: calc(var(--s5) + env(safe-area-inset-top, 0px));
 }
-header { padding-bottom: 18px; }
-.sopra { margin: 0; color: var(--tenue); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-h1 { margin: 2px 0 16px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.1; letter-spacing: -0.01em; }
+.sopra { font: 600 0.8125rem/1.3 var(--stampa); letter-spacing: 0.06em; text-transform: uppercase; color: var(--su-velluto-tenue); }
+h1 { margin: var(--s1) 0 var(--s5); font: 800 2.5rem/1 var(--insegna); font-stretch: condensed; color: var(--su-velluto); text-wrap: balance; }
+
+/* Il biglietto in due parti. Le tacche sono una maschera sugli strati di carta dietro al testo:
+   il testo non viene mai tagliato, e l'ombra segue la forma. */
+.biglietto-box { container: biglietto / inline-size; }
 .biglietto {
-  display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-items: center;
-  background: var(--biglietto); color: var(--su-biglietto); border-radius: 16px; padding: 16px 18px; position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  color: var(--su-biglietto); --fuoco: var(--su-biglietto);
+  filter: drop-shadow(0 8px 14px var(--ombra-biglietto));
 }
-.biglietto::before, .biglietto::after {
-  content: ""; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px;
-  border-radius: 50%; background: var(--sfondo);
+.biglietto a { color: inherit; }
+.corpo, .matrice { position: relative; isolation: isolate; }
+.corpo::before, .matrice::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--biglietto); }
+.corpo { container: corpo / inline-size; padding: var(--s4) var(--s4) var(--s4) var(--s5); }
+.corpo::before { border-radius: var(--r-biglietto) 0 0 var(--r-biglietto); -webkit-mask: var(--tacche-destra); mask: var(--tacche-destra); }
+.matrice {
+  min-inline-size: 7.5rem; padding: var(--s4);
+  display: grid; align-content: center; justify-items: center; text-align: center;
 }
-.biglietto::before { left: -9px; } .biglietto::after { right: -9px; }
-.giorni { font-size: 3rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; padding-right: 16px; border-right: 2px dashed currentColor; }
-.giorni-testo { font-size: 1rem; line-height: 1.3; }
-.giorni-testo strong { display: block; font-size: 1.1rem; }
-.fonte-data { margin: 10px 2px 0; color: var(--tenue); font-size: 0.85rem; }
-.avviso { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--avviso-sfondo); color: var(--avviso-testo); font-size: 0.92rem; }
-.stato { display: flex; gap: 8px; align-items: baseline; margin: 14px 2px 0; font-size: 0.88rem; color: var(--tenue); }
-.pallino { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); transform: translateY(1px); }
-.stato.fermo .pallino { background: var(--errore); }
-section { margin-top: 26px; }
-h2 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.25; }
-.vuoto { margin: 0; padding: 14px; border: 1px dashed var(--linea); border-radius: 12px; color: var(--tenue); font-size: 0.95rem; }
-ul.elenco { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.voce { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; }
-.voce.urgente { background: var(--urgente-sfondo); border-color: var(--urgente-bordo); }
-.etichette { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
-.chip { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--c-notizia); }
-.chip-anteprima { color: var(--c-anteprima); } .chip-biglietti { color: var(--c-biglietti); }
-.chip-data { color: var(--c-data); } .chip-trailer { color: var(--c-trailer); }
-.chip-conferma { color: var(--c-conferma); } .chip-nuova { color: var(--su-accento); background: var(--c-nuova); padding: 0 6px; border-radius: 4px; }
-.titolo { margin: 0; font-weight: 600; line-height: 1.35; }
+.matrice::before { border-radius: 0 var(--r-biglietto) var(--r-biglietto) 0; -webkit-mask: var(--tacche-sinistra); mask: var(--tacche-sinistra); }
+.matrice::after {
+  content: ""; position: absolute; inset-block: calc(var(--tacca) + 6px); inset-inline-start: -1px; inline-size: 2px;
+  background: repeating-linear-gradient(to bottom, var(--perforazione) 0 5px, transparent 5px 10px);
+}
+.stampa-etichetta { font: 600 0.75rem/1.3 var(--stampa); letter-spacing: 0.1em; text-transform: uppercase; color: var(--su-biglietto-tenue); }
+.timbro {
+  position: relative; display: inline-block; margin: var(--s2) 0 var(--s3) -3px; padding: 7px 12px 6px;
+  border: 3px solid currentColor; border-radius: 10px; color: var(--timbro);
+  font: 800 1.625rem/0.95 var(--insegna); font-stretch: condensed; letter-spacing: 0.01em; text-transform: uppercase;
+  rotate: -5deg; transform-origin: 35% 60%;
+  -webkit-mask: var(--grana) 0 0 / 140px 140px repeat; mask: var(--grana) 0 0 / 140px 140px repeat;
+}
+.timbro::before { content: ""; position: absolute; inset: 3px; border: 1.5px solid currentColor; border-radius: 6px; }
+/* «Adesso!» non va a capo: la misura segue la larghezza del biglietto, così il timbro non passa la perforazione */
+.timbro.adesso { color: var(--via); font-size: clamp(1.75rem, 21cqi, 3.25rem); padding: 5px 14px 2px; rotate: -3deg; }
+.timbro.attesa { visibility: hidden; }
+.timbro.cade {
+  @media (prefers-reduced-motion: no-preference) { animation: cade 420ms var(--curva) both; }
+}
+@keyframes cade { from { opacity: 0; scale: 1.8; rotate: -14deg; } }
+.verdetto { min-block-size: 2.7em; font-size: 0.875rem; line-height: 1.35; text-wrap: pretty; }
+.conto { display: grid; justify-items: center; margin: var(--s1) 0 var(--s0); }
+.conto-numero { font: 800 3.5rem/0.9 var(--insegna); font-stretch: condensed; font-variant-numeric: tabular-nums; }
+.conto-unita { font: 600 0.75rem/1.3 var(--stampa); letter-spacing: 0.1em; text-transform: uppercase; }
+.conto-resto { max-inline-size: 8.5rem; font-size: 0.875rem; line-height: 1.3; }
+.stampa-data { margin-top: var(--s2); font: 600 0.75rem/1.3 var(--stampa); letter-spacing: 0.06em; text-transform: uppercase; color: var(--su-biglietto-tenue); }
+@container biglietto (inline-size < 330px) {
+  .biglietto { grid-template-columns: minmax(0, 1fr); }
+  .corpo::before { border-radius: var(--r-biglietto) var(--r-biglietto) 0 0; -webkit-mask: var(--tacche-sotto); mask: var(--tacche-sotto); }
+  .matrice::before { border-radius: 0 0 var(--r-biglietto) var(--r-biglietto); -webkit-mask: var(--tacche-sopra); mask: var(--tacche-sopra); }
+  .matrice::after {
+    inset-block: -1px auto; inset-inline: calc(var(--tacca) + 6px); inline-size: auto; block-size: 2px;
+    background: repeating-linear-gradient(to right, var(--perforazione) 0 5px, transparent 5px 10px);
+  }
+}
+@container biglietto (inline-size >= 520px) {
+  .timbro { font-size: 2.125rem; }
+  .matrice { min-inline-size: 10rem; }
+  .conto-numero { font-size: 4.5rem; }
+}
+
+/* Sotto il velluto: da dove viene la data, e lo stato del controllo. */
+.sotto { padding-top: var(--s3); }
+.fonte-data { font-size: 0.875rem; color: var(--tenue); }
+.avviso { margin-top: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-riga); background: var(--avviso); color: var(--su-avviso); font-size: 0.9375rem; }
+.avviso a { color: inherit; }
+.stato { margin-top: var(--s5); }
+.stato-testa { display: flex; align-items: center; gap: var(--s3); }
+.pallino { position: relative; flex: none; inline-size: var(--pallino); block-size: var(--pallino); border-radius: 50%; color: var(--linea-forte); background: currentColor; }
+.pallino::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; opacity: 0; }
+.pallino.orario { color: var(--ok); }
+.pallino.ritardo { color: var(--ritardo); }
+.pallino.fermo { color: var(--fermo); }
+.stato-titolo { font: 800 1.25rem/1.2 var(--insegna); font-stretch: condensed; }
+.stato-dettaglio, .stato-fonti { margin-top: var(--s1); padding-inline-start: calc(var(--pallino) + var(--s3)); }
+.stato-dettaglio { font-size: 0.9375rem; text-wrap: pretty; }
+.stato-fonti { font-size: 0.875rem; color: var(--tenue); }
+
+/* Le sezioni: righe tranquille, niente carte tutte uguali. */
+main { padding-bottom: var(--s6); }
+section { margin-top: var(--s6); }
+h2 { margin: 0 0 var(--s3); font: 800 1.375rem/1.15 var(--insegna); font-stretch: condensed; text-wrap: balance; }
+.vuoto, .spiega { color: var(--tenue); font-size: 0.9375rem; text-wrap: pretty; }
+ul.elenco { list-style: none; margin: 0; padding: 0; }
+.voce { padding: var(--s3) 0; border-top: 1px solid var(--linea); }
+.voce:first-child { border-top: 0; }
+.voce.urgente { margin-block: var(--s1); padding: var(--s3) var(--s4); border-top: 0; border-radius: var(--r-riga); background: var(--urgente); }
+.voce.urgente + .voce { border-top: 0; }
+.etichette { margin-bottom: var(--s0); font: 600 0.75rem/1.5 var(--stampa); letter-spacing: 0.04em; text-transform: uppercase; color: var(--tenue); }
+.etichetta-anteprima { color: var(--e-anteprima); }
+.etichetta-biglietti { color: var(--e-biglietti); }
+.etichetta-data { color: var(--e-data); }
+.etichetta-trailer { color: var(--e-trailer); }
+.etichetta-conferma { color: var(--e-conferma); }
+.etichetta-nuova { display: inline-block; padding: 0 var(--s2); border-radius: var(--r-piccolo); background: var(--primario); color: var(--su-primario); }
+.titolo { font-weight: 600; line-height: 1.35; text-wrap: pretty; }
 .titolo a { color: var(--testo); text-decoration: none; }
 .titolo a:hover { text-decoration: underline; }
-.meta { margin: 4px 0 0; color: var(--tenue); font-size: 0.82rem; }
-.filtri { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
-.filtri::-webkit-scrollbar { display: none; }
+.meta { margin-top: var(--s0); font-size: 0.875rem; color: var(--tenue); }
+
+.filtri { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
 .filtro {
-  flex: none; font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;
-  background: var(--carta); color: var(--testo); border: 1px solid var(--linea);
+  display: inline-flex; align-items: center; gap: var(--s2); min-block-size: 44px; padding: 0 var(--s4);
+  border: 1px solid var(--linea-forte); border-radius: 999px; background: var(--carta); color: var(--testo);
+  font: 600 0.9375rem/1 var(--scritto); cursor: pointer;
+  transition: background-color 160ms var(--curva), color 160ms var(--curva);
 }
-.filtro[aria-pressed="true"] { background: var(--testo); color: var(--sfondo); border-color: var(--testo); }
-.altre { margin-top: 10px; }
-button.piu { font: inherit; font-size: 0.9rem; margin-top: 10px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--linea); background: var(--carta); color: var(--testo); cursor: pointer; }
-dl.dove { margin: 0; display: grid; gap: 10px; }
-dl.dove div { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; }
-dl.dove dt { font-weight: 700; } dl.dove dd { margin: 2px 0 0; font-size: 0.92rem; }
-.prezzo { margin: 10px 2px 0; font-size: 0.92rem; }
-ol.storia { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 0.95rem; }
-ol.storia .meta { margin-top: 2px; }
-details { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 14px; }
-summary { cursor: pointer; font-weight: 600; }
-ul.controlli { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.85rem; }
-ul.controlli li { display: flex; gap: 8px; align-items: baseline; }
-ul.controlli .pallino.no { background: var(--errore); }
-.installa { margin-top: 26px; padding: 14px; border-radius: 12px; background: var(--carta); border: 1px solid var(--linea); font-size: 0.92rem; }
-.installa p { margin: 0; } .installa p + p { margin-top: 6px; }
-footer { margin-top: 30px; color: var(--tenue); font-size: 0.82rem; }
-footer p { margin: 0 0 6px; }
+.filtro:hover { border-color: var(--testo); }
+.filtro .numero { font: 600 0.8125rem/1 var(--stampa); color: var(--tenue); }
+.filtro[aria-pressed="true"] { border-color: var(--testo); background: var(--testo); color: var(--schermo); }
+.filtro[aria-pressed="true"] .numero { color: inherit; }
+
+.bottone {
+  display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 0 var(--s4);
+  border: 1px solid var(--linea-forte); border-radius: var(--r-riga); background: var(--carta); color: var(--testo);
+  font: 600 1rem/1 var(--scritto); cursor: pointer;
+  transition: background-color 160ms var(--curva), scale 160ms var(--curva);
+}
+.bottone:hover { background: var(--schermo); }
+.bottone.pieno { border-color: var(--primario); background: var(--primario); color: var(--su-primario); }
+.bottone.pieno:hover { filter: brightness(0.9); }
+.bottone:active {
+  @media (prefers-reduced-motion: no-preference) { scale: 0.97; }
+}
+.piu { margin-top: var(--s3); }
+
+dl.dove { margin: var(--s3) 0 0; }
+dl.dove > div { padding: var(--s3) 0; border-top: 1px solid var(--linea); }
+dl.dove dt { font-weight: 700; }
+dl.dove dd { margin: var(--s0) 0 0; font-size: 0.9375rem; text-wrap: pretty; }
+.prezzo { margin-top: var(--s2); font-size: 0.9375rem; }
+
+/* Le novità dall'ultima visita: un biglietto nuovo, con i coriandoli stampati in un angolo. */
+.novita {
+  margin-top: var(--s5); padding: var(--s4) var(--s4) var(--s4) var(--s5); border-radius: var(--r-biglietto);
+  color: var(--su-biglietto); --fuoco: var(--su-biglietto);
+  background:
+    radial-gradient(circle at calc(100% - 24px) 20px, var(--timbro) 0 4px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 44px) 34px, var(--via) 0 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 20px) 44px, var(--velluto) 0 3.5px, transparent 4px),
+    var(--biglietto);
+}
+.novita h2 { padding-inline-end: 56px; }
+.novita ul { list-style: none; margin: 0 0 var(--s3); padding: 0; }
+.novita li { padding: var(--s2) 0; border-top: 1px solid var(--perforazione); }
+.novita li:first-child { border-top: 0; }
+.novita a { color: inherit; font-weight: 600; }
+.novita .meta { color: var(--su-biglietto-tenue); }
+.novita .bottone { border-color: currentColor; background: transparent; color: inherit; }
+.novita .bottone:hover { background: var(--perforazione); }
+
+/* La scommessa */
+.scommetti { margin-top: var(--s3); }
+.scommetti label { display: block; margin-bottom: var(--s1); font-weight: 600; }
+.riga-campo { display: flex; flex-wrap: wrap; gap: var(--s2); }
+input[type="date"] {
+  min-block-size: 44px; padding: 0 var(--s3); border: 1px solid var(--linea-forte); border-radius: var(--r-riga);
+  background: var(--carta); color: var(--testo); font: 1rem/1 var(--scritto);
+}
+input[aria-invalid="true"] { border: 2px solid var(--fermo); }
+.errore { margin-top: var(--s2); color: var(--fermo); font-size: 0.9375rem; font-weight: 600; }
+.esito { font-size: 1.0625rem; text-wrap: pretty; }
+.esito + .bottone, .esito + .meta { margin-top: var(--s2); }
+.meta + .bottone { margin-top: var(--s3); }
+.annulla { margin-top: var(--s3); }
+
+/* Il telefono: i tre pallini dell'icona, uno per impostazione */
+.tre { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s2); font: 600 0.875rem/1 var(--stampa); color: var(--tenue); }
+.tre svg { flex: none; overflow: visible; }
+.tre circle { fill: transparent; stroke: var(--accento); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: fill 240ms var(--curva); }
+.tre circle.pieno { fill: var(--accento); }
+.spunte { list-style: none; margin: var(--s2) 0 0; padding: 0; }
+.spunte li + li { border-top: 1px solid var(--linea); }
+.spunta { display: flex; align-items: flex-start; gap: var(--s3); min-block-size: 44px; padding: var(--s3) 0; cursor: pointer; }
+.spunta input { flex: none; inline-size: 1.375rem; block-size: 1.375rem; margin: 1px 0 0; }
+.spunta small { display: block; margin-top: var(--s0); color: var(--tenue); font-size: 0.875rem; text-wrap: pretty; }
+.pronto { margin-top: var(--s2); color: var(--ok); font-weight: 600; }
+.installa { margin-top: var(--s4); padding: var(--s3) var(--s4); border: 1px solid var(--linea); border-radius: var(--r-riga); background: var(--carta); font-size: 0.9375rem; }
+.installa p + p { margin-top: var(--s1); }
+@supports not (accent-color: red) {
+  .spunta input { -webkit-appearance: none; appearance: none; display: inline-grid; place-content: center; border: 2px solid var(--linea-forte); border-radius: var(--r-piccolo); background: var(--carta); }
+  .spunta input::before { content: ""; inline-size: 0.75rem; block-size: 0.75rem; background: var(--su-primario); clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%); scale: 0; }
+  .spunta input:checked { border-color: var(--primario); background: var(--primario); }
+  .spunta input:checked::before { scale: 1; }
+}
+
+ul.storia { list-style: none; margin: 0; padding: 0; }
+ul.storia li { padding: var(--s3) 0; border-top: 1px solid var(--linea); font-size: 0.9375rem; }
+ul.storia li:first-child { border-top: 0; padding-top: 0; }
+ul.storia li > p:first-child { text-wrap: pretty; }
+
+details { border-block: 1px solid var(--linea); }
+summary { padding: var(--s3) 0; cursor: pointer; font-weight: 600; }
+summary:hover { color: var(--accento); }
+ul.controlli { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: var(--s2); font-size: 0.875rem; }
+ul.controlli li { display: flex; gap: var(--s2); align-items: baseline; }
+ul.controlli .pallino { inline-size: 8px; block-size: 8px; color: var(--ok); }
+ul.controlli .pallino.no { color: var(--fermo); }
+
+.piede { padding-block: var(--s5) calc(var(--s6) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); color: var(--tenue); font-size: 0.875rem; }
+.piede p + p { margin-top: var(--s2); }
+
+.coriandoli { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+.coriandoli i { position: absolute; border-radius: 50%; }
+
+@media (min-width: 768px) {
+  .velluto { padding-top: calc(var(--s6) + env(safe-area-inset-top, 0px)); }
+  h1 { font-size: 3.25rem; }
+}
 </style>
 </head>
 <body>
-<div class="pagina">
-  <header>
-    <p class="sopra">Aldo, Giovanni e Giacomo</p>
-    <h1>Magari un'altra volta</h1>
-    <div class="biglietto" id="biglietto" aria-live="polite">
-      <div class="giorni" id="giorni">…</div>
-      <div class="giorni-testo" id="giorni-testo">Leggo le notizie…</div>
+<a class="salta" href="#principale">Salta alle notizie</a>
+<div class="coriandoli" id="coriandoli" aria-hidden="true"></div>
+<header>
+  <div class="velluto">
+    <div class="colonna">
+      <p class="sopra">Aldo, Giovanni e Giacomo</p>
+      <h1 translate="no">Magari un'altra volta</h1>
+      <div class="biglietto-box">
+        <div class="biglietto" id="biglietto">
+          <div class="corpo">
+            <p class="stampa-etichetta" aria-hidden="true">Prevendita</p>
+            <div class="timbro attesa" id="timbro" aria-hidden="true"><span id="timbro-testo">Magari<br>un'altra volta</span></div>
+            <p class="verdetto" id="verdetto" aria-live="polite" aria-atomic="true">Caricamento delle notizie…</p>
+          </div>
+          <div class="matrice">
+            <p class="stampa-etichetta" id="conto-etichetta">In sala fra</p>
+            <p class="conto"><span class="conto-numero" id="conto-numero">…</span> <span class="conto-unita" id="conto-unita"></span></p>
+            <p class="conto-resto" id="conto-resto"></p>
+            <p class="stampa-data" id="conto-data"></p>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
+  <div class="colonna sotto">
     <p class="fonte-data" id="fonte-data"></p>
     <div id="altre-date"></div>
-    <p class="stato" id="stato" aria-live="polite"><span class="pallino" aria-hidden="true"></span><span id="stato-testo">Carico…</span></p>
-  </header>
-
-  <main>
-    <section aria-labelledby="t-urgenti">
-      <h2 id="t-urgenti">Da non perdere</h2>
-      <div id="urgenti"></div>
+    <section class="stato" aria-label="Il controllo">
+      <div class="stato-testa">
+        <span class="pallino" id="pallino" aria-hidden="true"></span>
+        <p class="stato-titolo" id="stato" aria-live="polite" aria-atomic="true">Caricamento…</p>
+      </div>
+      <p class="stato-dettaglio" id="stato-dettaglio"></p>
+      <p class="stato-fonti" id="stato-fonti"></p>
     </section>
+  </div>
+</header>
 
-    <section aria-labelledby="t-biglietti">
-      <h2 id="t-biglietti">Biglietti: dove e quanto</h2>
-      <div id="biglietti"></div>
-    </section>
+<main class="colonna" id="principale">
+  <section class="novita" id="novita" aria-labelledby="t-novita" hidden>
+    <h2 id="t-novita">Notizie nuove dall'ultima volta</h2>
+    <ul id="novita-elenco"></ul>
+    <button type="button" class="bottone" id="novita-viste">Le ho viste</button>
+  </section>
 
-    <section aria-labelledby="t-notizie">
-      <h2 id="t-notizie">Tutte le notizie</h2>
-      <div class="filtri" id="filtri" role="group" aria-label="Filtra le notizie"></div>
-      <div id="notizie"></div>
-    </section>
+  <section aria-labelledby="t-urgenti">
+    <h2 id="t-urgenti" tabindex="-1">Da non perdere</h2>
+    <div id="urgenti"></div>
+  </section>
 
-    <section aria-labelledby="t-storia">
-      <h2 id="t-storia">Che cosa aspettarsi: le anteprime di prima</h2>
-      <div id="storia"></div>
-    </section>
+  <section aria-labelledby="t-biglietti">
+    <h2 id="t-biglietti">Biglietti: dove e quanto</h2>
+    <div id="biglietti"></div>
+  </section>
 
-    <section aria-labelledby="t-controlli">
-      <h2 id="t-controlli">Che cosa controlla l'app</h2>
-      <details id="controlli"><summary id="controlli-sommario">Fonti e pagine</summary></details>
-    </section>
+  <section aria-labelledby="t-scommessa">
+    <h2 id="t-scommessa">Indovina il giorno della prevendita</h2>
+    <div id="scommessa"></div>
+  </section>
 
+  <section aria-labelledby="t-telefono">
+    <h2 id="t-telefono">Il telefono è pronto?</h2>
+    <p class="tre">
+      <svg viewBox="0 0 68 20" width="68" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7"/><circle cx="34" cy="10" r="7"/><circle cx="58" cy="10" r="7"/></svg>
+      <span id="tre-testo">0 su 3</span>
+    </p>
+    <p class="spiega">Tre impostazioni di ntfy perché la notifica della prevendita arrivi appena il controllo la trova. Spunta quelle già fatte: la pagina se le ricorda su questo telefono.</p>
+    <ul class="spunte">
+      <li><label class="spunta"><input type="checkbox" name="notifiche" data-chiave="notifiche"><span><strong>«Notifiche attive»</strong><small>In ntfy, dentro l'argomento del film: la campanella in alto deve dire «Notifiche attive».</small></span></label></li>
+      <li><label class="spunta"><input type="checkbox" name="istantanea" data-chiave="istantanea"><span><strong>«Abilita consegna istantanea»</strong><small>Nello stesso argomento, menu ⋮. Se il menu dice già «Disabilita…», è accesa.</small></span></label></li>
+      <li><label class="spunta"><input type="checkbox" name="batteria" data-chiave="batteria"><span><strong>Batteria senza limiti per ntfy</strong><small>Se ntfy mostra l'avviso sulla batteria, tocca «Correggi ora»; se no: Impostazioni, App, ntfy, Batteria, «Senza restrizioni».</small></span></label></li>
+    </ul>
+    <p class="pronto" id="pronto" hidden>Tutto pronto: quando il controllo trova la prevendita, la notifica ti arriva subito.</p>
     <div class="installa" id="installa" hidden>
       <p><strong>Per averla sul telefono come un'app.</strong></p>
       <p>iPhone: in Safari tocca Condividi, poi «Aggiungi alla schermata Home».</p>
       <p>Android: in Chrome tocca il menu ⋮, poi «Aggiungi a schermata Home».</p>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <p>Pagina personale e non ufficiale. Raccoglie notizie pubbliche: ogni notizia porta la fonte, il giorno in cui è uscita (con l'ora, quando la fonte la dà) e l'ora in cui l'app l'ha trovata. Non inventa niente: se una cosa non è uscita, qui non c'è.</p>
-    <p>Il controllo gira in rete ogni 30 minuti, anche a computer spento. La pagina si aggiorna da sola ogni 5 minuti.</p>
-  </footer>
-</div>
+  <section aria-labelledby="t-notizie">
+    <h2 id="t-notizie">Tutte le notizie</h2>
+    <div class="filtri" id="filtri" role="group" aria-label="Filtra le notizie"></div>
+    <div id="notizie"></div>
+  </section>
+
+  <section aria-labelledby="t-storia">
+    <h2 id="t-storia">Che cosa aspettarsi: le anteprime di prima</h2>
+    <div id="storia"></div>
+  </section>
+
+  <section aria-labelledby="t-controlli">
+    <h2 id="t-controlli">Che cosa controlla l'app</h2>
+    <details id="controlli"><summary id="controlli-sommario">Fonti e pagine</summary></details>
+  </section>
+</main>
+
+<footer class="colonna piede">
+  <p>Pagina personale e non ufficiale. Raccoglie notizie pubbliche: ogni notizia porta la fonte, il giorno in cui è uscita (con l'ora, quando la fonte la dà) e l'ora in cui l'app l'ha trovata. Non inventa niente: se una cosa non è uscita, qui non c'è.</p>
+  <p id="piede-giri">La pagina rilegge i dati da sola ogni 5 minuti.</p>
+</footer>
 
 <script>
 'use strict';
@@ -178,43 +416,144 @@ const FILTRI = [
   ['notizia', 'Altre', n => n.etichette.includes('notizia')],
 ];
 const PER_PAGINA = 30;
-const fmtOra = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-const fmtOraBreve = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
-const fmtGiorno = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'long', year: 'numeric' });
-const fmtGiornoBreve = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short', year: 'numeric' });
-let filtro = 'tutte';
-try { filtro = localStorage.getItem('filtro-film') || 'tutte'; } catch (e) { /* senza memoria del browser si parte da Tutte */ }
+const FUSO = 'Europe/Rome';
+const UN_MINUTO = 60000, UN_ORA = 3600000, UN_GIORNO = 86400000;
+const LIMITE_FERMO = 24 * UN_ORA;   // oltre, il controllo potrebbe essere fermo
+const TOLLERANZA = 10 * UN_MINUTO;  // un giro che parte con 10 minuti di ritardo è ancora in orario
+
+const fmtOra = new Intl.DateTimeFormat('it-IT', { timeZone: FUSO, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const fmtOraBreve = new Intl.DateTimeFormat('it-IT', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' });
+const fmtGiornoBreve = new Intl.DateTimeFormat('it-IT', { timeZone: FUSO, day: 'numeric', month: 'short', year: 'numeric' });
+// i giorni scritti come «AAAA-MM-GG» diventano mezzogiorno UTC: si formattano in UTC e non cambiano giorno
+const fmtGiorno = new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+const fmtGiornoMese = new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', day: 'numeric', month: 'long' });
+const fmtMese = new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', month: 'long' });
+const fmtStampa = new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const fmtChiave = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit' });
+const fmtParti = new Intl.DateTimeFormat('en-US', { timeZone: FUSO, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const relativo = new Intl.RelativeTimeFormat('it', { numeric: 'auto' });
+const durataFmt = typeof Intl.DurationFormat === 'function' ? new Intl.DurationFormat('it', { style: 'long' }) : null;
+const unitaFmt = Object.fromEntries(['day', 'hour', 'minute'].map(u => [u, new Intl.NumberFormat('it', { style: 'unit', unit: u, unitDisplay: 'long' })]));
+const elencoFmt = typeof Intl.ListFormat === 'function' ? new Intl.ListFormat('it', { type: 'conjunction' }) : null;
+const movimento = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+// I dati di prova si leggono solo sul computer (127.0.0.1, localhost): sulla pagina pubblica ?dati= non conta.
+const SORGENTE = (() => {
+  const vicino = nome => ['127.0.0.1', 'localhost', '[::1]'].includes(nome);
+  try {
+    const prova = new URLSearchParams(location.search).get('dati');
+    if (prova && vicino(location.hostname)) {
+      const u = new URL(prova, location.href);
+      if ((u.protocol === 'http:' || u.protocol === 'https:') && vicino(u.hostname)) return u;
+    }
+  } catch (e) { /* indirizzo di prova sbagliato: si leggono i dati veri */ }
+  return new URL('notizie.json', location.href);
+})();
+
+let filtro = leggiTesto('filtro-film') || 'tutte';
 let quante = PER_PAGINA;
 let dati = null;
 let ultimoCarico = 0;
+let ultimaLettura = null;
+let erroreAttivo = false;
+let caricando = false;
+let vistoFino = null;   // l'ora dell'ultima notizia già vista quando si è aperta la pagina
+let festeggiate = 0;
+let scommessaInModifica = false;
+let giornoVisto = null;
 
+function $(id) { return document.getElementById(id); }
 function h(tag, props, ...figli) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
     if (v === null || v === undefined || v === false) continue;
     if (k === 'class') e.className = v; else e.setAttribute(k, v);
   }
-  for (const f of figli.flat()) {
+  for (const f of figli.flat(Infinity)) {
     if (f === null || f === undefined || f === false) continue;
     e.append(f instanceof Node ? f : document.createTextNode(String(f)));
   }
   return e;
 }
+// riscrive un testo solo se cambia: le zone aria-live non ripetono lo stesso annuncio
+function metti(el, testo) { if (el && el.textContent !== testo) el.textContent = testo; }
+function leggi(chiave, predefinito) {
+  try { const v = localStorage.getItem(chiave); return v === null ? predefinito : JSON.parse(v); }
+  catch (e) { return predefinito; }
+}
+function scrivi(chiave, valore) {
+  try { localStorage.setItem(chiave, JSON.stringify(valore)); } catch (e) { /* senza memoria del browser la pagina va avanti lo stesso */ }
+}
+function leggiTesto(chiave) { try { return localStorage.getItem(chiave); } catch (e) { return null; } }
+function scriviTesto(chiave, valore) { try { localStorage.setItem(chiave, valore); } catch (e) { /* niente */ } }
+function siMuove() { return movimento.matches && typeof Element.prototype.animate === 'function'; }
+
 function sicuro(url) {
   try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null; }
   catch (e) { return null; }
 }
-function ora(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : fmtOra.format(d); }
-function giornoBreve(iso) { const d = new Date(iso); return isNaN(d) ? '' : fmtGiornoBreve.format(d); }
-function giorno(isoData) {
-  const [y, m, d] = isoData.split('-').map(Number);
-  return fmtGiorno.format(new Date(Date.UTC(y, m - 1, d, 12)));
+function valida(iso) { if (!iso) return null; const d = new Date(iso); return isNaN(d) ? null : d; }
+function ora(iso) { const d = valida(iso); return d ? fmtOra.format(d) : ''; }
+function giornoBreve(iso) { const d = valida(iso); return d ? fmtGiornoBreve.format(d) : ''; }
+function dataDaChiave(chiave) {
+  if (typeof chiave !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(chiave)) return null;
+  const [y, m, g] = chiave.split('-').map(Number);
+  const d = new Date(Date.UTC(y, m - 1, g, 12));
+  return isNaN(d) ? null : d;
 }
-function giorniA(isoData) {
-  const oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  const [y, m, d] = isoData.split('-').map(Number);
-  const [yo, mo, go] = oggi.split('-').map(Number);
-  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(yo, mo - 1, go)) / 86400000);
+function giorno(chiave) { const d = dataDaChiave(chiave); return d ? fmtGiorno.format(d) : ''; }
+function giornoMese(chiave) { const d = dataDaChiave(chiave); return d ? fmtGiornoMese.format(d) : ''; }
+function chiaveDi(d) { return fmtChiave.format(d); }
+function oggiChiave() { return chiaveDi(new Date()); }
+function giorniFra(da, a) {
+  const x = dataDaChiave(da), y = dataDaChiave(a);
+  return x && y ? Math.round((y - x) / UN_GIORNO) : null;
+}
+// minuti di cui Roma è avanti rispetto a UTC in un certo istante
+function scartoRoma(t) {
+  const p = {};
+  for (const { type, value } of fmtParti.formatToParts(new Date(t))) p[type] = value;
+  const comeUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  return Math.round((comeUtc - Math.floor(t / 1000) * 1000) / UN_MINUTO);
+}
+function mezzanotteRoma(chiave) {
+  const [y, m, g] = chiave.split('-').map(Number);
+  const utc = Date.UTC(y, m - 1, g);
+  const prima = utc - scartoRoma(utc) * UN_MINUTO;
+  return utc - scartoRoma(prima) * UN_MINUTO;
+}
+function scriviDurata(ms) {
+  let minuti = Math.max(0, Math.floor(ms / UN_MINUTO));
+  const giorni = Math.floor(minuti / 1440); minuti -= giorni * 1440;
+  const ore = Math.floor(minuti / 60); minuti -= ore * 60;
+  const d = {};
+  if (giorni) d.days = giorni;
+  if (ore) d.hours = ore;
+  if (minuti || (!giorni && !ore)) d.minutes = minuti;
+  if (durataFmt) { try { return unisci(durataFmt.format(d)); } catch (e) { /* si scrive con le unità qui sotto */ } }
+  const parti = [];
+  if (d.days) parti.push(unitaFmt.day.format(d.days));
+  if (d.hours) parti.push(unitaFmt.hour.format(d.hours));
+  if (d.minutes !== undefined) parti.push(unitaFmt.minute.format(d.minutes));
+  return unisci(elencoFmt ? elencoFmt.format(parti) : parti.join(' e '));
+}
+const SPAZIO_FISSO = String.fromCharCode(160);
+function unisci(testo) { return testo.replace(/(\d) (?=\p{L})/gu, '$1' + SPAZIO_FISSO); }
+function fa(t) {
+  const diff = t - Date.now(), ass = Math.abs(diff);
+  if (ass < UN_MINUTO) return diff <= 0 ? 'meno di un minuto fa' : 'tra meno di un minuto';
+  if (ass < UN_ORA) return unisci(relativo.format(Math.trunc(diff / UN_MINUTO), 'minute'));
+  if (ass < 2 * UN_GIORNO) return unisci(relativo.format(Math.trunc(diff / UN_ORA), 'hour'));
+  return unisci(relativo.format(Math.trunc(diff / UN_GIORNO), 'day'));
+}
+function quando(d) {
+  const diff = giorniFra(chiaveDi(d), oggiChiave());
+  const o = fmtOraBreve.format(d);
+  if (diff === 0) return 'alle ' + o;
+  if (diff === 1) return 'ieri alle ' + o;
+  if (diff === -1) return 'domani alle ' + o;
+  return `il ${fmtGiornoBreve.format(d)} alle ${o}`;
 }
 function collegamento(testo, url) {
   const link = sicuro(url);
@@ -223,36 +562,165 @@ function collegamento(testo, url) {
 function voce(n) {
   const meta = [n.testata || n.fonte];
   // quando la fonte dà solo il giorno (Google News mette a tutti le 07:00 GMT) l'ora non si scrive
-  if (n.data) meta.push('pubblicata ' + (n.solo_giorno ? giornoBreve(n.data) : ora(n.data)));
-  meta.push('trovata ' + ora(n.trovata));
-  const chip = n.etichette.filter(g => g !== 'notizia').map(g => h('span', { class: 'chip chip-' + g }, NOMI[g] || g));
-  if (n.nuova) chip.push(h('span', { class: 'chip chip-nuova' }, 'nuova'));
+  if (n.data) { const t = n.solo_giorno ? giornoBreve(n.data) : ora(n.data); if (t) meta.push('pubblicata ' + t); }
+  const trovata = ora(n.trovata);
+  if (trovata) meta.push('trovata ' + trovata);
+  const etichette = [];
+  for (const g of n.etichette.filter(g => g !== 'notizia')) {
+    if (etichette.length) etichette.push(' · ');
+    etichette.push(h('span', { class: 'etichetta-' + g }, NOMI[g] || g));
+  }
+  if (n.nuova) {
+    if (etichette.length) etichette.push(' ');
+    etichette.push(h('span', { class: 'etichetta-nuova' }, 'nuova'));
+  }
   return h('li', { class: 'voce' + (n.urgente ? ' urgente' : '') },
-    chip.length ? h('div', { class: 'etichette' }, chip) : null,
+    etichette.length ? h('p', { class: 'etichette' }, etichette) : null,
     h('p', { class: 'titolo' }, collegamento(n.titolo, n.link)),
-    h('p', { class: 'meta' }, meta.join(' · ')));
+    h('p', { class: 'meta' }, meta.filter(Boolean).join(' · ')));
+}
+function normalizza(d) {
+  if (!d || typeof d !== 'object') throw new Error('dati non validi');
+  for (const k of ['notizie', 'urgenti', 'storia']) d[k] = Array.isArray(d[k]) ? d[k].filter(n => n && typeof n === 'object') : [];
+  for (const n of [...d.notizie, ...d.urgenti]) if (!Array.isArray(n.etichette)) n.etichette = [];
+  for (const k of ['giro', 'uscita', 'biglietti', 'controlli']) if (!d[k] || typeof d[k] !== 'object') d[k] = {};
+  for (const k of ['feed', 'pagine']) if (!Array.isArray(d.controlli[k])) d.controlli[k] = [];
+  return d;
+}
+function piuRecente(notizie) {
+  let max = 0;
+  for (const n of notizie) { const d = valida(n.trovata); if (d && +d > max) max = +d; }
+  return max;
+}
+// la prima notizia sui biglietti, per giorno di uscita (o di ritrovamento)
+function primaPrevendita() {
+  let migliore = null, tMin = Infinity;
+  for (const n of dati.notizie) {
+    if (!n.etichette.includes('biglietti')) continue;
+    const d = valida(n.data) || valida(n.trovata);
+    if (d && +d < tMin) { tMin = +d; migliore = n; }
+  }
+  return migliore ? { notizia: migliore, quando: new Date(tMin) } : null;
+}
+
+let ultimaFesta = 0;
+function coriandoli(da) {
+  if (!da || !siMuove() || document.visibilityState !== 'visible') return false;
+  const r = da.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) return false;
+  // una festa alla volta: se il timbro ha appena festeggiato, le novità non rilanciano
+  if (Date.now() - ultimaFesta < 3000) return true;
+  ultimaFesta = Date.now();
+  const box = $('coriandoli');
+  const stile = getComputedStyle(document.documentElement);
+  const colori = ['--biglietto', '--timbro', '--via', '--e-data', '--accento'].map(v => stile.getPropertyValue(v).trim()).filter(Boolean);
+  for (let i = 0; i < 30; i++) {
+    const c = document.createElement('i');
+    const lato = 6 + Math.random() * 6;
+    const x = r.left + r.width * (0.15 + Math.random() * 0.7), y = r.top + r.height / 2;
+    c.style.cssText = `left:${x}px;top:${y}px;width:${lato}px;height:${lato}px;background:${colori[i % colori.length]}`;
+    box.append(c);
+    const dx = (Math.random() - 0.5) * 280, su = 50 + Math.random() * 110, giu = 220 + Math.random() * 260;
+    const a = c.animate([
+      { transform: 'translate(0, 0) scale(0.4)', opacity: 1, easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)' },
+      { transform: `translate(${dx * 0.5}px, ${-su}px) scale(1, 0.4)`, opacity: 1, offset: 0.3, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
+      { transform: `translate(${dx}px, ${giu}px) scale(1, 1)`, opacity: 0 }
+    ], { duration: 1200 + Math.random() * 800, fill: 'forwards' });
+    a.onfinish = () => c.remove();
+    a.oncancel = () => c.remove();
+  }
+  return true;
+}
+// tre respiri del pallino dopo ogni lettura dei dati: meno di 5 secondi, poi sta fermo
+function respira() {
+  const p = $('pallino');
+  if (!siMuove()) return;
+  try {
+    p.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    p.animate([{ transform: 'scale(1)', opacity: 0.55 }, { transform: 'scale(2.6)', opacity: 0 }],
+      { duration: 1600, iterations: 3, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::after' });
+  } catch (e) { /* senza respiro la pagina funziona lo stesso */ }
+}
+
+function disegnaBiglietto() {
+  const p = primaPrevendita();
+  const timbro = $('timbro'), verdetto = $('verdetto');
+  const stato = p ? 'adesso' : 'non-ancora';
+  timbro.classList.remove('attesa');
+  timbro.classList.toggle('adesso', Boolean(p));
+  const firma = p ? `si|${p.notizia.link}|${p.notizia.titolo}` : 'no';
+  if (verdetto.dataset.firma !== firma) {
+    verdetto.dataset.firma = firma;
+    $('timbro-testo').replaceChildren(...(p ? ['Adesso!'] : ['Magari', h('br'), "un'altra volta"]));
+    if (p) {
+      const n = p.notizia;
+      const uscita = n.data ? (n.solo_giorno ? giornoBreve(n.data) : ora(n.data)) : ora(n.trovata);
+      verdetto.replaceChildren(h('span', { class: 'nascosto' }, 'Prevendita: il controllo ha trovato una notizia sui biglietti. '),
+        'Notizia sui biglietti: ', collegamento('«' + n.titolo + '»', n.link),
+        ` (${[n.testata || n.fonte, uscita].filter(Boolean).join(', ')}).`);
+    } else {
+      verdetto.replaceChildren(h('span', { class: 'nascosto' }, 'Prevendita: non ancora uscita. '),
+        "Nessuna notizia sui biglietti fino all'ultimo controllo.");
+    }
+  }
+  // il timbro cade solo quando lo stato cambia su questo telefono, non a ogni apertura,
+  // e aspetta che la pagina sia sullo schermo
+  const prima = leggiTesto('prevendita-stato');
+  if (prima !== stato && document.visibilityState === 'visible') {
+    if (prima && stato === 'adesso') {
+      timbro.classList.remove('cade');
+      void timbro.offsetWidth;
+      timbro.classList.add('cade');
+      requestAnimationFrame(() => coriandoli(timbro));
+    }
+    scriviTesto('prevendita-stato', stato);
+  }
+}
+
+function aggiornaConto() {
+  const chiave = dati.uscita.data;
+  const giornoUscita = dataDaChiave(chiave);
+  const etichetta = $('conto-etichetta'), numero = $('conto-numero'), unita = $('conto-unita'), resto = $('conto-resto');
+  if (!giornoUscita) {
+    metti(etichetta, 'In sala'); metti(numero, '?'); metti(unita, 'data da confermare'); metti(resto, ''); metti($('conto-data'), '');
+    return;
+  }
+  metti($('conto-data'), fmtStampa.format(giornoUscita));
+  const ms = mezzanotteRoma(chiave) - Date.now();
+  if (ms > UN_GIORNO) {
+    const giorni = Math.floor(ms / UN_GIORNO);
+    metti(etichetta, 'In sala fra'); metti(numero, String(giorni)); metti(unita, giorni === 1 ? 'giorno' : 'giorni');
+    metti(resto, scriviDurata(ms - giorni * UN_GIORNO));
+  } else if (ms > UN_ORA) {
+    const ore = Math.floor(ms / UN_ORA);
+    metti(etichetta, 'In sala fra'); metti(numero, String(ore)); metti(unita, ore === 1 ? 'ora' : 'ore');
+    metti(resto, scriviDurata(ms - ore * UN_ORA));
+  } else if (ms > 0) {
+    const minuti = Math.max(1, Math.ceil(ms / UN_MINUTO));
+    metti(etichetta, 'In sala fra'); metti(numero, String(minuti)); metti(unita, minuti === 1 ? 'minuto' : 'minuti'); metti(resto, '');
+  } else {
+    const da = -giorniFra(oggiChiave(), chiave);
+    metti(etichetta, 'In sala dal'); metti(numero, String(giornoUscita.getUTCDate())); metti(unita, fmtMese.format(giornoUscita));
+    metti(resto, da === 0 ? 'da oggi' : da === 1 ? 'da ieri' : `da ${da} giorni`);
+  }
 }
 
 function disegnaUscita() {
   const u = dati.uscita;
-  const g = giorniA(u.data);
-  const numero = document.getElementById('giorni');
-  const testo = document.getElementById('giorni-testo');
-  numero.textContent = g > 0 ? String(g) : (g === 0 ? 'Oggi' : '✓');
-  testo.replaceChildren(
-    h('strong', null, g > 1 ? "giorni all'uscita" : g === 1 ? "giorno all'uscita" : g === 0 ? 'esce oggi' : 'è in sala'),
-    (g >= 0 ? 'In sala dal ' : 'In sala dal ') + giorno(u.data));
-  const fonte = u.fonte_nota;
-  const parti = ['Data nota da ', collegamento(fonte.testata, fonte.link), ', ' + giorno(fonte.data)];
-  if (u.citazioni) parti.push(u.citazioni === 1 ? " · citata in 1 notizia trovata dall'app"
-    : ` · citata in ${u.citazioni} notizie trovate dall'app`);
-  document.getElementById('fonte-data').replaceChildren(...parti);
-  const box = document.getElementById('altre-date');
-  box.replaceChildren();
-  if (u.cambiata) {
-    box.append(h('p', { class: 'avviso' }, `Le notizie degli ultimi 14 giorni citano un'altra data: il conto alla rovescia segue ${giorno(u.data)}. Prima era ${giorno(u.nota)}.`));
+  const fonte = u.fonte_nota || {};
+  const parti = [];
+  if (fonte.testata) {
+    parti.push('Data nota da ', collegamento(fonte.testata, fonte.link));
+    if (giorno(fonte.data)) parti.push(', ' + giorno(fonte.data));
   }
-  if (u.altre && u.altre.length) {
+  if (u.citazioni) parti.push(u.citazioni === 1 ? " · citata in 1 notizia trovata dall'app" : ` · citata in ${u.citazioni} notizie trovate dall'app`);
+  $('fonte-data').replaceChildren(...parti);
+  const box = $('altre-date');
+  box.replaceChildren();
+  if (u.cambiata && giorno(u.data)) {
+    box.append(h('p', { class: 'avviso' }, `Le notizie degli ultimi 14 giorni citano un'altra data: il conto alla rovescia segue il ${giorno(u.data)}.${giorno(u.nota) ? ` Prima era il ${giorno(u.nota)}.` : ''}`));
+  }
+  if (Array.isArray(u.altre) && u.altre.length) {
     box.append(h('p', { class: 'avviso' }, 'Altre date citate: ',
       u.altre.map((a, i) => [i ? '; ' : '', giorno(a.data) + ` (${a.citazioni}, l'ultima: `,
         a.esempio ? collegamento(a.esempio.testata || 'fonte', a.esempio.link) : 'fonte', ')']),
@@ -261,68 +729,234 @@ function disegnaUscita() {
 }
 
 function disegnaStato() {
+  if (erroreAttivo) return;
   const g = dati.giro;
-  const minuti = (Date.now() - new Date(g.quando).getTime()) / 60000;
-  const riga = document.getElementById('stato');
-  let testo = `Ultimo controllo ${ora(g.quando)}`;
-  if (minuti > 120) {
-    riga.classList.add('fermo');
-    testo += ` · più di ${Math.floor(minuti / 60)} ore fa: il controllo potrebbe essere fermo`;
-  } else if (Date.now() > new Date(g.prossimo).getTime() + 10 * 60000) {
-    // GitHub a volte fa partire i giri pianificati in ritardo o li salta: la pagina non promette un orario già passato.
-    riga.classList.add('fermo');
-    testo += ` · il giro delle ${fmtOraBreve.format(new Date(g.prossimo))} è in ritardo`;
+  const ultimo = valida(g.quando), prossimo = valida(g.prossimo);
+  const adesso = Date.now();
+  let stato, titolo;
+  const dettaglio = [];
+  if (!ultimo) {
+    stato = 'fermo'; titolo = "Manca l'ora dell'ultimo controllo";
   } else {
-    riga.classList.remove('fermo');
-    testo += ` · il prossimo verso le ${fmtOraBreve.format(new Date(g.prossimo))}`;
+    dettaglio.push(`Ultimo giro ${quando(ultimo)} (${fa(+ultimo)}).`);
+    if (adesso - ultimo > LIMITE_FERMO) {
+      stato = 'fermo'; titolo = 'Nessun controllo da più di 24 ore';
+      dettaglio.push('Il controllo potrebbe essere fermo: le notizie qui sotto arrivano fino a quel giro.');
+    } else if (prossimo && adesso > +prossimo + TOLLERANZA) {
+      // GitHub a volte fa partire i giri pianificati in ritardo o li salta: la pagina dice di quanto
+      stato = 'ritardo'; titolo = 'Controllo in ritardo';
+      dettaglio.push(`Quello previsto ${quando(prossimo)} è in ritardo di ${scriviDurata(adesso - prossimo)}: GitHub a volte fa partire i giri più tardi.`);
+    } else {
+      stato = 'orario'; titolo = 'Controllo in orario';
+      if (prossimo) dettaglio.push(`Il prossimo è previsto ${quando(prossimo)} (${fa(+prossimo)}).`);
+    }
   }
-  testo += ` · fonti lette ${g.feed_ok} su ${g.feed_tot}, pagine ${g.pagine_ok} su ${g.pagine_tot}`;
-  if (!g.notifiche_attive) testo += ' · notifiche sul telefono non ancora accese';
-  document.getElementById('stato-testo').textContent = testo;
+  $('pallino').className = 'pallino ' + stato;
+  metti($('stato'), titolo);
+  metti($('stato-dettaglio'), dettaglio.join(' '));
+  const fonti = [];
+  if (Number.isFinite(g.feed_tot)) fonti.push(`fonti lette ${g.feed_ok} su ${g.feed_tot}`);
+  if (Number.isFinite(g.pagine_tot)) fonti.push(`pagine ${g.pagine_ok} su ${g.pagine_tot}`);
+  if (g.notifiche_attive === false) fonti.push('notifiche sul telefono non ancora accese');
+  const riga = fonti.join(' · ');
+  metti($('stato-fonti'), riga ? riga[0].toUpperCase() + riga.slice(1) + '.' : '');
+}
+
+function statoErrore(e) {
+  erroreAttivo = true;
+  const senzaRete = navigator.onLine === false;
+  // senza rete è il telefono a non arrivare: il pallino resta grigio, il rosso è per i guasti veri
+  $('pallino').className = senzaRete ? 'pallino' : 'pallino fermo';
+  metti($('stato'), senzaRete ? 'Senza rete' : (dati ? 'Impossibile aggiornare' : 'Impossibile leggere le notizie'));
+  let testo;
+  if (senzaRete) testo = dati ? `Restano le notizie lette ${quando(ultimaLettura)}. Nuovo tentativo appena torna la rete.` : 'Le notizie arrivano appena torna la rete.';
+  else testo = dati ? `Restano le notizie di prima (${e.message}). Nuovo tentativo fra 5 minuti.` : `Errore: ${e.message}. Nuovo tentativo fra un minuto.`;
+  metti($('stato-dettaglio'), testo);
+  if (!dati) {
+    metti($('stato-fonti'), '');
+    metti($('verdetto'), senzaRete ? 'Senza rete la pagina non può dire se la prevendita è uscita.' : 'Senza le notizie la pagina non può dire se la prevendita è uscita.');
+    if (!senzaRete) setTimeout(carica, UN_MINUTO);
+  }
+}
+
+function disegnaNovita() {
+  const box = $('novita');
+  const recente = piuRecente(dati.notizie);
+  if (vistoFino === null) {
+    const prima = leggi('visto-fino', null);
+    // la prima volta in assoluto non c'è niente da festeggiare
+    vistoFino = typeof prima === 'number' && prima > 0 ? prima : recente;
+  }
+  // si segna come visto solo quello che è passato sullo schermo
+  if (document.visibilityState === 'visible') {
+    const visto = leggi('visto-fino', 0);
+    if (!(typeof visto === 'number' && visto >= recente)) scrivi('visto-fino', recente);
+  }
+  const nuove = dati.notizie.filter(n => { const d = valida(n.trovata); return d && +d > vistoFino; });
+  if (!nuove.length) { box.hidden = true; return; }
+  $('t-novita').textContent = nuove.length === 1 ? "Una notizia nuova dall'ultima volta" : `${nuove.length} notizie nuove dall'ultima volta`;
+  const righe = nuove.slice(0, 5).map(n => h('li', null, collegamento(n.titolo, n.link),
+    h('p', { class: 'meta' }, [n.testata || n.fonte, ora(n.trovata) && 'trovata ' + ora(n.trovata)].filter(Boolean).join(' · '))));
+  if (nuove.length > 5) righe.push(h('li', null, `E altre ${nuove.length - 5}, nella lista qui sotto.`));
+  $('novita-elenco').replaceChildren(...righe);
+  box.hidden = false;
+  if (nuove.length > festeggiate) requestAnimationFrame(() => { if (coriandoli($('t-novita'))) festeggiate = nuove.length; });
 }
 
 function disegnaUrgenti() {
-  const box = document.getElementById('urgenti');
-  box.replaceChildren(dati.urgenti.length
+  $('urgenti').replaceChildren(dati.urgenti.length
     ? h('ul', { class: 'elenco' }, dati.urgenti.map(voce))
-    : h('p', { class: 'vuoto' }, 'Per ora nessuna anteprima, incontro, prevendita o cambio di data. Quando esce, compare qui e arriva subito sul telefono.'));
+    : h('p', { class: 'vuoto' }, 'Per ora nessuna anteprima, incontro, prevendita o cambio di data. Quando il controllo ne trova una, compare qui e ti arriva una notifica sul telefono.'));
 }
 
 function disegnaBiglietti() {
-  const box = document.getElementById('biglietti');
   const notizie = dati.notizie.filter(n => n.etichette.includes('biglietti'));
-  const b = dati.biglietti || {};
-  box.replaceChildren(
+  const b = dati.biglietti;
+  const dove = Array.isArray(b.dove) ? b.dove : [];
+  $('biglietti').replaceChildren(...[
     notizie.length ? h('ul', { class: 'elenco' }, notizie.slice(0, 5).map(voce))
-      : h('p', { class: 'vuoto' }, 'Nessuna notizia di prevendite fino all\'ultimo controllo.'),
-    (b.dove || []).length ? h('dl', { class: 'dove', style: 'margin-top:10px' }, b.dove.map(d =>
+      : h('p', { class: 'vuoto' }, "Nessuna notizia di prevendite fino all'ultimo controllo."),
+    dove.length ? h('dl', { class: 'dove' }, dove.map(d =>
       h('div', null, h('dt', null, collegamento(d.nome, d.link)),
-        h('dd', null, d.dettaglio, d.letto ? h('span', { class: 'meta' }, ' Letto il ' + giorno(d.letto) + '.') : null)))) : null,
-    b.prezzo ? h('p', { class: 'prezzo' }, h('strong', null, 'Prezzo: '), b.prezzo) : null);
+        h('dd', null, d.dettaglio, giorno(d.letto) ? h('span', { class: 'meta' }, ' Letto il ' + giorno(d.letto) + '.') : null)))) : null,
+    b.prezzo ? h('p', { class: 'prezzo' }, h('strong', null, 'Prezzo: '), b.prezzo) : null].filter(Boolean));
+}
+
+function esitoScommessa(diff) {
+  if (diff === 0) return 'Preso in pieno: proprio quel giorno!';
+  const n = Math.abs(diff), verso = diff > 0 ? 'eri in anticipo' : 'eri in ritardo';
+  if (n === 1) return `Per un giorno solo: ${verso}.`;
+  if (n <= 3) return `Vicino: ${n} giorni di differenza, ${verso}.`;
+  if (n <= 7) return `Non lontano: ${n} giorni di differenza, ${verso}.`;
+  return `Mancato di ${n} giorni: ${verso}.`;
+}
+function moduloScommessa(fatta) {
+  const minimo = oggiChiave();
+  const massimo = dataDaChiave(dati.uscita.data) ? dati.uscita.data : null;
+  const campo = h('input', { type: 'date', id: 'giorno-scommessa', name: 'giorno', autocomplete: 'off', min: minimo, max: massimo, required: '', 'aria-describedby': 'errore-scommessa' });
+  if (fatta && fatta.giorno >= minimo) campo.value = fatta.giorno;
+  const errore = h('p', { class: 'errore', id: 'errore-scommessa', role: 'alert' });
+  const modulo = h('form', { class: 'scommetti', novalidate: '' },
+    h('label', { for: 'giorno-scommessa' }, 'Il tuo giorno'),
+    h('div', { class: 'riga-campo' }, campo, h('button', { type: 'submit', class: 'bottone pieno' }, 'Scommetto')),
+    errore);
+  campo.addEventListener('input', () => { campo.removeAttribute('aria-invalid'); errore.textContent = ''; });
+  modulo.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const v = campo.value;
+    let messaggio = '';
+    if (!v) messaggio = 'Scegli un giorno.';
+    else if (v < minimo || (massimo && v > massimo)) messaggio = massimo ? `Scegli un giorno fra oggi e il ${giorno(massimo)}.` : 'Scegli un giorno da oggi in poi.';
+    if (messaggio) { campo.setAttribute('aria-invalid', 'true'); errore.textContent = messaggio; campo.focus(); return; }
+    scrivi('scommessa-film', { giorno: v, fatta: new Date().toISOString() });
+    scommessaInModifica = false;
+    disegnaScommessa(true);
+    const conferma = $('scommessa-fatta');
+    if (conferma) conferma.focus();
+  });
+  const parti = [modulo];
+  if (fatta && scommessaInModifica) {
+    const annulla = h('button', { type: 'button', class: 'bottone annulla' }, "Lascia com'era");
+    annulla.addEventListener('click', () => { scommessaInModifica = false; disegnaScommessa(true); const c = $('scommessa-fatta'); if (c) c.focus(); });
+    parti.push(annulla);
+  }
+  return parti;
+}
+function disegnaScommessa(forza) {
+  const box = $('scommessa');
+  const s = leggi('scommessa-film', null);
+  const fatta = s && dataDaChiave(s.giorno) ? s : null;
+  const p = primaPrevendita();
+  const oggi = oggiChiave();
+  const giornoPrevendita = p ? chiaveDi(p.quando) : null;
+  // si ridisegna solo se cambia qualcosa: un giro di dati non cancella il giorno che stai scegliendo
+  const firma = JSON.stringify([fatta && fatta.giorno, giornoPrevendita, oggi, scommessaInModifica, dati.uscita.data]);
+  if (!forza && box.dataset.firma === firma) return;
+  // mentre scegli il giorno il modulo resta com'è: ci riprova al giro dopo
+  if (!forza && box.dataset.firma && box.contains(document.activeElement)) return;
+  box.dataset.firma = firma;
+  const parti = [];
+  if (p) {
+    if (fatta) {
+      const diff = giorniFra(fatta.giorno, giornoPrevendita);
+      parti.push(h('p', { class: 'esito' }, h('strong', null, esitoScommessa(diff))),
+        h('p', { class: 'meta' }, `Avevi scommesso sul ${giorno(fatta.giorno)}; la prima notizia sui biglietti è del ${giorno(giornoPrevendita)}.`));
+    } else {
+      parti.push(h('p', { class: 'esito' }, `La prima notizia sui biglietti è del ${giorno(giornoPrevendita)}: la scommessa è chiusa.`));
+    }
+  } else if (fatta && !scommessaInModifica) {
+    const mancano = giorniFra(oggi, fatta.giorno);
+    if (mancano < 0) {
+      parti.push(h('p', { class: 'esito', id: 'scommessa-fatta', tabindex: '-1' }, `Il ${giornoMese(fatta.giorno)} è passato senza prevendita: magari un'altra volta. Scegli un altro giorno.`));
+      parti.push(...moduloScommessa(null));
+    } else {
+      const fra = mancano === 0 ? ': è oggi.' : mancano === 1 ? ': è domani.' : `: mancano ${mancano} giorni.`;
+      parti.push(h('p', { class: 'esito', id: 'scommessa-fatta', tabindex: '-1' }, 'Hai scommesso sul ', h('strong', null, giorno(fatta.giorno)), fra));
+      const quandoFatta = valida(fatta.fatta);
+      if (quandoFatta) parti.push(h('p', { class: 'meta' }, `Scommessa fatta ${quando(quandoFatta)}. Quando il controllo trova la prima notizia sui biglietti, qui leggi di quanto ci sei andato vicino.`));
+      const cambia = h('button', { type: 'button', class: 'bottone' }, 'Cambia giorno');
+      cambia.addEventListener('click', () => { scommessaInModifica = true; disegnaScommessa(true); const c = $('giorno-scommessa'); if (c) c.focus(); });
+      parti.push(cambia);
+    }
+  } else {
+    parti.push(h('p', { class: 'spiega' }, 'In che giorno escono i biglietti? Scegli una data: quando il controllo trova la prima notizia sui biglietti, qui leggi di quanto ci sei andato vicino.'));
+    parti.push(...moduloScommessa(fatta));
+  }
+  box.replaceChildren(...parti);
+}
+
+function contaTelefono(cambiata) {
+  const caselle = [...document.querySelectorAll('.spunte input')];
+  const fatte = caselle.filter(c => c.checked).length;
+  const cerchi = document.querySelectorAll('.tre circle');
+  cerchi.forEach((c, i) => c.classList.toggle('pieno', i < fatte));
+  $('tre-testo').textContent = `${fatte} su 3`;
+  $('pronto').hidden = fatte < caselle.length;
+  if (cambiata && cambiata.checked && siMuove() && cerchi[fatte - 1]) {
+    try { cerchi[fatte - 1].animate([{ transform: 'scale(1.45)' }, { transform: 'scale(1)' }], { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }); } catch (e) { /* niente */ }
+  }
+}
+function preparaTelefono() {
+  const salvate = leggi('telefono-film', {}) || {};
+  document.querySelectorAll('.spunte input').forEach(c => {
+    c.checked = Boolean(salvate[c.dataset.chiave]);
+    c.addEventListener('change', () => {
+      const stato = leggi('telefono-film', {}) || {};
+      stato[c.dataset.chiave] = c.checked;
+      scrivi('telefono-film', stato);
+      contaTelefono(c);
+    });
+  });
+  contaTelefono(null);
+  $('installa').hidden = standalone;
 }
 
 function disegnaFiltri() {
-  const box = document.getElementById('filtri');
-  box.replaceChildren(...FILTRI.map(([chiave, nome, prova]) => {
-    const pulsante = h('button', { type: 'button', class: 'filtro', 'aria-pressed': String(filtro === chiave) },
-      `${nome} ${dati.notizie.filter(prova).length}`);
+  const box = $('filtri');
+  const attivo = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.chiave : null;
+  // i filtri senza notizie non si mostrano, tranne «Tutte» e quello scelto
+  const pulsanti = FILTRI.filter(([chiave, , prova]) => chiave === 'tutte' || chiave === filtro || dati.notizie.some(prova)).map(([chiave, nome, prova]) => {
+    const pulsante = h('button', { type: 'button', class: 'filtro', 'aria-pressed': String(filtro === chiave), 'data-chiave': chiave },
+      nome, ' ', h('span', { class: 'numero' }, String(dati.notizie.filter(prova).length)));
     pulsante.addEventListener('click', () => {
       filtro = chiave; quante = PER_PAGINA;
-      try { localStorage.setItem('filtro-film', chiave); } catch (e) { /* niente */ }
+      scriviTesto('filtro-film', chiave);
       disegnaFiltri(); disegnaNotizie();
     });
     return pulsante;
-  }));
+  });
+  box.replaceChildren(...pulsanti);
+  if (attivo) { const b = box.querySelector(`[data-chiave="${attivo}"]`); if (b) b.focus(); }
 }
 
 function disegnaNotizie() {
   const prova = (FILTRI.find(f => f[0] === filtro) || FILTRI[0])[2];
   const lista = dati.notizie.filter(prova);
-  const box = document.getElementById('notizie');
-  if (!lista.length) { box.replaceChildren(h('p', { class: 'vuoto' }, 'Nessuna notizia di questo tipo per ora.')); return; }
+  const box = $('notizie');
+  if (!lista.length) { box.replaceChildren(h('p', { class: 'vuoto' }, 'Nessuna notizia di questo tipo per ora: quando il controllo ne trova una, compare qui.')); return; }
   const parti = [h('ul', { class: 'elenco' }, lista.slice(0, quante).map(voce))];
   if (lista.length > quante) {
-    const piu = h('button', { type: 'button', class: 'piu' }, `Mostra altre ${Math.min(PER_PAGINA, lista.length - quante)}`);
+    const piu = h('button', { type: 'button', class: 'bottone piu' }, `Mostra altre ${Math.min(PER_PAGINA, lista.length - quante)}`);
     piu.addEventListener('click', () => { quante += PER_PAGINA; disegnaNotizie(); });
     parti.push(piu);
   }
@@ -330,16 +964,18 @@ function disegnaNotizie() {
 }
 
 function disegnaStoria() {
-  document.getElementById('storia').replaceChildren(h('ol', { class: 'storia' }, (dati.storia || []).map(s =>
-    h('li', null, s.testo, h('p', { class: 'meta' }, 'Fonte: ', s.link ? collegamento(s.fonte, s.link) : s.fonte)))));
+  $('storia').replaceChildren(dati.storia.length
+    ? h('ul', { class: 'storia' }, dati.storia.map(s =>
+      h('li', null, h('p', null, s.testo), h('p', { class: 'meta' }, 'Fonte: ', s.link ? collegamento(s.fonte, s.link) : s.fonte))))
+    : h('p', { class: 'vuoto' }, 'Nessun precedente raccolto per ora.'));
 }
 
 function disegnaControlli() {
   const c = dati.controlli;
   const tutti = [...c.feed, ...c.pagine];
   const ok = tutti.filter(x => x.ok).length;
-  document.getElementById('controlli-sommario').textContent = `${tutti.length} fonti e pagine, ${ok} lette all'ultimo controllo`;
-  const box = document.getElementById('controlli');
+  $('controlli-sommario').textContent = `${tutti.length} fonti e pagine, ${ok} lette all'ultimo controllo`;
+  const box = $('controlli');
   box.querySelectorAll('ul').forEach(u => u.remove());
   box.append(h('ul', { class: 'controlli' }, tutti.map(x =>
     h('li', null, h('span', { class: 'pallino' + (x.ok ? '' : ' no'), 'aria-hidden': 'true' }),
@@ -348,33 +984,73 @@ function disegnaControlli() {
           : ' · non letta: ' + (x.nota || 'errore'))))));
 }
 
-function disegna() {
-  disegnaUscita(); disegnaStato(); disegnaUrgenti(); disegnaBiglietti();
-  disegnaFiltri(); disegnaNotizie(); disegnaStoria(); disegnaControlli();
+function disegnaPiede() {
+  const ultimo = valida(dati.giro.quando), prossimo = valida(dati.giro.prossimo);
+  let testo = 'Il controllo gira in rete, anche a computer spento';
+  if (ultimo) {
+    testo += `: l'ultimo giro è partito ${quando(ultimo)}`;
+    if (prossimo) testo += +prossimo > Date.now() ? ` e il prossimo è previsto ${quando(prossimo)}` : `, il prossimo era previsto ${quando(prossimo)}`;
+  }
+  metti($('piede-giri'), testo + '. La pagina rilegge i dati da sola ogni 5 minuti.');
 }
 
-async function carica() {
-  ultimoCarico = Date.now();
-  try {
-    const r = await fetch('notizie.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    dati = await r.json();
-    disegna();
-  } catch (e) {
-    const testo = document.getElementById('stato-testo');
-    document.getElementById('stato').classList.add('fermo');
-    testo.textContent = dati ? `Non riesco ad aggiornare (${e.message}): restano le notizie di prima. Riprovo fra 5 minuti.`
-      : `Non riesco a leggere le notizie (${e.message}). Riprovo fra un minuto.`;
-    if (!dati) setTimeout(carica, 60000);
+function disegna() {
+  for (const parte of [disegnaBiglietto, aggiornaConto, disegnaUscita, disegnaStato, disegnaNovita, disegnaUrgenti,
+    disegnaBiglietti, disegnaScommessa, disegnaFiltri, disegnaNotizie, disegnaStoria, disegnaControlli, disegnaPiede]) {
+    try { parte(); } catch (e) { console.error('Parte della pagina non disegnata:', parte.name, e); }
   }
 }
 
-const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-document.getElementById('installa').hidden = standalone;
+function ogniMinuto() {
+  if (!dati) return;
+  const oggi = oggiChiave();
+  if (giornoVisto && oggi !== giornoVisto) { giornoVisto = oggi; disegna(); return; }
+  giornoVisto = oggi;
+  for (const parte of [aggiornaConto, disegnaStato, disegnaPiede]) {
+    try { parte(); } catch (e) { console.error('Parte della pagina non aggiornata:', parte.name, e); }
+  }
+}
+function programmaMinuto() {
+  setTimeout(() => { ogniMinuto(); programmaMinuto(); }, UN_MINUTO - (Date.now() % UN_MINUTO) + 50);
+}
+
+async function carica() {
+  if (caricando) return;
+  caricando = true;
+  ultimoCarico = Date.now();
+  try {
+    const indirizzo = new URL(SORGENTE);
+    indirizzo.searchParams.set('t', String(Date.now()));
+    const r = await fetch(indirizzo, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    dati = normalizza(await r.json());
+    ultimaLettura = new Date();
+    erroreAttivo = false;
+    giornoVisto = oggiChiave();
+    disegna();
+    respira();
+  } catch (e) {
+    statoErrore(e);
+  } finally {
+    caricando = false;
+  }
+}
+
+$('novita-viste').addEventListener('click', () => {
+  if (dati) vistoFino = piuRecente(dati.notizie);
+  festeggiate = 0;
+  $('novita').hidden = true;
+  $('t-urgenti').focus();
+});
+preparaTelefono();
 carica();
-setInterval(carica, 5 * 60 * 1000);
+setInterval(carica, 5 * UN_MINUTO);
+programmaMinuto();
+window.addEventListener('online', () => carica());
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && Date.now() - ultimoCarico > 2 * 60 * 1000) carica();
+  if (document.visibilityState !== 'visible') return;
+  if (Date.now() - ultimoCarico > 2 * UN_MINUTO) carica();
+  else { ogniMinuto(); if (dati) { disegnaBiglietto(); disegnaNovita(); } }
 });
 </script>
 </body>

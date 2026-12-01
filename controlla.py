@@ -520,6 +520,11 @@ def guarda_pagina(pagina: dict, codice: int, dati: bytes, charset, ricordo: dict
     nuove: list[dict] = []
     if tipo == "esiste":
         esiste = codice == 200
+        richiesto = normalizza(pagina.get("deve_contenere", ""))
+        if esiste and richiesto and richiesto not in normalizza(leggi_html(decodifica(dati, charset)).testo()):
+            # il 27 novembre 2026 alle 12:53 Medusa ha dato ai computer di GitHub una pagina diversa dalla scheda,
+            # e con il solo codice 200 il controllo aveva scritto «È online» per sbaglio
+            raise ErroreFonte("risponde 200 ma senza il titolo del film: non la conto come online")
         if esiste and gia_letta and not ricordo.get("esiste"):
             nuove.append(notizia_da_pagina(pagina, f"È online la pagina «{pagina['nome']}»",
                                            [pagina.get("gruppo", "notizia")], regole, ora))

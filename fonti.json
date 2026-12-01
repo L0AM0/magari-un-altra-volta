@@ -54,7 +54,7 @@
  ],
  "pagine": [
   {"nome": "Medusa: notizie", "tipo": "elenco", "url": "https://www.medusa.it/notizia/", "deve_contenere": "medusa", "link_contiene": "/notizia/", "filtro": ["magari", "aldo", "giovanni e giacomo"], "gruppo": "notizia"},
-  {"nome": "Medusa: scheda del film", "tipo": "esiste", "url": "https://www.medusa.it/movie/magari-unaltra-volta/", "gruppo": "trailer"},
+  {"nome": "Medusa: scheda del film", "tipo": "esiste", "url": "https://www.medusa.it/movie/magari-unaltra-volta/", "gruppo": "trailer", "deve_contenere": "magari un'altra volta"},
   {"nome": "ComingSoon: scheda del film", "tipo": "campo", "url": "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/", "deve_contenere": "magari un'altra volta", "campo": "data di uscita: (.+?) genere", "gruppo": "data"},
   {"nome": "MYmovies: scheda del film", "tipo": "segnali", "url": "https://www.mymovies.it/film/2027/magari-unaltra-volta/cast/", "deve_contenere": "magari un'altra volta", "segnali": {"anteprim": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti"}},
   {"nome": "Sito del trio", "tipo": "segnali", "url": "https://www.aldogiovanniegiacomo.it/", "deve_contenere": "aldo", "segnali": {"magari un'altra volta": "notizia", "magari un altra volta": "notizia", "saluti in sala": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti", "nei cinema": "notizia", "al cinema": "notizia"}}

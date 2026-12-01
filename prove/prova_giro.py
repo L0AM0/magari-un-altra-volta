@@ -120,5 +120,24 @@ mandate.clear()
 c.giro(fonti_prova, stato, a_schermo=True, pagina_url="https://esempio.github.io/film/")
 controlla_che(not mandate, "terzo giro uguale: nessuna notifica ripetuta")
 
+# il 27 novembre 2026 alle 12:53 Medusa ha dato ai computer di GitHub una pagina diversa dalla scheda:
+# una risposta 200 senza il titolo del film non deve diventare «È online»
+scheda_medusa = next(p for p in FONTI["pagine"] if p["tipo"] == "esiste")
+diversa = ("<html><body><p>" + "Medusa Film, i nostri film al cinema. " * 20 + "</p></body></html>").encode("utf-8")
+ricordo = {"letta": True, "esiste": False}
+try:
+    nuove, _ = c.guarda_pagina(scheda_medusa, 200, diversa, "utf-8", ricordo, REGOLE, FILM, ORA)
+except c.ErroreFonte:
+    nuove = []
+controlla_che(not nuove and ricordo["esiste"] is False,
+              "una risposta 200 senza il titolo del film non fa scrivere «È online» la scheda di Medusa")
+vera = ("<html><body><h1>Magari un’altra volta</h1><p>" + "Un film di Aldo, Giovanni e Giacomo. " * 20
+        + "</p></body></html>").encode("utf-8")
+nuove, _ = c.guarda_pagina(scheda_medusa, 200, vera, "utf-8", ricordo, REGOLE, FILM, ORA)
+controlla_che(len(nuove) == 1 and ricordo["esiste"] is True,
+              "la scheda vera, con il titolo del film, fa scrivere «È online»")
+nuove, _ = c.guarda_pagina(scheda_medusa, 404, b"", "utf-8", {"letta": True, "esiste": False}, REGOLE, FILM, ORA)
+controlla_che(not nuove, "la scheda che risponde 404 resta «non ancora online»")
+
 print(f"\n{len(errori)} errori")
 sys.exit(1 if errori else 0)
