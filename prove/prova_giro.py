@@ -4,8 +4,9 @@ Si lancia dalla cartella dell'app con:  python prove/prova_giro.py
 Esce con 0 se tutto torna, con 1 e l'elenco degli errori se qualcosa non torna.
 """
 import json
+import os
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -103,6 +104,7 @@ voci_feed += [
     # un articolo di luglio che Google News ripesca solo a dicembre: sulla pagina sì, notifica no
     ("Magari un'altra volta, le riprese del film sulla spiaggia di Marsala", "a5", "Mon, 06 Jul 2026 09:00:00 GMT"),
 ]
+c.adesso = lambda: ORA + timedelta(minutes=31)  # dal 2 dicembre Google News si rilegge dopo 30 minuti
 pagina, _ = c.giro(fonti_prova, stato, a_schermo=True, pagina_url="https://esempio.github.io/film/")
 vecchia = [n for n in pagina["notizie"] if "Marsala" in n["titolo"]]
 controlla_che(len(vecchia) == 1 and not vecchia[0]["nuova"],
@@ -117,6 +119,7 @@ controlla_che(c.PRIORITA["biglietti"] == 5, "la prevendita dei biglietti ha la p
 controlla_che(all(len(json.dumps(p, ensure_ascii=False).encode()) < 4096 for p in mandate),
               "ogni notifica sta sotto i 4.096 byte di ntfy")
 mandate.clear()
+c.adesso = lambda: ORA + timedelta(minutes=62)
 c.giro(fonti_prova, stato, a_schermo=True, pagina_url="https://esempio.github.io/film/")
 controlla_che(not mandate, "terzo giro uguale: nessuna notifica ripetuta")
 
@@ -138,6 +141,60 @@ controlla_che(len(nuove) == 1 and ricordo["esiste"] is True,
               "la scheda vera, con il titolo del film, fa scrivere «È online»")
 nuove, _ = c.guarda_pagina(scheda_medusa, 404, b"", "utf-8", {"letta": True, "esiste": False}, REGOLE, FILM, ORA)
 controlla_che(not nuove, "la scheda che risponde 404 resta «non ancora online»")
+
+# ----- dal 2 dicembre 2026 il giro parte ogni 5 minuti dal Worker di Cloudflare (la E)
+# Google News si legge al massimo ogni 30 minuti, anche con i giri ogni 5
+letture_google = []
+
+
+def scarica_contata(url, **k):
+    if "news.google.com" in url:
+        letture_google.append(url)
+    return scarica_finto(url, **k)
+
+
+c.scarica = scarica_contata
+stato_passo = {}
+for minuti in (0, 5, 10, 29, 30, 35, 61):
+    c.adesso = lambda m=minuti: ORA + timedelta(minutes=m)
+    c.giro(fonti_prova, stato_passo, a_schermo=True, pagina_url="https://esempio.github.io/film/")
+controlla_che(len(letture_google) == 3,
+              f"giri ai minuti 0, 5, 10, 29, 30, 35, 61: Google News letto 3 volte (letto {len(letture_google)})")
+c.adesso = lambda: ORA + timedelta(minutes=66)
+saltato, _ = c.giro(fonti_prova, stato_passo, a_schermo=True, pagina_url="https://esempio.github.io/film/")
+controlla_che(len(letture_google) == 3 and saltato["giro"]["feed_ok"] == 1,
+              "un giro che salta Google News lo conta come letto bene la volta prima")
+
+# l'avviso «nessuna fonte risponde» si conta in ore: dopo 3 ore e dopo un giorno, una volta sola
+c.scarica = lambda url, **k: (503, b"", None)
+mandate.clear()
+stato_guasto = {}
+for minuti in range(0, 24 * 60 + 61, 30):
+    c.adesso = lambda m=minuti: ORA + timedelta(minutes=m)
+    c.giro(fonti_prova, stato_guasto, a_schermo=True, pagina_url="https://esempio.github.io/film/")
+guasti = [p["message"] for p in mandate if p["title"] == "Il controllo del film non legge le fonti"]
+controlla_che(len(guasti) == 2 and guasti[0].startswith("Da circa 3 ore") and guasti[1].startswith("Da circa 24 ore"),
+              f"fonti ferme per 25 ore: due avvisi, a 3 ore e a 24 ore ({[g[:16] for g in guasti]})")
+c.scarica = scarica_finto
+c.adesso = lambda: ORA + timedelta(minutes=24 * 60 + 91)
+c.giro(fonti_prova, stato_guasto, a_schermo=True, pagina_url="https://esempio.github.io/film/")
+controlla_che("fonti_ferme_dal" not in stato_guasto and not stato_guasto.get("avvisi_guasto"),
+              "quando una fonte torna a rispondere il conto riparte da zero")
+
+# la pagina dice quando arriva il giro dopo: fra 5 minuti con il Worker, fra 30 con la pianificazione di GitHub
+os.environ["OGNI_MINUTI"] = "5"
+c.adesso = lambda: ORA + timedelta(days=3)
+p5, _ = c.giro(fonti_prova, stato_guasto, a_schermo=True, pagina_url="https://esempio.github.io/film/")
+del os.environ["OGNI_MINUTI"]
+p30, _ = c.giro(fonti_prova, stato_guasto, a_schermo=True, pagina_url="https://esempio.github.io/film/")
+
+
+def passo(p):
+    return datetime.fromisoformat(p["giro"]["prossimo"]) - datetime.fromisoformat(p["giro"]["quando"])
+
+
+controlla_che(passo(p5) == timedelta(minutes=5) and passo(p30) == timedelta(minutes=30),
+              f"giro dopo fra 5 minuti con il Worker e fra 30 senza ({passo(p5)}, {passo(p30)})")
 
 print(f"\n{len(errori)} errori")
 sys.exit(1 if errori else 0)

@@ -1,6 +1,7 @@
-# Ogni 30 minuti: legge le fonti, manda le notifiche, salva la memoria e pubblica la pagina.
-# Gira sui computer di GitHub, non su quello di casa. I minuti 7 e 37 evitano l'inizio dell'ora,
-# quando GitHub è più carico e ritarda i giri.
+# Legge le fonti, manda le notifiche, salva la memoria e pubblica la pagina.
+# Gira sui computer di GitHub, non su quello di casa. Dal 2 dicembre 2026 lo fa partire ogni 5 minuti
+# il Worker di Cloudflare (worker/worker.js, con ogni_minuti=5). Sotto resta la pianificazione di GitHub:
+# i minuti 7 e 37 evitano l'inizio dell'ora, quando GitHub è più carico e ritarda i giri.
 name: Notizie del film
 
 on:
@@ -12,6 +13,10 @@ on:
         description: "Manda solo la notifica di prova"
         type: boolean
         default: false
+      ogni_minuti:
+        description: "Ogni quanti minuti parte il giro (il Worker passa 5)"
+        type: string
+        default: "30"
 
 permissions:
   contents: write   # salvare la memoria (stato/stato.json)
@@ -52,6 +57,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           PAGINA_URL: ${{ steps.pagine.outputs.base_url }}/
+          OGNI_MINUTI: ${{ inputs.ogni_minuti || '30' }}
         run: python3 controlla.py
 
       # In un repository pubblico GitHub spegne la pianificazione dopo 60 giorni senza attività.

@@ -45,6 +45,13 @@ FILE_PAGINA = QUI / "docs" / "notizie.json"
 FUSO = ZoneInfo("Europe/Rome")
 AGENTE = "Mozilla/5.0 (compatible; controllo-notizie-film/1.0)"
 TEMPO_MASSIMO = 300  # secondi: oltre, le fonti rimaste si saltano e si riprova al giro dopo
+# Dal 2 dicembre 2026 (la strategia E) il giro lo fa partire ogni 5 minuti un Worker di Cloudflare.
+# Google News e i feed di YouTube si leggono comunque al massimo ogni 30 minuti, come prima: i loro
+# robots.txt non permettono questa lettura ai programmi, e con la E non deve diventare sei volte più fitta.
+PASSO_MINIMO = {"google": 30, "youtube": 30}
+# L'avviso «nessuna fonte risponde» parte dopo 3 ore e dopo un giorno. Si conta in ore e non in giri:
+# i giri sono ogni 5 minuti con il Worker, ogni 30 o più con la pianificazione di GitHub.
+SOGLIE_GUASTO = (3, 24)
 ATOM = "{http://www.w3.org/2005/Atom}"
 MEDIA = "{http://search.yahoo.com/mrss/}"
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
@@ -84,6 +91,15 @@ PRIORITA = {"anteprima": 5, "biglietti": 5, "data": 4}
 
 
 # ---------------------------------------------------------------- piccoli attrezzi
+
+def ogni_minuti() -> int:
+    """Ogni quanti minuti parte il giro: il Worker passa 5, la pianificazione di GitHub niente (30)."""
+    try:
+        valore = int(os.environ.get("OGNI_MINUTI", "") or 30)
+    except ValueError:
+        return 30
+    return valore if 1 <= valore <= 60 else 30
+
 
 def adesso() -> datetime:
     return datetime.now(FUSO)
@@ -668,8 +684,8 @@ def pacchetto_riepilogo(lista: list[dict], pagina_url: str) -> dict:
     }, pagina_url)
 
 
-def pacchetto_guasto(giri: int, errore: str, pagina_url: str) -> dict:
-    ore = giri // 2
+def pacchetto_guasto(ore: float, errore: str, pagina_url: str) -> dict:
+    ore = max(1, round(ore))
     return con_pagina({
         "title": "Il controllo del film non legge le fonti",
         "message": taglia(f"Da circa {ore} ore nessuna fonte risponde. Ultimo errore: {errore or 'non indicato'}. "
@@ -720,12 +736,22 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
         nuove.append(notizia)
 
     esiti_feed = []
+    letture = stato.setdefault("letture", {})
     for fonte in fonti["feed"]:
         esito = {"nome": fonte["nome"], "ok": False, "voci": 0, "pertinenti": 0, "nota": ""}
         esiti_feed.append(esito)
         if time.monotonic() - inizio > TEMPO_MASSIMO:
             esito["nota"] = "saltata per tempo, si riprova al giro dopo"
             continue
+        passo = int(fonte.get("ogni_minuti", PASSO_MINIMO.get(fonte["tipo"], 0)))
+        ultima = letture.get(fonte["nome"]) if passo else None
+        if ultima and ora - datetime.fromisoformat(ultima["quando"]) < timedelta(minutes=passo):
+            letta_alle = in_italia(datetime.fromisoformat(ultima["quando"])).strftime("%H:%M")
+            esito.update(ok=bool(ultima.get("ok")), saltata=True,
+                         nota=f"letta alle {letta_alle}: si rilegge ogni {passo} minuti")
+            continue
+        if passo:  # conta anche un tentativo andato male: una fonte rotta non si riprova ogni 5 minuti
+            letture[fonte["nome"]] = {"quando": iso(ora), "ok": False}
         try:
             codice, dati, _ = scarica(indirizzo_feed(fonte))
             if codice != 200:
@@ -735,6 +761,8 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
             esito["nota"] = descrivi_errore(errore) if not isinstance(errore, ErroreFonte) else str(errore)
             continue
         esito.update(ok=True, voci=len(voci))
+        if passo:
+            letture[fonte["nome"]]["ok"] = True
         for voce in voci:
             notizia = notizia_da_voce(voce, fonte, regole, film, ora)
             if notizia is None or notizia["ts"] < limite:
@@ -800,14 +828,23 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
             stato["coda_riepilogo"] = []
             stato["ultimo_riepilogo"] = oggi
 
-    # guasti: se nessun feed risponde per 3 ore, e poi per un giorno, arriva un avviso
-    if esiti_feed and not any(e["ok"] for e in esiti_feed):
+    # guasti: se nessun feed risponde per 3 ore, e poi per un giorno, arriva un avviso (SOGLIE_GUASTO).
+    # Contano solo i feed letti in questo giro, non quelli saltati per il passo di 30 minuti.
+    letti = [e for e in esiti_feed if not e.get("saltata")]
+    if letti and not any(e["ok"] for e in letti):
         stato["giri_falliti"] = stato.get("giri_falliti", 0) + 1
-    else:
+        stato.setdefault("fonti_ferme_dal", iso(ora))
+    elif letti:
         stato["giri_falliti"] = 0
-    if stato["giri_falliti"] in (6, 48):
-        ultimo = next((e["nota"] for e in esiti_feed if e["nota"]), "")
-        spedisci(pacchetto_guasto(stato["giri_falliti"], ultimo, pagina_url))
+        stato.pop("fonti_ferme_dal", None)
+        stato.pop("avvisi_guasto", None)
+    if "fonti_ferme_dal" in stato:
+        ore = (ora - datetime.fromisoformat(stato["fonti_ferme_dal"])).total_seconds() / 3600
+        superate = sum(1 for soglia in SOGLIE_GUASTO if ore >= soglia)
+        if superate > stato.get("avvisi_guasto", 0):
+            ultimo = next((e["nota"] for e in letti if e["nota"]), "")
+            spedisci(pacchetto_guasto(ore, ultimo, pagina_url))
+            stato["avvisi_guasto"] = superate
     stato["da_mandare"] = rimaste[-30:]
 
     # pulizia e battito quotidiano (un commit al giorno tiene vivo il repository)
@@ -893,7 +930,7 @@ def dati_pagina(fonti, stato, ora, esiti_feed, esiti_pagine, nuove, mandate, pri
         "uscita": riassunto_uscita(fonti["film"], notizie, ora),
         "giro": {
             "quando": iso(ora),
-            "prossimo": iso(ora + timedelta(minutes=30)),
+            "prossimo": iso(ora + timedelta(minutes=ogni_minuti())),
             "feed_ok": sum(e["ok"] for e in esiti_feed),
             "feed_tot": len(esiti_feed),
             "pagine_ok": sum(e["ok"] for e in esiti_pagine),
