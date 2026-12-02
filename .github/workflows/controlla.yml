@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.pubblica.outputs.page_url }}
+      url: ${{ steps.pubblica2.outputs.page_url || steps.pubblica.outputs.page_url }}
     env:
       PROVA: ${{ inputs.prova_notifica && 'si' || 'no' }}
     steps:
@@ -94,9 +94,25 @@ jobs:
         with:
           path: docs
 
+      # GitHub a volte vede il pacchetto della pagina con qualche secondo di ritardo, e allora la
+      # pubblicazione fallisce (actions/deploy-pages, segnalazione 451). Si aspetta, e se serve si riprova.
+      - name: Aspetta che GitHub veda il pacchetto
+        if: env.PROVA != 'si'
+        run: sleep 15
+
       - name: Pubblica la pagina
         if: env.PROVA != 'si'
         id: pubblica
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Aspetta prima del secondo tentativo
+        if: env.PROVA != 'si' && steps.pubblica.outcome == 'failure'
+        run: sleep 60
+
+      - name: Pubblica la pagina, secondo tentativo
+        if: env.PROVA != 'si' && steps.pubblica.outcome == 'failure'
+        id: pubblica2
         uses: actions/deploy-pages@v5
 
       # Un solo avviso quando un giro va male dopo uno andato bene: i giri rotti dopo non suonano.
