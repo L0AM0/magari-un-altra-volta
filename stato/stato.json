@@ -50,7 +50,8 @@
   "ffd658a5ea83ff7c": "2026-11-27",
   "2f0ff18d851f7f01": "2026-11-29",
   "20d45aa0696b92d1": "2026-12-02",
-  "d154cf855979b599": "2026-12-02"
+  "d154cf855979b599": "2026-12-02",
+  "fc24ba24ef72962f": "2026-12-02"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -103,9 +104,26 @@
   "ecco aldo, giovanni e giacomo sul set del loro nuovo film magari un'altra volta (video)": "2026-11-27",
   "aldo, giovanni e giacomo, prime foto di magari un'altra volta, in sala dal 28 gennaio 2027": "2026-11-29",
   "medusa: i film che vedremo al cinema nel 2027. da aldo, giovanni e giacomo a lillo a carlo verdone": "2026-12-02",
-  "medusa film e i massimi della commedia: da bisio e siani a aldo, giovanni e giacomo, pio e amedeo e il ritorno di verdone": "2026-12-02"
+  "medusa film e i massimi della commedia: da bisio e siani a aldo, giovanni e giacomo, pio e amedeo e il ritorno di verdone": "2026-12-02",
+  "aldo, giovanni e giacomo tornano nel 2027 per un viaggio on the road: medusa ha in serbo piu di una sorpresa per il prossimo anno": "2026-12-02"
  },
  "notizie": [
+  {
+   "id": "fc24ba24ef72962f",
+   "titolo": "Aldo, Giovanni e Giacomo tornano nel 2027 per un viaggio on the road: Medusa ha in serbo più di una sorpresa per il prossimo anno",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPelUzSG94aWJObGVEM0dxd2t6cVZNY2FNWWx1aFYtZXdpamVZOHRsQnRmeUFuaDdGeFQ2NFBialo5Q0dPV2xtRzB3NjhncWJqWk5FSzBUTGJYYmMxalRrd1psMXNEOTlCYWVsRllZOWpIQThTX0pZM0V0WnVXcWhOOTdEY1h5TmYtdzVFNnE5Ty1DZkZpb3EzaTgtcTU5XzhiZnRZRmJIMjExazF00gGyAUFVX3lxTFBhTEx4OGNMUndsN01Sak5TSlZhdm1XajFncGNuUXlBNVp2TEY3WjdJMm1QbmVSVmpYR2Z5MDZ3LVN0OG4tc2dSd0hRUzRlZjZqX01ZLXo2c2xTbVFmNmp5bjlzVFNEMzZJajV5MDV0Wm1fdmp3ZTVobzdtbFNZemkycC1CbDAwTWtfQWpFbngyM3JsVVNLX3pNNzJNamJzbG5wUjk4TU0tUGJMWUs0WmJqZ2c?oc=5",
+   "testata": "Libero",
+   "fonte": "Google News",
+   "data": "2026-12-02T18:45:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-02T19:06:01+01:00",
+   "ts": 1796233500,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
   {
    "id": "20d45aa0696b92d1",
    "titolo": "Medusa: i film che vedremo al cinema nel 2027. Da Aldo, Giovanni e Giacomo a Lillo a Carlo Verdone",
@@ -1018,7 +1036,8 @@
  },
  "coda_riepilogo": [
   "20d45aa0696b92d1",
-  "d154cf855979b599"
+  "d154cf855979b599",
+  "fc24ba24ef72962f"
  ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
@@ -1029,35 +1048,35 @@
  "ultimo_riepilogo": "2026-11-27",
  "letture": {
   "Google News: il titolo": {
-   "quando": "2026-12-02T18:36:01+01:00",
+   "quando": "2026-12-02T19:06:01+01:00",
    "ok": true
   },
   "Google News: titolo e trio": {
-   "quando": "2026-12-02T18:36:01+01:00",
+   "quando": "2026-12-02T19:06:01+01:00",
    "ok": true
   },
   "Google News: il trio e il film": {
-   "quando": "2026-12-02T18:36:01+01:00",
+   "quando": "2026-12-02T19:06:01+01:00",
    "ok": true
   },
   "Google News: anteprime e incontri": {
-   "quando": "2026-12-02T18:36:01+01:00",
+   "quando": "2026-12-02T19:06:01+01:00",
    "ok": true
   },
   "Google News: biglietti": {
-   "quando": "2026-12-02T18:36:01+01:00",
+   "quando": "2026-12-02T19:06:01+01:00",
    "ok": true
   },
   "Google News: il regista": {
-   "quando": "2026-12-02T18:36:01+01:00",
+   "quando": "2026-12-02T19:06:01+01:00",
    "ok": true
   },
   "YouTube: Medusa Film": {
-   "quando": "2026-12-02T18:36:01+01:00",
+   "quando": "2026-12-02T19:06:01+01:00",
    "ok": true
   },
   "YouTube: Aldo Giovanni e Giacomo": {
-   "quando": "2026-12-02T18:36:01+01:00",
+   "quando": "2026-12-02T19:06:01+01:00",
    "ok": true
   }
  }
