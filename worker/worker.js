@@ -4,7 +4,8 @@
 // Sentinella: se GitHub rifiuta il gettone, o se da 30 minuti nessun giro è riuscito e nessuno è in corso,
 // manda un avviso su ntfy. Finché il guasto resta, ripete l'avviso al massimo una volta ogni 6 ore.
 // Se si ferma Cloudflare stesso, questo Worker non può avvisare: sotto resta la pianificazione di GitHub,
-// e la pagina scrive «Controllo in ritardo».
+// ogni 30 minuti sulla carta e a volte con ore di ritardo. La pagina segna «Controllo in ritardo»
+// solo quando anche quella tarda, quindi da sola non dice che il Worker è fermo.
 //
 // I due segreti stanno nelle impostazioni del Worker, mai in questo file:
 //   GITHUB_TOKEN  il gettone fine-grained: solo questo repository, Actions in lettura e scrittura
