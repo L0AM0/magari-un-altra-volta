@@ -1,0 +1,14 @@
+# Configurazione di wrangler, il programma di Cloudflare, per il Worker del controllo (la strategia E).
+# Si pubblica dalla cartella dell'app: npx wrangler deploy --config worker/wrangler.toml
+# Contiene il codice e l'avvio ogni 5 minuti. I segreti GITHUB_TOKEN e NTFY_TOPIC stanno
+# nelle impostazioni del Worker su Cloudflare, mai in questo file.
+name = "magari-un-altra-volta-worker"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[observability]
+enabled = true
