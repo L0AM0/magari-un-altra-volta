@@ -48,7 +48,8 @@
   "96c1fa1b2ab1ae9a": "2026-11-27",
   "d75a06e2961c78a3": "2026-11-27",
   "ffd658a5ea83ff7c": "2026-11-27",
-  "2f0ff18d851f7f01": "2026-11-29"
+  "2f0ff18d851f7f01": "2026-11-29",
+  "20d45aa0696b92d1": "2026-12-02"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -99,9 +100,26 @@
   "\"magari un'altra volta\": aldo, giovanni e giacomo svelano nuovo film · video": "2026-11-27",
   "aldo giovanni e giacomo tornano al cinema con una commedia ambientata fra le televendite degli anni ottanta e novanta, diretta da tobia pass": "2026-11-27",
   "ecco aldo, giovanni e giacomo sul set del loro nuovo film magari un'altra volta (video)": "2026-11-27",
-  "aldo, giovanni e giacomo, prime foto di magari un'altra volta, in sala dal 28 gennaio 2027": "2026-11-29"
+  "aldo, giovanni e giacomo, prime foto di magari un'altra volta, in sala dal 28 gennaio 2027": "2026-11-29",
+  "medusa: i film che vedremo al cinema nel 2027. da aldo, giovanni e giacomo a lillo a carlo verdone": "2026-12-02"
  },
  "notizie": [
+  {
+   "id": "20d45aa0696b92d1",
+   "titolo": "Medusa: i film che vedremo al cinema nel 2027. Da Aldo, Giovanni e Giacomo a Lillo a Carlo Verdone",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBwVXlWNkVQa2RxWTFOd0V6ajN5NmhaNFl2RWoxVTZtQkgtOGJkSDF1eFJxNXdnNmJPd0tDS1NwVWR6eDJDVExQcWpGWkNjbmg3UHZmOTRJYlZRWU9qX2xsTW1QeXNOdkRfYndUcERlaWFCNDBPVmc?oc=5",
+   "testata": "Movieplayer",
+   "fonte": "Google News",
+   "data": "2026-12-02T08:40:46+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-02T08:46:01+01:00",
+   "ts": 1796197246,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
   {
    "id": "9fe734dcaf2ea0ec",
    "titolo": "Giovane content creator bergamasco sul set del nuovo film di Aldo, Giovanni e Giacomo",
@@ -980,7 +998,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "20d45aa0696b92d1"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
@@ -990,35 +1010,35 @@
  "ultimo_riepilogo": "2026-11-27",
  "letture": {
   "Google News: il titolo": {
-   "quando": "2026-12-02T08:11:07+01:00",
+   "quando": "2026-12-02T08:46:01+01:00",
    "ok": true
   },
   "Google News: titolo e trio": {
-   "quando": "2026-12-02T08:11:07+01:00",
+   "quando": "2026-12-02T08:46:01+01:00",
    "ok": true
   },
   "Google News: il trio e il film": {
-   "quando": "2026-12-02T08:11:07+01:00",
+   "quando": "2026-12-02T08:46:01+01:00",
    "ok": true
   },
   "Google News: anteprime e incontri": {
-   "quando": "2026-12-02T08:11:07+01:00",
+   "quando": "2026-12-02T08:46:01+01:00",
    "ok": true
   },
   "Google News: biglietti": {
-   "quando": "2026-12-02T08:11:07+01:00",
+   "quando": "2026-12-02T08:46:01+01:00",
    "ok": true
   },
   "Google News: il regista": {
-   "quando": "2026-12-02T08:11:07+01:00",
+   "quando": "2026-12-02T08:46:01+01:00",
    "ok": true
   },
   "YouTube: Medusa Film": {
-   "quando": "2026-12-02T08:11:07+01:00",
+   "quando": "2026-12-02T08:46:01+01:00",
    "ok": true
   },
   "YouTube: Aldo Giovanni e Giacomo": {
-   "quando": "2026-12-02T08:11:07+01:00",
+   "quando": "2026-12-02T08:46:01+01:00",
    "ok": true
   }
  }
