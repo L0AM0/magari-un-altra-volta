@@ -48,7 +48,6 @@
   "96c1fa1b2ab1ae9a": "2026-11-27",
   "d75a06e2961c78a3": "2026-11-27",
   "ffd658a5ea83ff7c": "2026-11-27",
-  "f4562afd2da2245a": "2026-11-27",
   "2f0ff18d851f7f01": "2026-11-29"
  },
  "visti_titoli": {
@@ -100,26 +99,9 @@
   "\"magari un'altra volta\": aldo, giovanni e giacomo svelano nuovo film · video": "2026-11-27",
   "aldo giovanni e giacomo tornano al cinema con una commedia ambientata fra le televendite degli anni ottanta e novanta, diretta da tobia pass": "2026-11-27",
   "ecco aldo, giovanni e giacomo sul set del loro nuovo film magari un'altra volta (video)": "2026-11-27",
-  "e online la pagina «medusa: scheda del film»": "2026-11-27",
   "aldo, giovanni e giacomo, prime foto di magari un'altra volta, in sala dal 28 gennaio 2027": "2026-11-29"
  },
  "notizie": [
-  {
-   "id": "f4562afd2da2245a",
-   "titolo": "È online la pagina «Medusa: scheda del film»",
-   "link": "https://www.medusa.it/movie/magari-unaltra-volta/",
-   "testata": "Medusa: scheda del film",
-   "fonte": "Pagina sorvegliata",
-   "data": "",
-   "solo_giorno": false,
-   "trovata": "2026-11-27T12:53:13+01:00",
-   "ts": 1795780393,
-   "etichette": [
-    "trailer"
-   ],
-   "urgente": false,
-   "date_uscita": []
-  },
   {
    "id": "9fe734dcaf2ea0ec",
    "titolo": "Giovane content creator bergamasco sul set del nuovo film di Aldo, Giovanni e Giacomo",
