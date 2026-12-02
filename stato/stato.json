@@ -49,7 +49,8 @@
   "d75a06e2961c78a3": "2026-11-27",
   "ffd658a5ea83ff7c": "2026-11-27",
   "2f0ff18d851f7f01": "2026-11-29",
-  "20d45aa0696b92d1": "2026-12-02"
+  "20d45aa0696b92d1": "2026-12-02",
+  "d154cf855979b599": "2026-12-02"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -101,7 +102,8 @@
   "aldo giovanni e giacomo tornano al cinema con una commedia ambientata fra le televendite degli anni ottanta e novanta, diretta da tobia pass": "2026-11-27",
   "ecco aldo, giovanni e giacomo sul set del loro nuovo film magari un'altra volta (video)": "2026-11-27",
   "aldo, giovanni e giacomo, prime foto di magari un'altra volta, in sala dal 28 gennaio 2027": "2026-11-29",
-  "medusa: i film che vedremo al cinema nel 2027. da aldo, giovanni e giacomo a lillo a carlo verdone": "2026-12-02"
+  "medusa: i film che vedremo al cinema nel 2027. da aldo, giovanni e giacomo a lillo a carlo verdone": "2026-12-02",
+  "medusa film e i massimi della commedia: da bisio e siani a aldo, giovanni e giacomo, pio e amedeo e il ritorno di verdone": "2026-12-02"
  },
  "notizie": [
   {
@@ -114,6 +116,22 @@
    "solo_giorno": false,
    "trovata": "2026-12-02T08:46:01+01:00",
    "ts": 1796197246,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
+  {
+   "id": "d154cf855979b599",
+   "titolo": "Medusa Film e i massimi della commedia: da Bisio e Siani a Aldo, Giovanni e Giacomo, Pio e Amedeo e il ritorno di Verdone",
+   "link": "https://www.comingsoon.it/cinema/news/medusa-film-e-i-massimi-della-commedia-da-bisio-e-siani-a-aldo-giovanni-e/n237054/",
+   "testata": "ComingSoon.it",
+   "fonte": "Bing News",
+   "data": "2026-12-01T11:46:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-02T15:16:03+01:00",
+   "ts": 1796121960,
    "etichette": [
     "notizia"
    ],
@@ -999,7 +1017,8 @@
   }
  },
  "coda_riepilogo": [
-  "20d45aa0696b92d1"
+  "20d45aa0696b92d1",
+  "d154cf855979b599"
  ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
