@@ -1034,18 +1034,14 @@
    "letta": true
   }
  },
- "coda_riepilogo": [
-  "20d45aa0696b92d1",
-  "d154cf855979b599",
-  "fc24ba24ef72962f"
- ],
+ "coda_riepilogo": [],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
  "da_mandare": [],
  "battito": "2026-12-02",
  "versione": 1,
- "ultimo_riepilogo": "2026-11-27",
+ "ultimo_riepilogo": "2026-12-02",
  "letture": {
   "Google News: il titolo": {
    "quando": "2026-12-02T19:36:05+01:00",
