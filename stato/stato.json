@@ -52,7 +52,9 @@
   "20d45aa0696b92d1": "2026-12-02",
   "d154cf855979b599": "2026-12-02",
   "fc24ba24ef72962f": "2026-12-02",
-  "4033e63e99b47665": "2026-12-03"
+  "4033e63e99b47665": "2026-12-03",
+  "57d9eab205fdd1f4": "2026-12-04",
+  "e27def674e8c3449": "2026-12-04"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -107,7 +109,9 @@
   "medusa: i film che vedremo al cinema nel 2027. da aldo, giovanni e giacomo a lillo a carlo verdone": "2026-12-02",
   "medusa film e i massimi della commedia: da bisio e siani a aldo, giovanni e giacomo, pio e amedeo e il ritorno di verdone": "2026-12-02",
   "aldo, giovanni e giacomo tornano nel 2027 per un viaggio on the road: medusa ha in serbo piu di una sorpresa per il prossimo anno": "2026-12-02",
-  "aldo, giovanni e giacomo tornano al cinema: il nuovo film esce a gennaio 2027": "2026-12-03"
+  "aldo, giovanni e giacomo tornano al cinema: il nuovo film esce a gennaio 2027": "2026-12-03",
+  "casting per il nuovo film di aldo, giovanni e giacomo: selezione aperta in provincia di ravenna": "2026-12-04",
+  "si cercano comparse per il nuovo film di aldo, giovanni e giacomo": "2026-12-04"
  },
  "notizie": [
   {
@@ -928,6 +932,22 @@
    "partenza": true
   },
   {
+   "id": "57d9eab205fdd1f4",
+   "titolo": "Casting per il nuovo film di Aldo, Giovanni e Giacomo: selezione aperta in provincia di Ravenna",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9yQVVscTlTaUdGcnFqVW42b0ZIcmJmVjdCOG5pRG1SUEpqdjNRckx3VTlZbGhnVXJMLTVrVDdDc051LXJzX3VhdlF6M1ZnUS1oanQtdnpCb0xjMUx3LWNsbC1sMTBydXJuTlhBclVwa3Y?oc=5",
+   "testata": "Casting News",
+   "fonte": "Google News",
+   "data": "2026-06-24T09:00:00+02:00",
+   "solo_giorno": true,
+   "trovata": "2026-12-04T07:06:02+01:00",
+   "ts": 1782284400,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
+  {
    "id": "7fdfa778330df321",
    "titolo": "Casting per il nuovo film di Aldo, Giovanni e Giacomo: selezioni aperte tra Ravenna e Ferrara",
    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObHh0S3hOMnVEVlk0QUh4dlpvZXlvSWZvMU5CUjl5bFhST0xGR3I0NkF2RjI0OVc2amRoZm01b1dHMVFBamJGcUIzVVllNFVHX3o0RHFFVnlIazVYZUZwcUxfOWFNQ09xZUt2MEdYaHVFejZMM2ZyaUtkOF9NY0xjX3ZDUVh2aXo5TlIwMFNzZ1BYSTRVX3ZtQjJ5MWJ2eVhWWGFqNkRua0FxNzZoMURKRFUxWkdzRV8tR0NLYmhndFVNOUJxQ25J?oc=5",
@@ -977,6 +997,22 @@
    "urgente": false,
    "date_uscita": [],
    "partenza": true
+  },
+  {
+   "id": "e27def674e8c3449",
+   "titolo": "Si cercano comparse per il nuovo film di Aldo, Giovanni e Giacomo",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOQmRWZTVKaDBfTUt2dXd1RXRoMnhnSl9KSGVYSWh3RlJZUmd0b2xTVFhNa3pseXVkLUtPajE2M1NXM2ZqaVhPUEVtbzJ3U1h5SHNjcFEzQ09FMlJhcnR6eHFBUEVzcGFicV9MbG5meXByVG4xQzd3cFBfbVYyc1hIZFZjMS1fSW1Ld0ViNUpISWdmMDZRVDIyUg?oc=5",
+   "testata": "Ravenna Web Tv",
+   "fonte": "Google News",
+   "data": "2026-06-23T09:00:00+02:00",
+   "solo_giorno": true,
+   "trovata": "2026-12-04T07:06:02+01:00",
+   "ts": 1782198000,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
   },
   {
    "id": "93dba53d2dbf8652",
@@ -1062,35 +1098,35 @@
  "ultimo_riepilogo": "2026-12-03",
  "letture": {
   "Google News: il titolo": {
-   "quando": "2026-12-04T06:36:01+01:00",
+   "quando": "2026-12-04T07:06:02+01:00",
    "ok": true
   },
   "Google News: titolo e trio": {
-   "quando": "2026-12-04T06:36:01+01:00",
+   "quando": "2026-12-04T07:06:02+01:00",
    "ok": true
   },
   "Google News: il trio e il film": {
-   "quando": "2026-12-04T06:36:01+01:00",
+   "quando": "2026-12-04T07:06:02+01:00",
    "ok": true
   },
   "Google News: anteprime e incontri": {
-   "quando": "2026-12-04T06:36:01+01:00",
+   "quando": "2026-12-04T07:06:02+01:00",
    "ok": true
   },
   "Google News: biglietti": {
-   "quando": "2026-12-04T06:36:01+01:00",
+   "quando": "2026-12-04T07:06:02+01:00",
    "ok": true
   },
   "Google News: il regista": {
-   "quando": "2026-12-04T06:36:01+01:00",
+   "quando": "2026-12-04T07:06:02+01:00",
    "ok": true
   },
   "YouTube: Medusa Film": {
-   "quando": "2026-12-04T06:36:01+01:00",
+   "quando": "2026-12-04T07:06:02+01:00",
    "ok": true
   },
   "YouTube: Aldo Giovanni e Giacomo": {
-   "quando": "2026-12-04T06:36:01+01:00",
+   "quando": "2026-12-04T07:06:02+01:00",
    "ok": true
   }
  }
