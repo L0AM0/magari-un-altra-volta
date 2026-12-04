@@ -54,7 +54,8 @@
   "fc24ba24ef72962f": "2026-12-02",
   "4033e63e99b47665": "2026-12-03",
   "57d9eab205fdd1f4": "2026-12-04",
-  "e27def674e8c3449": "2026-12-04"
+  "e27def674e8c3449": "2026-12-04",
+  "1e663dfc59af9f8e": "2026-12-04"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -111,7 +112,8 @@
   "aldo, giovanni e giacomo tornano nel 2027 per un viaggio on the road: medusa ha in serbo piu di una sorpresa per il prossimo anno": "2026-12-02",
   "aldo, giovanni e giacomo tornano al cinema: il nuovo film esce a gennaio 2027": "2026-12-03",
   "casting per il nuovo film di aldo, giovanni e giacomo: selezione aperta in provincia di ravenna": "2026-12-04",
-  "si cercano comparse per il nuovo film di aldo, giovanni e giacomo": "2026-12-04"
+  "si cercano comparse per il nuovo film di aldo, giovanni e giacomo": "2026-12-04",
+  "aldo, giovanni e giacomo ancora insieme nel 2027 per un viaggio fuori dal comune, ma non e l'unica sorpresa: l'attesa e quasi finita": "2026-12-04"
  },
  "notizie": [
   {
@@ -140,6 +142,22 @@
    "solo_giorno": false,
    "trovata": "2026-12-02T19:06:01+01:00",
    "ts": 1796233500,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
+  {
+   "id": "1e663dfc59af9f8e",
+   "titolo": "Aldo, Giovanni e Giacomo ancora insieme nel 2027 per un viaggio fuori dal comune, ma non è l'unica sorpresa: l'attesa è quasi finita",
+   "link": "https://www.libero.it/magazine/news/aldo-giovanni-giacomo-cinema-2027-medusa-nuovi-film-de-sica-lillo-234011",
+   "testata": "Libero",
+   "fonte": "Bing News",
+   "data": "2026-12-02T12:45:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-04T09:56:02+01:00",
+   "ts": 1796211900,
    "etichette": [
     "notizia"
    ],
@@ -1088,7 +1106,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "1e663dfc59af9f8e"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
