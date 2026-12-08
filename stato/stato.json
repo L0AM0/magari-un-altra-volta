@@ -55,7 +55,8 @@
   "4033e63e99b47665": "2026-12-03",
   "57d9eab205fdd1f4": "2026-12-04",
   "e27def674e8c3449": "2026-12-04",
-  "1e663dfc59af9f8e": "2026-12-04"
+  "1e663dfc59af9f8e": "2026-12-04",
+  "85447bacab2d58f2": "2026-12-09"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -113,7 +114,8 @@
   "aldo, giovanni e giacomo tornano al cinema: il nuovo film esce a gennaio 2027": "2026-12-03",
   "casting per il nuovo film di aldo, giovanni e giacomo: selezione aperta in provincia di ravenna": "2026-12-04",
   "si cercano comparse per il nuovo film di aldo, giovanni e giacomo": "2026-12-04",
-  "aldo, giovanni e giacomo ancora insieme nel 2027 per un viaggio fuori dal comune, ma non e l'unica sorpresa: l'attesa e quasi finita": "2026-12-04"
+  "aldo, giovanni e giacomo ancora insieme nel 2027 per un viaggio fuori dal comune, ma non e l'unica sorpresa: l'attesa e quasi finita": "2026-12-04",
+  "medusa film: il listino presentato alle giornate di cinema 2026": "2026-12-09"
  },
  "notizie": [
   {
@@ -179,6 +181,23 @@
    ],
    "urgente": false,
    "date_uscita": []
+  },
+  {
+   "id": "85447bacab2d58f2",
+   "titolo": "Medusa Film: il listino presentato alle Giornate di Cinema 2026",
+   "link": "https://www.screenweek.it/medusa-film-il-listino-presentato-alle-giornate-di-cinema-2026/",
+   "testata": "ScreenWeek",
+   "fonte": "ScreenWeek",
+   "data": "2026-12-01T21:12:37+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-09T00:11:02+01:00",
+   "ts": 1796155957,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": [],
+   "partenza": true
   },
   {
    "id": "d154cf855979b599",
@@ -1115,30 +1134,6 @@
  "versione": 1,
  "ultimo_riepilogo": "2026-12-04",
  "letture": {
-  "Google News: il titolo": {
-   "quando": "2026-12-09T00:00:59+01:00",
-   "ok": true
-  },
-  "Google News: titolo e trio": {
-   "quando": "2026-12-09T00:00:59+01:00",
-   "ok": true
-  },
-  "Google News: il trio e il film": {
-   "quando": "2026-12-09T00:00:59+01:00",
-   "ok": true
-  },
-  "Google News: anteprime e incontri": {
-   "quando": "2026-12-09T00:00:59+01:00",
-   "ok": true
-  },
-  "Google News: biglietti": {
-   "quando": "2026-12-09T00:00:59+01:00",
-   "ok": true
-  },
-  "Google News: il regista": {
-   "quando": "2026-12-09T00:00:59+01:00",
-   "ok": true
-  },
   "YouTube: Medusa Film": {
    "quando": "2026-12-09T00:00:59+01:00",
    "ok": true
@@ -1146,6 +1141,121 @@
   "YouTube: Aldo Giovanni e Giacomo": {
    "quando": "2026-12-09T00:00:59+01:00",
    "ok": true
+  }
+ },
+ "fonti_lette": [
+  "Bing News: titolo e trio",
+  "Bing News: anteprime",
+  "YouTube: Medusa Film",
+  "YouTube: Aldo Giovanni e Giacomo",
+  "BadTaste",
+  "Movieplayer",
+  "Cinefilos",
+  "ANSA Cinema",
+  "Sky TG24 Spettacolo",
+  "TGCom24 Spettacolo",
+  "Repubblica Cinema",
+  "Sorrisi Cinema",
+  "ScreenWeek",
+  "Everyeye Cinema",
+  "ComingSoon notizie",
+  "Adnkronos Spettacolo"
+ ],
+ "robots": {
+  "https://www.bing.com/news/search?q=%22Magari+un%27altra+volta%22+Aldo+Giovanni+Giacomo&format=rss&mkt=it-IT": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.bing.com/news/search?q=%22Aldo+Giovanni+e+Giacomo%22+anteprima&format=rss&mkt=it-IT": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.badtaste.it/feed": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://movieplayer.it/feed/": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.cinefilos.it/feed": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.ansa.it/sito/notizie/cultura/cinema/cinema_rss.xml": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://tg24.sky.it/rss/tg24_flipboard.spettacolo.xml": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.tgcom24.mediaset.it/rss/spettacolo.xml": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.repubblica.it/rss/spettacoli/cinema/rss2.0.xml": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.sorrisi.com/cinema/feed/": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.screenweek.it/feed": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://cinema.everyeye.it/feed/feed_news_rss.asp": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.comingsoon.it/feedrss/cinema/news/": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.adnkronos.com/RSS_Spettacolo.xml": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.medusa.it/notizia/": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.medusa.it/movie/magari-unaltra-volta/": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.mymovies.it/film/2027/magari-unaltra-volta/cast/": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.aldogiovanniegiacomo.it/": {
+   "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
   }
  }
 }
