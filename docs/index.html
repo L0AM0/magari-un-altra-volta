@@ -806,7 +806,7 @@ function disegnaNovita() {
 function disegnaUrgenti() {
   $('urgenti').replaceChildren(dati.urgenti.length
     ? h('ul', { class: 'elenco' }, dati.urgenti.map(voce))
-    : h('p', { class: 'vuoto' }, 'Per ora nessuna anteprima, incontro, prevendita o cambio di data. Quando il controllo ne trova una, compare qui e ti arriva una notifica sul telefono.'));
+    : h('p', { class: 'vuoto' }, "Per ora nessuna anteprima, incontro, prevendita o cambio di data. Quando il controllo ne trova una, compare qui e ti arriva una notifica sul telefono dall'app ntfy."));
 }
 
 function disegnaBiglietti() {
