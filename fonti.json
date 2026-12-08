@@ -1,4 +1,5 @@
 {
+ "feed_tolti": [{"nome": "Google News, sei ricerche", "tolti": "2026-12-09", "motivo": "il robots.txt di Google News vieta /rss/search ai programmi: al loro posto i giornali con il feed permesso dal loro robots.txt (ricerca/GIORNALI-ROBOTS.json)"}, {"nome": "feed di YouTube /feeds/videos.xml", "tolti": "2026-12-09", "motivo": "vietato dal robots.txt di YouTube: i due canali si leggono con la YouTube Data API v3 e la chiave YOUTUBE_API_KEY"}],
  "pagine_ferme": [{"nome": "The Space Cinema: scheda del film", "tipo": "segnali", "url": "https://www.thespacecinema.it/film/magari-un-altra-volta", "deve_contenere": "magari un'altra volta", "minimo": 200, "segnali": {"acquista": "biglietti", "bigliett": "biglietti", "prevendit": "biglietti", "orari": "biglietti", "anteprim": "anteprima", "trailer": "trailer", "data di uscita": "conferma"}, "motivo": "il 27 novembre 2026 risponde HTTP 403 ai computer di GitHub e 200 da casa, con le stesse intestazioni: il sito non vuole i programmi automatici da quei computer"}],
  "film": {
   "titolo": "Magari un'altra volta",
@@ -38,19 +39,22 @@
   ]
  },
  "feed": [
-  {"nome": "Google News: il titolo", "etichetta": "Google News", "tipo": "google", "q": "\"Magari un'altra volta\""},
-  {"nome": "Google News: titolo e trio", "etichetta": "Google News", "tipo": "google", "q": "\"Magari un'altra volta\" Aldo Giovanni Giacomo"},
-  {"nome": "Google News: il trio e il film", "etichetta": "Google News", "tipo": "google", "q": "\"Aldo Giovanni e Giacomo\" nuovo film"},
-  {"nome": "Google News: anteprime e incontri", "etichetta": "Google News", "tipo": "google", "q": "Aldo Giovanni Giacomo anteprima OR \"saluti in sala\" OR \"incontrano il pubblico\""},
-  {"nome": "Google News: biglietti", "etichetta": "Google News", "tipo": "google", "q": "Aldo Giovanni Giacomo biglietti OR prevendita"},
-  {"nome": "Google News: il regista", "etichetta": "Google News", "tipo": "google", "q": "\"Tobia Passigato\""},
   {"nome": "Bing News: titolo e trio", "etichetta": "Bing News", "tipo": "bing", "q": "\"Magari un'altra volta\" Aldo Giovanni Giacomo"},
   {"nome": "Bing News: anteprime", "etichetta": "Bing News", "tipo": "bing", "q": "\"Aldo Giovanni e Giacomo\" anteprima"},
   {"nome": "YouTube: Medusa Film", "etichetta": "YouTube Medusa Film", "tipo": "youtube", "channel_id": "UCuDqeGdhlLCmPLWAeZriz9w", "solo_titolo": true},
   {"nome": "YouTube: Aldo Giovanni e Giacomo", "etichetta": "YouTube del trio", "tipo": "youtube", "channel_id": "UCH_UdXZzIQpqGm-zUC4U8lg", "solo_titolo": true, "parole_extra": ["trailer", "teaser", "nuovo film", "al cinema", "nelle sale", "in sala"]},
   {"nome": "BadTaste", "etichetta": "BadTaste", "tipo": "rss", "url": "https://www.badtaste.it/feed"},
   {"nome": "Movieplayer", "etichetta": "Movieplayer", "tipo": "rss", "url": "https://movieplayer.it/feed/"},
-  {"nome": "Cinefilos", "etichetta": "Cinefilos", "tipo": "rss", "url": "https://www.cinefilos.it/feed"}
+  {"nome": "Cinefilos", "etichetta": "Cinefilos", "tipo": "rss", "url": "https://www.cinefilos.it/feed"},
+  {"nome": "ANSA Cinema", "etichetta": "ANSA", "tipo": "rss", "url": "https://www.ansa.it/sito/notizie/cultura/cinema/cinema_rss.xml", "aggiunta": "2026-12-09"},
+  {"nome": "Sky TG24 Spettacolo", "etichetta": "Sky TG24", "tipo": "rss", "url": "https://tg24.sky.it/rss/tg24_flipboard.spettacolo.xml", "aggiunta": "2026-12-09"},
+  {"nome": "TGCom24 Spettacolo", "etichetta": "TGCom24", "tipo": "rss", "url": "https://www.tgcom24.mediaset.it/rss/spettacolo.xml", "aggiunta": "2026-12-09"},
+  {"nome": "Repubblica Cinema", "etichetta": "la Repubblica", "tipo": "rss", "url": "https://www.repubblica.it/rss/spettacoli/cinema/rss2.0.xml", "aggiunta": "2026-12-09"},
+  {"nome": "Sorrisi Cinema", "etichetta": "TV Sorrisi e Canzoni", "tipo": "rss", "url": "https://www.sorrisi.com/cinema/feed/", "aggiunta": "2026-12-09"},
+  {"nome": "ScreenWeek", "etichetta": "ScreenWeek", "tipo": "rss", "url": "https://www.screenweek.it/feed", "aggiunta": "2026-12-09"},
+  {"nome": "Everyeye Cinema", "etichetta": "Everyeye Cinema", "tipo": "rss", "url": "https://cinema.everyeye.it/feed/feed_news_rss.asp", "aggiunta": "2026-12-09"},
+  {"nome": "ComingSoon notizie", "etichetta": "ComingSoon", "tipo": "rss", "url": "https://www.comingsoon.it/feedrss/cinema/news/", "aggiunta": "2026-12-09"},
+  {"nome": "Adnkronos Spettacolo", "etichetta": "Adnkronos", "tipo": "rss", "url": "https://www.adnkronos.com/RSS_Spettacolo.xml", "aggiunta": "2026-12-09"}
  ],
  "pagine": [
   {"nome": "Medusa: notizie", "tipo": "elenco", "url": "https://www.medusa.it/notizia/", "deve_contenere": "medusa", "link_contiene": "/notizia/", "filtro": ["magari", "aldo", "giovanni e giacomo"], "gruppo": "notizia"},

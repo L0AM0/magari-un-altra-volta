@@ -6,7 +6,9 @@ La pagina per il telefono: https://l0am0.github.io/magari-un-altra-volta/
 
 ## Come funziona
 
-- Ogni 30 minuti GitHub Actions lancia `controlla.py`. Lo script legge 13 fonti (Google News, Bing News, i canali YouTube di Medusa e del trio, BadTaste, Movieplayer, Cinefilos) e sorveglia 5 pagine (notizie e scheda del film di Medusa, ComingSoon, MYmovies, sito del trio). The Space Cinema e UCI non si lasciano leggere dai computer di GitHub.
+- Ogni 5 minuti un Worker di Cloudflare (`worker/worker.js`) fa partire GitHub Actions, che lancia `controlla.py`; sotto resta la pianificazione di GitHub, ai minuti 7 e 37 di ogni ora, che però arriva anche con ore di ritardo. Lo script legge 16 fonti e sorveglia 5 pagine (notizie e scheda del film di Medusa, ComingSoon, MYmovies, sito del trio). Le fonti: due ricerche di Bing News, i canali YouTube di Medusa e del trio, BadTaste, Movieplayer, Cinefilos e, dal 9 dicembre 2026, nove giornali (ANSA, Sky TG24, TGCom24, la Repubblica, TV Sorrisi e Canzoni, ScreenWeek, Everyeye Cinema, ComingSoon, Adnkronos). The Space Cinema e UCI non si lasciano leggere dai computer di GitHub.
+- Prima di leggere un sito lo script guarda il suo robots.txt, una volta al giorno, e salta gli indirizzi che vieta ai programmi. Per questo dal 9 dicembre 2026 non legge più Google News (`/rss/search` vietato) né i feed di YouTube (`/feeds/videos.xml` vietato): i video si leggono con la YouTube Data API v3 e la chiave `YOUTUBE_API_KEY`. Una fonte nuova, alla prima lettura, fa da partenza e non manda notifiche per gli articoli di prima.
+- Due sentinelle avvisano sul telefono: quella del Worker, se il controllo non riesce da più di 30 minuti; quella di GitHub, nei giri pianificati, se il Worker non fa partire un giro da più di un'ora (con almeno 20 giri del Worker nell'ultima settimana).
 - Non usa intelligenza artificiale e non installa niente: solo la libreria standard di Python.
 - Notifiche con ntfy: subito per anteprime, incontri, biglietti e cambi di data; le altre notizie in un riepilogo dopo le 20. Il primo giro fa solo da partenza e non manda niente.
 - La memoria sta in `stato/stato.json`, salvata dal workflow. La pagina sta in `docs/` ed è pubblicata su GitHub Pages; i dati (`docs/notizie.json`) li scrive lo script a ogni giro.
@@ -18,8 +20,10 @@ La pagina per il telefono: https://l0am0.github.io/magari-un-altra-volta/
 | `controlla.py` | lo script del controllo |
 | `fonti.json` | fonti, pagine sorvegliate, parole delle regole, biglietti, anteprime dei film passati |
 | `docs/index.html` | la pagina da aprire dal telefono |
-| `.github/workflows/controlla.yml` | la pianificazione ogni 30 minuti |
-| `prove/prova_giro.py` | prova senza rete delle regole e delle notifiche |
+| `.github/workflows/controlla.yml` | il giro su GitHub Actions: lo fa partire il Worker, sotto c'è la pianificazione di GitHub |
+| `worker/worker.js` | il Worker di Cloudflare: fa partire il giro ogni 5 minuti, con la sua sentinella |
+| `prove/prova_giro.py` | prova senza rete delle regole, delle notifiche, del robots.txt, di YouTube e della seconda sentinella |
+| `prove/prova_worker.mjs` | prova senza rete del Worker (`node prove/prova_worker.mjs`) |
 | `strumenti/icone.py` | disegna le icone (serve Pillow, una volta sola) |
 
 ## Sul computer
@@ -30,4 +34,4 @@ py -3.12 prove/prova_giro.py
 py -3.12 -m http.server 8765 --directory docs
 ```
 
-Il segreto `NTFY_TOPIC` (il nome dell'argomento ntfy) sta solo nei segreti del repository, mai nei file.
+I segreti `NTFY_TOPIC` (il nome dell'argomento ntfy) e `YOUTUBE_API_KEY` (la chiave della YouTube Data API) stanno solo nei segreti del repository, mai nei file.

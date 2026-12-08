@@ -12,9 +12,13 @@ Uso:
   python controlla.py --prova-notifica   manda solo la notifica di prova
 
 Variabili d'ambiente:
-  NTFY_TOPIC   l'argomento ntfy, segreto; se manca le notifiche non partono
-  NTFY_SERVER  il server ntfy (di norma https://ntfy.sh)
-  PAGINA_URL   l'indirizzo della pagina, aperto toccando il riepilogo
+  NTFY_TOPIC         l'argomento ntfy, segreto; se manca le notifiche non partono
+  NTFY_SERVER        il server ntfy (di norma https://ntfy.sh)
+  PAGINA_URL         l'indirizzo della pagina, aperto toccando il riepilogo
+  YOUTUBE_API_KEY    la chiave della YouTube Data API v3, segreta; se manca YouTube non si legge
+  GH_TOKEN           il gettone del giro di GitHub, per la seconda sentinella
+  GITHUB_EVENT_NAME  «schedule» nei giri pianificati di GitHub: solo lì lavora la seconda sentinella
+  GITHUB_REPOSITORY  il repository, per la seconda sentinella
 """
 from __future__ import annotations
 
@@ -43,21 +47,38 @@ FILE_FONTI = QUI / "fonti.json"
 FILE_STATO = QUI / "stato" / "stato.json"
 FILE_PAGINA = QUI / "docs" / "notizie.json"
 FUSO = ZoneInfo("Europe/Rome")
-AGENTE = "Mozilla/5.0 (compatible; controllo-notizie-film/1.0)"
+NOME_PROGRAMMA = "controllo-notizie-film"  # il nome con cui il programma si presenta ai siti e ai robots.txt
+AGENTE = f"Mozilla/5.0 (compatible; {NOME_PROGRAMMA}/1.0)"
 TEMPO_MASSIMO = 300  # secondi: oltre, le fonti rimaste si saltano e si riprova al giro dopo
 # Dal 2 dicembre 2026 (la strategia E) il giro lo fa partire ogni 5 minuti un Worker di Cloudflare.
-# Google News e i feed di YouTube si leggono comunque al massimo ogni 30 minuti, come prima: i loro
-# robots.txt non permettono questa lettura ai programmi, e con la E non deve diventare sei volte più fitta.
-PASSO_MINIMO = {"google": 30, "youtube": 30}
+# Una fonte con «ogni_minuti» in fonti.json si legge al massimo con quel passo, anche con i giri ogni 5.
+# Dal 9 dicembre 2026 non si leggono più Google News (/rss/search) e i feed di YouTube (/feeds/videos.xml):
+# i loro robots.txt li vietano ai programmi. Al loro posto i giornali e la YouTube Data API.
+# Prima di leggere una fonte si guarda il robots.txt del suo sito, una volta al giorno (ROBOTS_ORE).
+ROBOTS_ORE = 24
+CODICI_4XX = tuple(range(400, 500))
+# YouTube Data API v3: playlistItems.list costa 1 unità, la quota gratuita è di 10.000 al giorno.
+# Due canali a ogni giro, ogni 5 minuti: circa 600 unità al giorno.
+YOUTUBE_API = "https://www.googleapis.com/youtube/v3/playlistItems"
 # L'avviso «nessuna fonte risponde» parte dopo 3 ore e dopo un giorno. Si conta in ore e non in giri:
 # i giri sono ogni 5 minuti con il Worker, ogni 30 o più con la pianificazione di GitHub.
 SOGLIE_GUASTO = (3, 24)
+# Seconda sentinella (dal 9 dicembre 2026), nei giri pianificati di GitHub: se il Worker di Cloudflare
+# non fa partire un giro da più di un'ora, e nell'ultima settimana ne ha fatti partire almeno 20, avvisa.
+# Ripete l'avviso al massimo ogni 6 ore. Il Worker ha la sua sentinella, ma non può avvisare se è fermo lui.
+WORKFLOW = "controlla.yml"
+WORKER_FERMO_DOPO_MINUTI = 60
+WORKER_GIRI_MINIMI = 20
+RIPETI_AVVISO_WORKER_ORE = 6
 ATOM = "{http://www.w3.org/2005/Atom}"
 MEDIA = "{http://search.yahoo.com/mrss/}"
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
         "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 MESI_BREVI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
-RE_DATA = re.compile(r"\b(\d{1,2})(?:°|o)?\s+(" + "|".join(MESI) + r")(?:\s+(20\d\d))?\b")
+MESI_INGLESI = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# Sky TG24 scrive le date del feed in italiano: «mar, 08 dic 2026 22:16:48 GMT»
+RE_DATA_ITALIANA = re.compile(r"\s*(?:[^\s,]+,\s*)?(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4}\s.*)$")
+RE_DATA =re.compile(r"\b(\d{1,2})(?:°|o)?\s+(" + "|".join(MESI) + r")(?:\s+(20\d\d))?\b")
 RE_DATA_NUMERI = re.compile(r"\b(\d{1,2})/(\d{1,2})/(20\d\d)\b")
 RE_SEGNALE_USCITA = re.compile(
     r"\b(?:in sala|nelle sale|al cinema|nei cinema|uscita|uscira|esce|escono|arriva|arrivera|"
@@ -73,7 +94,7 @@ ACCETTA_PAGINA = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.
 APOSTROFI = str.maketrans({"’": "'", "‘": "'", "`": "'", "´": "'"})
 MASSIMO_NOTIZIE = 400
 GIORNI_MEMORIA = 400
-# Google News a volte ripesca articoli di mesi prima: vanno sulla pagina, ma la notifica
+# Le ricerche di notizie a volte ripescano articoli di mesi prima: vanno sulla pagina, ma la notifica
 # parte solo per quelli usciti negli ultimi 10 giorni (o senza data, come le pagine sorvegliate)
 GIORNI_PER_AVVISARE = 10
 ORDINE_GRUPPI = ["anteprima", "biglietti", "data", "trailer", "conferma", "notizia"]
@@ -124,12 +145,9 @@ def ora_leggibile(testo_iso: str, solo_giorno: bool = False) -> str:
     return giorno if solo_giorno else f"{giorno}, {dt:%H:%M}"
 
 
-def ora_inventata(pubblicata: datetime, tipo_fonte: str) -> bool:
-    """Vero quando la fonte dà il giorno ma non l'ora. Google News mette le 07:00 GMT
-    agli articoli non recentissimi (il 27 novembre 2026: 46 notizie su 48)."""
-    utc = pubblicata.astimezone(timezone.utc)
-    if tipo_fonte == "google" and (utc.hour, utc.minute, utc.second) == (7, 0, 0):
-        return True
+def ora_inventata(pubblicata: datetime) -> bool:
+    """Vero quando la fonte dà il giorno ma non l'ora: la mezzanotte esatta.
+    (Fino all'8 dicembre 2026 valevano anche le 07:00 GMT di Google News, che non si legge più.)"""
     return (pubblicata.hour, pubblicata.minute, pubblicata.second) == (0, 0, 0)
 
 
@@ -191,14 +209,17 @@ def descrivi_errore(errore: BaseException | None) -> str:
 
 
 def scarica(url: str, tentativi: int = 2, timeout: int = 15, massimo: int = 5_000_000,
-            accetta: str = ACCETTA_FEED):
-    """Restituisce (codice HTTP, byte, charset). Un 404 o un 410 tornano come codice, senza errore."""
+            accetta: str = ACCETTA_FEED, restituisci=(404, 410), intestazioni: dict | None = None):
+    """Restituisce (codice HTTP, byte, charset). I codici in «restituisci» (di norma 404 e 410)
+    tornano come codice, senza errore, con il corpo della risposta (la YouTube Data API ci scrive il motivo).
+    «intestazioni» si aggiungono alla richiesta: lì va una chiave, mai nell'indirizzo, che finisce nei registri."""
     ultimo = None
     for prova in range(tentativi):
         richiesta = urllib.request.Request(url, headers={
             "User-Agent": AGENTE,
             "Accept": accetta,
             "Accept-Language": "it-IT,it;q=0.9,en;q=0.5",
+            **(intestazioni or {}),
         })
         try:
             with urllib.request.urlopen(richiesta, timeout=timeout) as risposta:
@@ -207,8 +228,15 @@ def scarica(url: str, tentativi: int = 2, timeout: int = 15, massimo: int = 5_00
                     raise ErroreFonte("risposta troppo grande")
                 return risposta.status, dati, risposta.headers.get_content_charset()
         except urllib.error.HTTPError as errore:
-            if errore.code in (404, 410):
-                return errore.code, b"", None
+            if errore.code in restituisci:
+                try:
+                    corpo = errore.read(min(massimo, 200_000))
+                except Exception:  # un errore senza corpo, o il collegamento chiuso: basta il codice
+                    corpo = b""
+                intestazioni_errore = getattr(errore, "headers", None)
+                charset = (intestazioni_errore.get_content_charset()
+                           if hasattr(intestazioni_errore, "get_content_charset") else None)
+                return errore.code, corpo or b"", charset
             ultimo = errore
             if errore.code in (401, 403):
                 break
@@ -228,6 +256,81 @@ def decodifica(dati: bytes, charset: str | None) -> str:
         except (LookupError, UnicodeDecodeError):
             continue
     return dati.decode("utf-8", errors="replace")
+
+
+# ---------------------------------------------------------------- robots.txt
+
+def regole_robots(testo: str, nome: str = NOME_PROGRAMMA) -> list[tuple[bool, str]]:
+    """Le regole (permesso, percorso) del gruppo che nomina questo programma o, se nessuno lo nomina,
+    di «User-agent: *». Come nella RFC 9309: righe User-agent di fila formano un gruppo, che finisce
+    quando dopo le sue regole arriva un altro User-agent."""
+    gruppi: list[dict] = []
+    for riga in testo.lstrip("﻿").splitlines():
+        campo, _, valore = riga.split("#", 1)[0].partition(":")
+        campo, valore = campo.strip().lower(), valore.strip()
+        if campo == "user-agent":
+            if not gruppi or gruppi[-1]["chiuso"]:
+                gruppi.append({"agenti": set(), "regole": [], "chiuso": False})
+            gruppi[-1]["agenti"].add(valore.lower())
+        elif campo in ("allow", "disallow") and gruppi:
+            gruppi[-1]["chiuso"] = True
+            if valore:  # «Disallow:» vuoto non vieta niente
+                gruppi[-1]["regole"].append((campo == "allow", valore))
+    scelti = [g for g in gruppi if nome.lower() in g["agenti"]] or [g for g in gruppi if "*" in g["agenti"]]
+    return [regola for g in scelti for regola in g["regole"]]
+
+
+def corrisponde(percorso: str, schema: str) -> bool:
+    """«*» vale qualunque sequenza di caratteri, «$» alla fine vuol dire che il percorso finisce lì."""
+    ancorato = schema.endswith("$")
+    corpo = schema[:-1] if ancorato else schema
+    espressione = ".*".join(re.escape(pezzo) for pezzo in corpo.split("*"))
+    return re.match(espressione + ("$" if ancorato else ""), percorso, re.DOTALL) is not None
+
+
+def permesso_da_regole(url: str, regole) -> bool:
+    """Vince la regola più lunga che corrisponde; a parità di lunghezza vince Allow. Nessuna regola: permesso."""
+    parti = urllib.parse.urlsplit(url)
+    percorso = urllib.parse.unquote((parti.path or "/") + ("?" + parti.query if parti.query else ""))
+    if percorso == "/robots.txt":
+        return True
+    migliore = (-1, True)
+    for consente, schema in regole:
+        schema = urllib.parse.unquote(schema)
+        if corrisponde(percorso, schema) and (len(schema.encode("utf-8")), consente) > migliore:
+            migliore = (len(schema.encode("utf-8")), consente)
+    return migliore[1]
+
+
+def controlla_robots(url: str, stato: dict, ora: datetime, del_giro: dict) -> tuple[bool, str]:
+    """(si può leggere, nota). Il robots.txt di un sito si rilegge una volta al giorno. Come nella RFC 9309:
+    una risposta 4xx vuol dire nessun divieto; se il file non si raggiunge vale il giudizio di prima, e senza
+    un giudizio di prima la fonte aspetta il giro dopo. «del_giro» evita di chiedere due volte lo stesso file."""
+    memoria = stato.setdefault("robots", {})
+    ricordo = memoria.get(url)
+    if ricordo and ora - datetime.fromisoformat(ricordo["letto"]) < timedelta(hours=ROBOTS_ORE):
+        return ricordo["permesso"], nota_robots(ricordo["permesso"])
+    parti = urllib.parse.urlsplit(url)
+    sito = f"{parti.scheme}://{parti.netloc}"
+    if sito not in del_giro:
+        try:
+            codice, dati, charset = scarica(sito + "/robots.txt", tentativi=1, massimo=500_000,
+                                            accetta="text/plain, */*;q=0.5", restituisci=CODICI_4XX)
+            del_giro[sito] = (codice, regole_robots(decodifica(dati, charset)) if codice == 200 else [])
+        except ErroreFonte:  # errore 5xx o rete: il file non si raggiunge
+            del_giro[sito] = None
+    if del_giro[sito] is None:
+        if ricordo:
+            return ricordo["permesso"], nota_robots(ricordo["permesso"])
+        return False, "il robots.txt del sito oggi non risponde: la leggo quando risponde"
+    codice, regole = del_giro[sito]
+    permesso = codice != 200 or permesso_da_regole(url, regole)
+    memoria[url] = {"letto": iso(ora), "codice": codice, "permesso": permesso}
+    return permesso, nota_robots(permesso)
+
+
+def nota_robots(permesso: bool) -> str:
+    return "" if permesso else "il robots.txt del sito vieta questo indirizzo ai programmi: non la leggo"
 
 
 # ---------------------------------------------------------------- lettura di HTML e feed
@@ -312,6 +415,15 @@ def data_da_testo(testo: str) -> datetime | None:
     try:
         dt = parsedate_to_datetime(testo)
     except (TypeError, ValueError, IndexError):
+        dt = None
+    italiana = RE_DATA_ITALIANA.match(testo) if dt is None else None
+    if italiana and italiana.group(2).lower() in MESI_BREVI:
+        mese = MESI_INGLESI[MESI_BREVI.index(italiana.group(2).lower())]
+        try:
+            dt = parsedate_to_datetime(f"{italiana.group(1)} {mese} {italiana.group(3)}")
+        except (TypeError, ValueError, IndexError):
+            dt = None
+    if dt is None:
         try:
             dt = datetime.fromisoformat(testo.replace("Z", "+00:00"))
         except ValueError:
@@ -368,11 +480,13 @@ def leggi_feed(dati: bytes) -> list[dict]:
             for parte in item:
                 if isinstance(parte.tag, str) and parte.tag.endswith("}Source") and parte.text:
                     testata = parte.text.strip()
-        link = link_reale(testo_figlio(item, "link"))
+        guid = testo_figlio(item, "guid")
+        # Sky TG24 non mette <link>: l'indirizzo dell'articolo è nel <guid>
+        link = link_reale(testo_figlio(item, "link")) or link_sicuro(guid)
         voci.append({
             "titolo": pulisci_html(testo_figlio(item, "title")),
             "link": link,
-            "guid": testo_figlio(item, "guid") or link,
+            "guid": guid or link,
             "data": data_da_testo(testo_figlio(item, "pubDate", "{http://purl.org/dc/elements/1.1/}date")),
             "testata": testata,
             "descrizione": pulisci_html(testo_figlio(item, "description"))[:800],
@@ -381,6 +495,8 @@ def leggi_feed(dati: bytes) -> list[dict]:
 
 
 def indirizzo_feed(fonte: dict) -> str:
+    """L'indirizzo da leggere. Google News resta qui solo perché il robots.txt la fermi se torna in fonti.json:
+    dal 9 dicembre 2026 il suo robots.txt vieta /rss/search e il controllo non la legge."""
     tipo = fonte["tipo"]
     if tipo == "google":
         return "https://news.google.com/rss/search?" + urllib.parse.urlencode(
@@ -388,9 +504,68 @@ def indirizzo_feed(fonte: dict) -> str:
     if tipo == "bing":
         return "https://www.bing.com/news/search?" + urllib.parse.urlencode(
             {"q": fonte["q"], "format": "rss", "mkt": "it-IT"})
-    if tipo == "youtube":
-        return "https://www.youtube.com/feeds/videos.xml?channel_id=" + urllib.parse.quote(fonte["channel_id"])
     return fonte["url"]
+
+
+def errore_youtube(codice: int, risposta) -> str:
+    """Il motivo di un errore della YouTube Data API, in italiano. Il testo inglese di Google non si copia:
+    può contenere il numero del progetto della chiave, e la pagina e i registri sono pubblici."""
+    errore = risposta.get("error") if isinstance(risposta, dict) else None
+    errore = errore if isinstance(errore, dict) else {}
+    motivi = {str(e.get("reason", "")) for e in errore.get("errors", []) if isinstance(e, dict)}
+    motivi |= {str(d.get("reason", "")) for d in errore.get("details", []) if isinstance(d, dict)}
+    motivi.discard("")
+    if motivi & {"API_KEY_INVALID", "keyInvalid"}:
+        return "la chiave della YouTube Data API non è valida"
+    if motivi & {"API_KEY_EXPIRED", "keyExpired"}:
+        return "la chiave della YouTube Data API è scaduta"
+    if motivi & {"quotaExceeded", "dailyLimitExceeded", "RATE_LIMIT_EXCEEDED", "rateLimitExceeded"}:
+        return "finita la quota del giorno della YouTube Data API: torna verso le 9"
+    if motivi & {"accessNotConfigured", "SERVICE_DISABLED"}:
+        return "la YouTube Data API non è attivata nel progetto della chiave"
+    if any(m.startswith("API_KEY_") and m.endswith("_BLOCKED") for m in motivi):
+        return "le restrizioni della chiave non lasciano usare la YouTube Data API da GitHub"
+    if "playlistNotFound" in motivi or codice == 404:
+        return "canale di YouTube non trovato"
+    return f"YouTube Data API: HTTP {codice}" + (f" ({', '.join(sorted(motivi))[:80]})" if motivi else "")
+
+
+def leggi_youtube(fonte: dict, chiave: str) -> list[dict]:
+    """Gli ultimi video del canale con la YouTube Data API v3 (playlistItems.list, 1 unità di quota).
+    La playlist dei caricamenti di un canale «UC…» è «UU…». La chiave va nell'intestazione X-Goog-Api-Key."""
+    canale = fonte["channel_id"]
+    playlist = "UU" + canale[2:] if canale.startswith("UC") else canale
+    url = YOUTUBE_API + "?" + urllib.parse.urlencode(
+        {"part": "snippet,contentDetails", "playlistId": playlist, "maxResults": 15})
+    codice, dati, charset = scarica(url, accetta="application/json", intestazioni={"X-Goog-Api-Key": chiave},
+                                    restituisci=(400, 401, 403, 404))
+    try:
+        risposta = json.loads(decodifica(dati, charset) or "{}")
+    except ValueError:
+        risposta = {}
+    if codice != 200:
+        raise ErroreFonte(errore_youtube(codice, risposta))
+    if not isinstance(risposta, dict):
+        raise ErroreFonte("YouTube Data API: risposta diversa dal solito")
+    voci = []
+    for elemento in risposta.get("items") or []:
+        if not isinstance(elemento, dict):
+            continue
+        snippet = elemento.get("snippet") or {}
+        dettagli = elemento.get("contentDetails") or {}
+        video = dettagli.get("videoId") or (snippet.get("resourceId") or {}).get("videoId") or ""
+        titolo = str(snippet.get("title") or "")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{6,20}", video) or titolo in ("Private video", "Deleted video"):
+            continue
+        voci.append({
+            "titolo": titolo,
+            "link": "https://www.youtube.com/watch?v=" + video,
+            "guid": "yt:video:" + video,  # come nel feed letto fino all'8 dicembre: i video già visti restano visti
+            "data": data_da_testo(str(dettagli.get("videoPublishedAt") or snippet.get("publishedAt") or "")),
+            "testata": str(snippet.get("videoOwnerChannelTitle") or snippet.get("channelTitle") or ""),
+            "descrizione": str(snippet.get("description") or "")[:800],
+        })
+    return voci
 
 
 # ---------------------------------------------------------------- che cosa dice una notizia
@@ -515,7 +690,7 @@ def notizia_da_voce(voce: dict, fonte: dict, regole: dict, film: dict, ora: date
         titolo=titolo, link=voce["link"], testata=testata or fonte["etichetta"],
         fonte=fonte["etichetta"], pubblicata=pubblicata, ora=ora,
         etichette=etichette, regole=regole, date_citate=date_citate,
-        solo_giorno=bool(pubblicata) and ora_inventata(pubblicata, fonte["tipo"]))
+        solo_giorno=bool(pubblicata) and ora_inventata(pubblicata))
 
 
 # ---------------------------------------------------------------- pagine sorvegliate
@@ -695,6 +870,18 @@ def pacchetto_guasto(ore: float, errore: str, pagina_url: str) -> dict:
     }, pagina_url)
 
 
+def pacchetto_worker_fermo(minuti: float, pagina_url: str) -> dict:
+    tempo = f"{round(minuti / 60)} ore" if minuti >= 120 else f"{round(minuti)} minuti"
+    return con_pagina({
+        "title": "Il controllo ogni 5 minuti è fermo",
+        "message": taglia(f"Da circa {tempo} il Worker di Cloudflare non fa partire il controllo del film. "
+                          "Intanto resta solo il controllo lento di GitHub, anche con ore di ritardo: "
+                          "scrivilo a Claude."),
+        "priority": 4,
+        "tags": ["warning"],
+    }, pagina_url)
+
+
 def pacchetto_prova(pagina_url: str) -> dict:
     return con_pagina({
         "title": "Prova: le notifiche del film arrivano",
@@ -705,13 +892,60 @@ def pacchetto_prova(pagina_url: str) -> dict:
     }, pagina_url)
 
 
+# ---------------------------------------------------------------- seconda sentinella
+
+def giri_del_worker(repository: str, gettone: str, ora: datetime) -> tuple[datetime | None, int]:
+    """(quando è stato creato l'ultimo giro fatto partire dal Worker, quanti ne ha fatti partire da 7 giorni fa).
+    Il Worker fa partire il controllo con workflow_dispatch; la pianificazione di GitHub con schedule.
+    Una sola chiamata all'API di GitHub, con il gettone del giro."""
+    da = (ora - timedelta(days=7)).date().isoformat()
+    url = (f"https://api.github.com/repos/{repository}/actions/workflows/{WORKFLOW}/runs?"
+           + urllib.parse.urlencode({"event": "workflow_dispatch", "per_page": 1, "created": f">={da}"}))
+    codice, dati, charset = scarica(url, accetta="application/vnd.github+json", restituisci=(),
+                                    intestazioni={"Authorization": f"Bearer {gettone}",
+                                                  "X-GitHub-Api-Version": "2022-11-28"})
+    risposta = json.loads(decodifica(dati, charset))
+    giri = risposta.get("workflow_runs") or []
+    ultimo = data_da_testo(str(giri[0].get("created_at") or "")) if giri else None
+    return ultimo, int(risposta.get("total_count") or 0)
+
+
+def sentinella_worker(stato: dict, ora: datetime, controllo, pagina_url: str) -> tuple[dict | None, str]:
+    """Nei giri pianificati di GitHub: se il Worker non fa partire un giro da più di un'ora, e nell'ultima
+    settimana ne ha fatti partire almeno 20, prepara l'avviso. Lo ripete al massimo ogni 6 ore.
+    Restituisce (avviso da mandare o None, riga per il registro del giro)."""
+    memoria = stato.setdefault("sentinella_worker", {})
+    try:
+        ultimo, quanti = controllo(ora)
+    except Exception as errore:  # GitHub che non risponde non ferma il giro
+        motivo = str(errore) if isinstance(errore, ErroreFonte) else descrivi_errore(errore)
+        return None, f"Seconda sentinella: l'API di GitHub non risponde ({motivo})"
+    memoria.update(guardato=iso(ora), giri_7_giorni=quanti, ultimo_giro_worker=iso(ultimo) if ultimo else "")
+    if ultimo is None:
+        memoria.pop("avvisato", None)
+        return None, "Seconda sentinella: nessun giro del Worker negli ultimi 7 giorni, nessun avviso"
+    minuti = (ora - ultimo).total_seconds() / 60
+    alle = in_italia(ultimo).strftime("%d/%m %H:%M")
+    if minuti < WORKER_FERMO_DOPO_MINUTI or quanti < WORKER_GIRI_MINIMI:
+        memoria.pop("avvisato", None)
+        return None, f"Seconda sentinella: ultimo giro del Worker il {alle} ({quanti} in 7 giorni), nessun avviso"
+    avvisato = memoria.get("avvisato")
+    if avvisato and ora - datetime.fromisoformat(avvisato) < timedelta(hours=RIPETI_AVVISO_WORKER_ORE):
+        return None, (f"Seconda sentinella: Worker fermo dal {alle}, "
+                      f"avviso già mandato il {in_italia(datetime.fromisoformat(avvisato)):%d/%m %H:%M}")
+    memoria["avvisato"] = iso(ora)
+    return pacchetto_worker_fermo(minuti, pagina_url), f"Seconda sentinella: Worker fermo dal {alle}, avviso mandato"
+
+
 # ---------------------------------------------------------------- un giro
 
 def recente(notizia: dict, ora: datetime) -> bool:
     return not notizia["data"] or notizia["ts"] >= ora.timestamp() - GIORNI_PER_AVVISARE * 86400
 
 
-def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[dict, str]:
+def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str,
+         controllo_worker=None) -> tuple[dict, str]:
+    """Un giro intero. «controllo_worker» c'è solo nei giri pianificati di GitHub: è la seconda sentinella."""
     inizio = time.monotonic()
     ora = adesso()
     oggi = ora.date().isoformat()
@@ -723,17 +957,29 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
     visti_titoli = stato.setdefault("visti_titoli", {})
     notizie = stato.setdefault("notizie", [])
     nuove: list[dict] = []
+    robots_del_giro: dict = {}
+    indirizzi_usati: set[str] = set()
 
-    def registra(notizia: dict) -> None:
+    def registra(notizia: dict, partenza: bool = False) -> None:
+        """«partenza»: la prima lettura di una fonte appena aggiunta. Va sulla pagina, senza notifiche."""
         chiave = normalizza(notizia["titolo"])[:140]
         if notizia["id"] in visti or chiave in visti_titoli:
             return
         visti[notizia["id"]] = oggi
         visti_titoli[chiave] = oggi
-        if primo_giro:
+        if primo_giro or partenza:
             notizia["partenza"] = True
         notizie.append(notizia)
-        nuove.append(notizia)
+        if not partenza:
+            nuove.append(notizia)
+
+    # Le fonti già lette almeno una volta. Una fonte nuova fa da partenza alla sua prima lettura, come il primo
+    # giro: niente notifiche per i suoi articoli vecchi. La lista nasce il 9 dicembre 2026: quel giorno valgono
+    # come già lette le fonti senza «aggiunta» in fonti.json.
+    if not isinstance(stato.get("fonti_lette"), list):
+        stato["fonti_lette"] = [f["nome"] for f in fonti["feed"] if not f.get("aggiunta")]
+    fonti_lette = stato["fonti_lette"]
+    chiave_youtube = os.environ.get("YOUTUBE_API_KEY", "").strip()
 
     esiti_feed = []
     letture = stato.setdefault("letture", {})
@@ -743,32 +989,52 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
         if time.monotonic() - inizio > TEMPO_MASSIMO:
             esito["nota"] = "saltata per tempo, si riprova al giro dopo"
             continue
-        passo = int(fonte.get("ogni_minuti", PASSO_MINIMO.get(fonte["tipo"], 0)))
+        youtube = fonte["tipo"] == "youtube"
+        if youtube and not chiave_youtube:
+            # non è un guasto: «saltata» la tiene fuori dal conto delle fonti che non rispondono
+            esito.update(saltata=True, nota="manca la chiave della YouTube Data API (YOUTUBE_API_KEY)")
+            continue
+        indirizzo = "" if youtube else indirizzo_feed(fonte)
+        indirizzi_usati.add(indirizzo)
+        passo = int(fonte.get("ogni_minuti", 0))
         ultima = letture.get(fonte["nome"]) if passo else None
         if ultima and ora - datetime.fromisoformat(ultima["quando"]) < timedelta(minutes=passo):
             letta_alle = in_italia(datetime.fromisoformat(ultima["quando"])).strftime("%H:%M")
             esito.update(ok=bool(ultima.get("ok")), saltata=True,
                          nota=f"letta alle {letta_alle}: si rilegge ogni {passo} minuti")
             continue
+        if not youtube:  # la YouTube Data API è un servizio con la chiave, non un sito da leggere
+            permesso, nota = controlla_robots(indirizzo, stato, ora, robots_del_giro)
+            if not permesso:
+                esito.update(saltata=True, nota=nota)
+                continue
         if passo:  # conta anche un tentativo andato male: una fonte rotta non si riprova ogni 5 minuti
             letture[fonte["nome"]] = {"quando": iso(ora), "ok": False}
         try:
-            codice, dati, _ = scarica(indirizzo_feed(fonte))
-            if codice != 200:
-                raise ErroreFonte(f"HTTP {codice}")
-            voci = leggi_feed(dati)
+            if youtube:
+                voci = leggi_youtube(fonte, chiave_youtube)
+            else:
+                codice, dati, _ = scarica(indirizzo)
+                if codice != 200:
+                    raise ErroreFonte(f"HTTP {codice}")
+                voci = leggi_feed(dati)
         except Exception as errore:  # una fonte rotta non ferma le altre
             esito["nota"] = descrivi_errore(errore) if not isinstance(errore, ErroreFonte) else str(errore)
             continue
         esito.update(ok=True, voci=len(voci))
         if passo:
             letture[fonte["nome"]]["ok"] = True
+        partenza = fonte["nome"] not in fonti_lette
+        if partenza:
+            fonti_lette.append(fonte["nome"])
+            if not primo_giro:
+                esito["nota"] = "prima lettura: fa da partenza, niente notifiche per gli articoli di prima"
         for voce in voci:
             notizia = notizia_da_voce(voce, fonte, regole, film, ora)
             if notizia is None or notizia["ts"] < limite:
                 continue
             esito["pertinenti"] += 1
-            registra(notizia)
+            registra(notizia, partenza)
 
     esiti_pagine = []
     memoria = stato.setdefault("pagine", {})
@@ -777,6 +1043,11 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
         esiti_pagine.append(esito)
         if time.monotonic() - inizio > TEMPO_MASSIMO:
             esito["nota"] = "saltata per tempo, si riprova al giro dopo"
+            continue
+        indirizzi_usati.add(pagina["url"])
+        permesso, nota = controlla_robots(pagina["url"], stato, ora, robots_del_giro)
+        if not permesso:
+            esito["nota"] = nota
             continue
         ricordo = memoria.setdefault(pagina["url"], {})
         try:
@@ -828,8 +1099,16 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
             stato["coda_riepilogo"] = []
             stato["ultimo_riepilogo"] = oggi
 
+    # seconda sentinella: solo nei giri pianificati di GitHub (vedi main)
+    riga_sentinella = ""
+    if controllo_worker is not None:
+        avviso, riga_sentinella = sentinella_worker(stato, ora, controllo_worker, pagina_url)
+        if avviso:
+            spedisci(avviso)
+
     # guasti: se nessun feed risponde per 3 ore, e poi per un giorno, arriva un avviso (SOGLIE_GUASTO).
-    # Contano solo i feed letti in questo giro, non quelli saltati per il passo di 30 minuti.
+    # Contano solo i feed letti in questo giro, non quelli saltati per il loro passo («ogni_minuti»),
+    # per il robots.txt o per la chiave di YouTube che manca.
     letti = [e for e in esiti_feed if not e.get("saltata")]
     if letti and not any(e["ok"] for e in letti):
         stato["giri_falliti"] = stato.get("giri_falliti", 0) + 1
@@ -852,6 +1131,14 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
     for diz in (visti, visti_titoli):
         for chiave in [k for k, v in diz.items() if v < soglia]:
             del diz[chiave]
+    nomi = {f["nome"] for f in fonti["feed"]}
+    for nome in [n for n in letture if n not in nomi]:  # fonti tolte da fonti.json (Google News il 9 dicembre)
+        del letture[nome]
+    stato["fonti_lette"] = [n for n in fonti_lette if n in nomi]
+    robots = stato.setdefault("robots", {})
+    if time.monotonic() - inizio <= TEMPO_MASSIMO:  # con fonti saltate per tempo non si sa quali indirizzi servono
+        for indirizzo in [i for i in robots if i not in indirizzi_usati]:
+            del robots[indirizzo]
     notizie.sort(key=lambda n: n["ts"], reverse=True)
     del notizie[MASSIMO_NOTIZIE:]
     stato["battito"] = oggi
@@ -868,7 +1155,10 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str) -> tuple[di
         f"nel riepilogo della sera: {len(stato['coda_riepilogo'])}",
         f"Tempo: {time.monotonic() - inizio:.0f} secondi",
     ]
+    if riga_sentinella:
+        righe.append(riga_sentinella)
     righe += [f"  non letta: {e['nome']} ({e['nota']})" for e in esiti_feed + esiti_pagine if not e["ok"]]
+    righe += [f"  {e['nome']}: {e['nota']}" for e in esiti_feed if e["ok"] and e["nota"].startswith("prima lettura")]
     return pagina, "\n".join(righe)
 
 
@@ -999,7 +1289,15 @@ def main(argomenti=None) -> int:
     with open(FILE_FONTI, encoding="utf-8") as f:
         fonti = json.load(f)
     stato = carica_stato()
-    pagina, riassunto = giro(fonti, stato, args.senza_notifiche, pagina_url)
+    # La seconda sentinella guarda il Worker di Cloudflare solo nei giri pianificati di GitHub («schedule»):
+    # i giri del Worker sono la cosa da controllare, e un Worker fermo non li fa partire.
+    controllo_worker = None
+    repository = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    gettone = os.environ.get("GH_TOKEN", "").strip()
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and repository and gettone:
+        def controllo_worker(ora):
+            return giri_del_worker(repository, gettone, ora)
+    pagina, riassunto = giro(fonti, stato, args.senza_notifiche, pagina_url, controllo_worker)
     salva_json(FILE_STATO, stato)
     salva_json(FILE_PAGINA, pagina)
     print(riassunto)

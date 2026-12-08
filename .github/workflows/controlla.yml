@@ -52,10 +52,15 @@ jobs:
           PAGINA_URL: ${{ steps.pagine.outputs.base_url }}/
         run: python3 controlla.py --prova-notifica
 
+      # Dal 9 dicembre 2026: YOUTUBE_API_KEY è la chiave della YouTube Data API, fra i segreti del repository
+      # (finché manca, YouTube si salta e la pagina lo dice). GH_TOKEN serve alla seconda sentinella, che nei
+      # giri pianificati guarda se il Worker di Cloudflare fa ancora partire i giri.
       - name: Controlla fonti e pagine
         if: env.PROVA != 'si'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
           PAGINA_URL: ${{ steps.pagine.outputs.base_url }}/
           OGNI_MINUTI: ${{ inputs.ogni_minuti || '30' }}
         run: python3 controlla.py
