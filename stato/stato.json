@@ -56,7 +56,8 @@
   "57d9eab205fdd1f4": "2026-12-04",
   "e27def674e8c3449": "2026-12-04",
   "1e663dfc59af9f8e": "2026-12-04",
-  "85447bacab2d58f2": "2026-12-09"
+  "85447bacab2d58f2": "2026-12-09",
+  "c753f2bd9334f317": "2026-12-09"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -115,7 +116,8 @@
   "casting per il nuovo film di aldo, giovanni e giacomo: selezione aperta in provincia di ravenna": "2026-12-04",
   "si cercano comparse per il nuovo film di aldo, giovanni e giacomo": "2026-12-04",
   "aldo, giovanni e giacomo ancora insieme nel 2027 per un viaggio fuori dal comune, ma non e l'unica sorpresa: l'attesa e quasi finita": "2026-12-04",
-  "medusa film: il listino presentato alle giornate di cinema 2026": "2026-12-09"
+  "medusa film: il listino presentato alle giornate di cinema 2026": "2026-12-09",
+  "aldo, giovanni e giacomo: \"tre uomini e una gamba\" diventa gta 6, la gag e tutta da ridere": "2026-12-09"
  },
  "notizie": [
   {
@@ -214,6 +216,23 @@
    ],
    "urgente": false,
    "date_uscita": []
+  },
+  {
+   "id": "c753f2bd9334f317",
+   "titolo": "Aldo, Giovanni e Giacomo: \"Tre uomini e una gamba\" diventa GTA 6, la gag è tutta da ridere",
+   "link": "https://www.lastampa.it/spettacoli/2026/11/19/video/aldo_giovanni_giacomo_tre_uomini_una_gamba_gta_6_gag-15802699/",
+   "testata": "La Stampa",
+   "fonte": "Bing News",
+   "data": "2026-11-18T18:52:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-09T18:25:59+01:00",
+   "ts": 1795024320,
+   "etichette": [
+    "anteprima"
+   ],
+   "urgente": true,
+   "date_uscita": [],
+   "partenza": true
   },
   {
    "id": "9fe734dcaf2ea0ec",
@@ -1133,21 +1152,9 @@
  "battito": "2026-12-09",
  "versione": 1,
  "ultimo_riepilogo": "2026-12-04",
- "letture": {
-  "YouTube: Medusa Film": {
-   "quando": "2026-12-09T00:00:59+01:00",
-   "ok": true
-  },
-  "YouTube: Aldo Giovanni e Giacomo": {
-   "quando": "2026-12-09T00:00:59+01:00",
-   "ok": true
-  }
- },
+ "letture": {},
  "fonti_lette": [
   "Bing News: titolo e trio",
-  "Bing News: anteprime",
-  "YouTube: Medusa Film",
-  "YouTube: Aldo Giovanni e Giacomo",
   "BadTaste",
   "Movieplayer",
   "Cinefilos",
@@ -1159,15 +1166,12 @@
   "ScreenWeek",
   "Everyeye Cinema",
   "ComingSoon notizie",
-  "Adnkronos Spettacolo"
+  "Adnkronos Spettacolo",
+  "Bing News: anteprime e incontri",
+  "Bing News: biglietti"
  ],
  "robots": {
   "https://www.bing.com/news/search?q=%22Magari+un%27altra+volta%22+Aldo+Giovanni+Giacomo&format=rss&mkt=it-IT": {
-   "letto": "2026-12-09T00:11:02+01:00",
-   "codice": 200,
-   "permesso": true
-  },
-  "https://www.bing.com/news/search?q=%22Aldo+Giovanni+e+Giacomo%22+anteprima&format=rss&mkt=it-IT": {
    "letto": "2026-12-09T00:11:02+01:00",
    "codice": 200,
    "permesso": true
@@ -1254,6 +1258,16 @@
   },
   "https://www.aldogiovanniegiacomo.it/": {
    "letto": "2026-12-09T00:11:02+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.bing.com/news/search?q=Aldo+Giovanni+Giacomo+%28anteprima+OR+%22saluti+in+sala%22+OR+%22incontrano+il+pubblico%22%29&format=rss&mkt=it-IT": {
+   "letto": "2026-12-09T18:25:59+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.bing.com/news/search?q=Aldo+Giovanni+Giacomo+%28biglietti+OR+prevendita%29&format=rss&mkt=it-IT": {
+   "letto": "2026-12-09T18:25:59+01:00",
    "codice": 200,
    "permesso": true
   }
