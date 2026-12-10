@@ -67,6 +67,17 @@ scartate = [
 for titolo in scartate:
     controlla_che(c.notizia_da_voce(voce(titolo), FEED, REGOLE, FILM, ORA) is None, f"scartata: «{titolo}»")
 
+# il 9 dicembre 2026 la ricerca di Bing sulle anteprime ha messo fra le urgenti un video de La Stampa su una gag
+# del trio in GTA 6, con una parola del film nella descrizione: senza il titolo del film la scartano «gta» e
+# «videogioc». La seconda voce e le descrizioni sono di prova: quella di Bing del 9 dicembre non c'è più.
+for titolo, descrizione in [
+    ('Aldo, Giovanni e Giacomo: "Tre uomini e una gamba" diventa GTA 6, la gag è tutta da ridere',
+     "Un'anteprima della gag che gira sui social"),
+    ("Aldo, Giovanni e Giacomo nel videogioco: un'anteprima della scena di Tre uomini e una gamba", ""),
+]:
+    controlla_che(c.notizia_da_voce(dict(voce(titolo), descrizione=descrizione), FEED, REGOLE, FILM, ORA) is None,
+                  f"scartata: «{titolo}»")
+
 scheda = dict(voce("Trailer Magari un'altra volta"), testata="MYmovies")
 controlla_che(c.notizia_da_voce(scheda, FEED, REGOLE, FILM, ORA) is None,
               "scartata la pagina fissa «Trailer» di MYmovies, che il trailer non ce l'ha")

@@ -24,7 +24,7 @@
   "contesto": ["aldo", "giovanni e giacomo", "trio", "medusa", "passigato", "film", "cinema", "sala", "trailer", "teaser", "poster", "locandina", "uscita", "set", "riprese", "commedia", "cast", "anteprim", "bigliett", "prevendit"],
   "trio": ["aldo", "giovanni", "giacomo"],
   "parole_film": ["nuovo film", "anteprim", "saluti in sala", "in sala dal", "al cinema dal", "nelle sale dal", "medusa", "passigato", "riprese", "sul set", "prevendit", "bigliett", "magari un"],
-  "escludi_senza_titolo": ["stasera in tv", "in tv stasera", "film in tv", "in onda", "palinsesto", "canale 5", "italia 1", "rete 4", "tv8", "rai 1", "rai 2", "rai 3", "rai movie", "netflix", "prime video", "sky cinema"],
+  "escludi_senza_titolo": ["stasera in tv", "in tv stasera", "film in tv", "in onda", "palinsesto", "canale 5", "italia 1", "rete 4", "tv8", "rai 1", "rai 2", "rai 3", "rai movie", "netflix", "prime video", "sky cinema", "gta", "videogioc"],
   "gruppi": {
    "anteprima": ["anteprim", "saluti in sala", "saluto in sala", "salutano il pubblico", "saluteranno", "incontra il pubblico", "incontrano il pubblico", "incontreranno il pubblico", "incontro con il pubblico", "incontro con il cast", "con il cast in sala", "cast in sala", "in sala con", "in persona", "tour nei cinema", "tour nelle sale", "tour promozionale", "red carpet", "premiere", "prima nazionale", "prima assoluta", "evento speciale", "ospiti in sala", "gratis al cinema", "registrazione gratuita", "posti limitati"],
    "biglietti": ["bigliett", "prevendit", "in vendita", "acquista", "sold out", "esaurit", "prenota il", "posti disponibili"],
