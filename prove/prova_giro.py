@@ -575,5 +575,45 @@ controlla_che(len(presi) == 2 and callable(presi[0]) and presi[1] is None,
               "main accende la seconda sentinella solo nei giri pianificati («schedule»)")
 c.adesso = ADESSO_VERO
 
+# ----- dal 12 dicembre 2026: la data scritta accanto al titolo nelle pagine a elenco
+# quel giorno alle 16:05 la pagina delle notizie di Medusa è passata da 13 a 104 link, tutto l'archivio:
+# due notizie del trio del 2022 e del 2020 sono finite nel riepilogo della sera come novità
+elenco_medusa = next(p for p in FONTI["pagine"] if p["tipo"] == "elenco")
+
+
+def pagina_elenco(*voci):
+    righe = "".join(f'<li><a href="/notizia/{indirizzo}/">{testo}</a></li>' for indirizzo, testo in voci)
+    return ("<html><body><h1>Medusa Film: notizie</h1><p>" + "Le notizie di Medusa Film. " * 15
+            + "</p><ul>" + righe + "</ul></body></html>").encode("utf-8")
+
+
+partenza = ("ficarra-e-picone-iniziano-le-riprese", "Dal set Ficarra e Picone iniziano le riprese 3 ottobre 2025")
+ricordo = {}
+nuove, _ = c.guarda_pagina(elenco_medusa, 200, pagina_elenco(partenza), "utf-8", ricordo, REGOLE, FILM, ORA)
+controlla_che(not nuove and ricordo.get("letta"), "la prima lettura della pagina a elenco fa solo da partenza")
+archivio = [
+    ("aldo-giovanni-e-giacomo-sul-set-del-nuovo-film-il-piu-bel-giorno-della-nostra-vita",
+     "Dal set ALDO, GIOVANNI e GIACOMO sul set del nuovo film IL PIÙ BEL GIORNO DELLA NOSTRA VITA 21 giugno 2022"),
+    ("dal-15-maggio-sulle-piattaforme-tvod-lultimo-film-di-aldo-giovanni-e-giacomo",
+     "Annunci e uscite Dal 15 maggio sulle piattaforme TVOD l’ultimo film di Aldo, Giovanni e Giacomo 13 maggio 2020"),
+    ("magari-unaltra-volta-le-anteprime-con-il-cast",
+     "Anteprime Magari un’altra volta: le anteprime con il cast 9 dicembre 2026"),
+    ("aldo-giovanni-e-giacomo-tornano-al-cinema", "Aldo, Giovanni e Giacomo tornano al cinema"),
+]
+nuove, _ = c.guarda_pagina(elenco_medusa, 200, pagina_elenco(partenza, *archivio), "utf-8", ricordo, REGOLE, FILM,
+                           ORA)
+per_link = {n["link"].rstrip("/").rsplit("/", 1)[-1]: n for n in nuove}
+vecchia, tvod, anteprima, senza_data = (per_link.get(indirizzo) for indirizzo, _ in archivio)
+controlla_che(len(nuove) == 4, "le quattro notizie nuove dell'elenco diventano notizie")
+controlla_che(vecchia and vecchia["data"][:10] == "2022-06-21" and not c.recente(vecchia, ORA),
+              "una notizia d'archivio del 21 giugno 2022 prende la sua data e l'avviso non parte")
+controlla_che(tvod and tvod["data"][:10] == "2020-05-13" and not c.recente(tvod, ORA),
+              "«Dal 15 maggio … 13 maggio 2020»: vale la data con l'anno in fondo, non il 15 maggio")
+controlla_che(anteprima and anteprima["data"][:10] == "2026-12-09" and anteprima["solo_giorno"]
+              and c.recente(anteprima, ORA),
+              "una notizia del giorno prima prende la sua data, solo il giorno, e l'avviso parte")
+controlla_che(senza_data and senza_data["data"] == "" and c.recente(senza_data, ORA),
+              "una notizia senza data nel testo resta com'era: l'avviso parte")
+
 print(f"\n{len(errori)} errori")
 sys.exit(1 if errori else 0)

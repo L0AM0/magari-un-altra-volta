@@ -95,7 +95,8 @@ APOSTROFI = str.maketrans({"’": "'", "‘": "'", "`": "'", "´": "'"})
 MASSIMO_NOTIZIE = 400
 GIORNI_MEMORIA = 400
 # Le ricerche di notizie a volte ripescano articoli di mesi prima: vanno sulla pagina, ma la notifica
-# parte solo per quelli usciti negli ultimi 10 giorni (o senza data, come le pagine sorvegliate)
+# parte solo per quelli usciti negli ultimi 10 giorni (o senza data, come le pagine sorvegliate).
+# Dal 12 dicembre 2026 le pagine a elenco danno la data scritta accanto al titolo (data_in_fondo).
 GIORNI_PER_AVVISARE = 10
 ORDINE_GRUPPI = ["anteprima", "biglietti", "data", "trailer", "conferma", "notizia"]
 NOMI_GRUPPI = {
@@ -695,12 +696,28 @@ def notizia_da_voce(voce: dict, fonte: dict, regole: dict, film: dict, ora: date
 
 # ---------------------------------------------------------------- pagine sorvegliate
 
+def data_in_fondo(testo: str) -> datetime | None:
+    """La data che una pagina a elenco scrive accanto al titolo: l'ultima con l'anno, a mezzanotte.
+    Il 12 dicembre 2026 Medusa ha messo in pagina tutto l'archivio («… 21 giugno 2022») e, senza data,
+    ogni notizia d'archivio sembrava appena uscita. «Dal 15 maggio», senza anno, non conta."""
+    con_anno = [m for m in RE_DATA.finditer(normalizza(testo)) if m.group(3)]
+    if not con_anno:
+        return None
+    giorno, mese, anno = con_anno[-1].groups()
+    try:
+        return datetime(int(anno), MESI.index(mese) + 1, int(giorno), tzinfo=FUSO)
+    except ValueError:
+        return None
+
+
 def notizia_da_pagina(pagina: dict, titolo: str, gruppi, regole: dict, ora: datetime,
-                      date_citate=(), link: str = "", chiave: str = "") -> dict:
+                      date_citate=(), link: str = "", chiave: str = "",
+                      pubblicata: datetime | None = None) -> dict:
     return crea_notizia(
         chiave="pagina|" + (chiave or f"{pagina['url']}|{titolo}"),
         titolo=titolo, link=link or pagina["url"], testata=pagina["nome"], fonte="Pagina sorvegliata",
-        pubblicata=None, ora=ora, etichette=list(gruppi), regole=regole, date_citate=date_citate)
+        pubblicata=pubblicata, ora=ora, etichette=list(gruppi), regole=regole, date_citate=date_citate,
+        solo_giorno=pubblicata is not None)
 
 
 def guarda_pagina(pagina: dict, codice: int, dati: bytes, charset, ricordo: dict,
@@ -778,7 +795,8 @@ def guarda_pagina(pagina: dict, codice: int, dati: bytes, charset, ricordo: dict
             if contiene(insieme, filtro):
                 gruppi = etichette_di(insieme, regole) or [pagina.get("gruppo", "notizia")]
                 nuove.append(notizia_da_pagina(pagina, testo_link or indirizzo, gruppi, regole, ora,
-                                               link=indirizzo, chiave=indirizzo))
+                                               link=indirizzo, chiave=indirizzo,
+                                               pubblicata=data_in_fondo(testo_link)))
         ricordo["link_visti"] = sorted(visti | set(testi))
         nota = f"{len(testi)} notizie nell'elenco"
     else:
