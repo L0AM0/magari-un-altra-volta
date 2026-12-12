@@ -125,38 +125,6 @@
  },
  "notizie": [
   {
-   "id": "1266169f325f8548",
-   "titolo": "Dal set ALDO, GIOVANNI e GIACOMO sul set del nuovo film IL PIÙ BEL GIORNO DELLA NOSTRA VITA 21 giugno 2022",
-   "link": "https://www.medusa.it/notizia/aldo-giovanni-e-giacomo-sul-set-del-nuovo-film-il-piu-bel-giorno-della-nostra-vita/",
-   "testata": "Medusa: notizie",
-   "fonte": "Pagina sorvegliata",
-   "data": "",
-   "solo_giorno": false,
-   "trovata": "2026-12-12T16:05:58+01:00",
-   "ts": 1797087958,
-   "etichette": [
-    "notizia"
-   ],
-   "urgente": false,
-   "date_uscita": []
-  },
-  {
-   "id": "9756ebc6199d0e33",
-   "titolo": "Annunci e uscite Dal 15 maggio sulle piattaforme TVOD l’ultimo film di Aldo, Giovanni e Giacomo 13 maggio 2020 · Odio l’estate",
-   "link": "https://www.medusa.it/notizia/dal-15-maggio-sulle-piattaforme-tvod-lultimo-film-di-aldo-giovanni-e-giacomo/",
-   "testata": "Medusa: notizie",
-   "fonte": "Pagina sorvegliata",
-   "data": "",
-   "solo_giorno": false,
-   "trovata": "2026-12-12T16:05:58+01:00",
-   "ts": 1797087958,
-   "etichette": [
-    "notizia"
-   ],
-   "urgente": false,
-   "date_uscita": []
-  },
-  {
    "id": "4033e63e99b47665",
    "titolo": "Aldo, Giovanni e Giacomo tornano al cinema: il nuovo film esce a gennaio 2027",
    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYXpESFZkOTdQcVVvYWVHcHF6YUZsQmdYUXFlR3lwZVhLczJGUWVaY2loVm41VGVGOWQ3MGQyMHcxSnhmWXhTdlVNRjBmblpYbFZ3ZVJfVGVNTUc5a3dVS3ctcjRRSWUyZG55aUNEamxKdm0zd1ZoOTh2OXlYQjJsTmVnM1dyaFY3VVlOZm1sSkRFMTQ4T0VMYlFvNkFnVlJvb2VJMTBGS04yWWpPanZ4MlUwRzZMUQ?oc=5",
@@ -1122,6 +1090,38 @@
    "urgente": false,
    "date_uscita": [],
    "partenza": true
+  },
+  {
+   "id": "1266169f325f8548",
+   "titolo": "Dal set ALDO, GIOVANNI e GIACOMO sul set del nuovo film IL PIÙ BEL GIORNO DELLA NOSTRA VITA 21 giugno 2022",
+   "link": "https://www.medusa.it/notizia/aldo-giovanni-e-giacomo-sul-set-del-nuovo-film-il-piu-bel-giorno-della-nostra-vita/",
+   "testata": "Medusa: notizie",
+   "fonte": "Pagina sorvegliata",
+   "data": "2022-06-21T00:00:00+02:00",
+   "solo_giorno": true,
+   "trovata": "2026-12-12T16:05:58+01:00",
+   "ts": 1655762400,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
+  {
+   "id": "9756ebc6199d0e33",
+   "titolo": "Annunci e uscite Dal 15 maggio sulle piattaforme TVOD l’ultimo film di Aldo, Giovanni e Giacomo 13 maggio 2020 · Odio l’estate",
+   "link": "https://www.medusa.it/notizia/dal-15-maggio-sulle-piattaforme-tvod-lultimo-film-di-aldo-giovanni-e-giacomo/",
+   "testata": "Medusa: notizie",
+   "fonte": "Pagina sorvegliata",
+   "data": "2020-05-13T00:00:00+02:00",
+   "solo_giorno": true,
+   "trovata": "2026-12-12T16:05:58+01:00",
+   "ts": 1589320800,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
   }
  ],
  "pagine": {
