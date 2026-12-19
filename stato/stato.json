@@ -59,7 +59,8 @@
   "85447bacab2d58f2": "2026-12-09",
   "c753f2bd9334f317": "2026-12-09",
   "1266169f325f8548": "2026-12-12",
-  "9756ebc6199d0e33": "2026-12-12"
+  "9756ebc6199d0e33": "2026-12-12",
+  "a9819c9f3b9763d5": "2026-12-19"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -121,7 +122,8 @@
   "medusa film: il listino presentato alle giornate di cinema 2026": "2026-12-09",
   "aldo, giovanni e giacomo: \"tre uomini e una gamba\" diventa gta 6, la gag e tutta da ridere": "2026-12-09",
   "dal set aldo, giovanni e giacomo sul set del nuovo film il piu bel giorno della nostra vita 21 giugno 2022": "2026-12-12",
-  "annunci e uscite dal 15 maggio sulle piattaforme tvod l'ultimo film di aldo, giovanni e giacomo 13 maggio 2020 · odio l'estate": "2026-12-12"
+  "annunci e uscite dal 15 maggio sulle piattaforme tvod l'ultimo film di aldo, giovanni e giacomo 13 maggio 2020 · odio l'estate": "2026-12-12",
+  "aldo, giovanni e giacomo, le prime immagini del nuovo film": "2026-12-19"
  },
  "notizie": [
   {
@@ -596,6 +598,22 @@
    "date_uscita": [
     "2027-01-28"
    ]
+  },
+  {
+   "id": "a9819c9f3b9763d5",
+   "titolo": "Aldo, Giovanni e Giacomo, le prime immagini del nuovo film",
+   "link": "https://video.sky.it/news/spettacolo/cinema/video/aldo-giovanni-giacomo-film-magari-un-altra-volta-1109138",
+   "testata": "Sky",
+   "fonte": "Bing News",
+   "data": "2026-07-02T10:50:00+02:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-19T18:16:07+01:00",
+   "ts": 1782982200,
+   "etichette": [
+    "trailer"
+   ],
+   "urgente": false,
+   "date_uscita": []
   },
   {
    "id": "dda2ebdeb604fd0b",
