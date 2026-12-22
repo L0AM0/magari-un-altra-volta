@@ -60,7 +60,8 @@
   "c753f2bd9334f317": "2026-12-09",
   "1266169f325f8548": "2026-12-12",
   "9756ebc6199d0e33": "2026-12-12",
-  "a9819c9f3b9763d5": "2026-12-19"
+  "a9819c9f3b9763d5": "2026-12-19",
+  "1dafcf777af77b61": "2026-12-22"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -123,9 +124,29 @@
   "aldo, giovanni e giacomo: \"tre uomini e una gamba\" diventa gta 6, la gag e tutta da ridere": "2026-12-09",
   "dal set aldo, giovanni e giacomo sul set del nuovo film il piu bel giorno della nostra vita 21 giugno 2022": "2026-12-12",
   "annunci e uscite dal 15 maggio sulle piattaforme tvod l'ultimo film di aldo, giovanni e giacomo 13 maggio 2020 · odio l'estate": "2026-12-12",
-  "aldo, giovanni e giacomo, le prime immagini del nuovo film": "2026-12-19"
+  "aldo, giovanni e giacomo, le prime immagini del nuovo film": "2026-12-19",
+  "«comingsoon: scheda del film»: la data d'uscita passa da «n.d.» a «28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | fil": "2026-12-22"
  },
  "notizie": [
+  {
+   "id": "1dafcf777af77b61",
+   "titolo": "«ComingSoon: scheda del film»: la data d'uscita passa da «n.d.» a «28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | film | 2027 | magari un'altra volta | trama e cast trama e cast video recensione streaming foto news la trama di magari un'altra volta magari un'altra volta, diret",
+   "link": "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/",
+   "testata": "ComingSoon: scheda del film",
+   "fonte": "Pagina sorvegliata",
+   "data": "",
+   "solo_giorno": false,
+   "trovata": "2026-12-22T17:36:07+01:00",
+   "ts": 1797957367,
+   "etichette": [
+    "conferma"
+   ],
+   "urgente": false,
+   "date_uscita": [
+    "2027-01-28",
+    "2027-01-28"
+   ]
+  },
   {
    "id": "4033e63e99b47665",
    "titolo": "Aldo, Giovanni e Giacomo tornano al cinema: il nuovo film esce a gennaio 2027",
@@ -1258,7 +1279,7 @@
   },
   "https://www.thespacecinema.it/film/magari-un-altra-volta": {},
   "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/": {
-   "valore": "n.d.",
+   "valore": "28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | film | 2027 | magari un'altra volta | trama e cast trama e cast video recensione streaming foto news la trama di magari un'altra volta magari un'altra volta, diretto da tobia passigato, e il nuovo film di aldo , giovanni e giacomo . il trio sara coinvolto in un on the road. la trama curiosita il cast curiosita su magari un'altra volta nel cast troviamo aldo giovanni e giacomo, nicoletta romanoff, claudio santamaria, marco d'amore, salvatore esposito, carlo amleto, galatea ranzi e francesco brandi. il film e girato in lombardia, sicilia, emilia-romagna e tunisia. il cast di magari un'altra volta attore ruolo aldo giovanni giacomo carlo amleto marco bonini claudio santamaria nicoletta romanoff francesco brandi paolo calabresi marco d'amore pietro ragusa titolo: magari un'altra volta data di uscita: 28 gennaio 2027",
    "letta": true
   },
   "https://www.mymovies.it/film/2027/magari-unaltra-volta/cast/": {
@@ -1272,7 +1293,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "1dafcf777af77b61"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
