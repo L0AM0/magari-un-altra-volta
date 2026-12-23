@@ -1279,7 +1279,7 @@
   },
   "https://www.thespacecinema.it/film/magari-un-altra-volta": {},
   "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/": {
-   "valore": "28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | film | 2027 | magari un'altra volta | trama e cast trama e cast video recensione streaming foto news la trama di magari un'altra volta magari un'altra volta, diretto da tobia passigato, e il nuovo film di aldo , giovanni e giacomo . il trio sara coinvolto in un on the road. la trama curiosita il cast curiosita su magari un'altra volta nel cast troviamo aldo giovanni e giacomo, nicoletta romanoff, claudio santamaria, marco d'amore, salvatore esposito, carlo amleto, galatea ranzi e francesco brandi. il film e girato in lombardia, sicilia, emilia-romagna e tunisia. il cast di magari un'altra volta attore ruolo aldo giovanni giacomo carlo amleto marco bonini claudio santamaria nicoletta romanoff francesco brandi paolo calabresi marco d'amore pietro ragusa titolo: magari un'altra volta data di uscita: 28 gennaio 2027",
+   "valore": "28 gennaio 2027",
    "letta": true
   },
   "https://www.mymovies.it/film/2027/magari-unaltra-volta/cast/": {
@@ -1317,7 +1317,10 @@
   "ComingSoon notizie",
   "Adnkronos Spettacolo",
   "Bing News: anteprime e incontri",
-  "Bing News: biglietti"
+  "Bing News: biglietti",
+  "Bing News: titolo e trio, le più recenti",
+  "Bing News: anteprime e incontri, le più recenti",
+  "Bing News: biglietti, le più recenti"
  ],
  "robots": {
   "https://www.bing.com/news/search?q=%22Magari+un%27altra+volta%22+Aldo+Giovanni+Giacomo&format=rss&mkt=it-IT": {
@@ -1417,6 +1420,21 @@
   },
   "https://www.bing.com/news/search?q=Aldo+Giovanni+Giacomo+%28biglietti+OR+prevendita%29&format=rss&mkt=it-IT": {
    "letto": "2026-12-23T19:06:13+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.bing.com/news/search?q=%22Magari+un%27altra+volta%22+Aldo+Giovanni+Giacomo&format=rss&mkt=it-IT&qft=sortbydate%3D%221%22": {
+   "letto": "2026-12-23T19:51:05+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.bing.com/news/search?q=Aldo+Giovanni+Giacomo+%28anteprima+OR+%22saluti+in+sala%22+OR+%22incontrano+il+pubblico%22%29&format=rss&mkt=it-IT&qft=sortbydate%3D%221%22": {
+   "letto": "2026-12-23T19:51:05+01:00",
+   "codice": 200,
+   "permesso": true
+  },
+  "https://www.bing.com/news/search?q=Aldo+Giovanni+Giacomo+%28biglietti+OR+prevendita%29&format=rss&mkt=it-IT&qft=sortbydate%3D%221%22": {
+   "letto": "2026-12-23T19:51:05+01:00",
    "codice": 200,
    "permesso": true
   }
