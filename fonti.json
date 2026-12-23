@@ -20,14 +20,16 @@
  },
  "regole": {
   "data_minima": "2026-05-01",
-  "titolo": ["magari un'altra volta", "magari un altra volta", "magari unaltra volta"],
+  "titolo": ["magari un'altra volta", "magari un altra volta", "magari unaltra volta", "magari un' altra volta"],
   "contesto": ["aldo", "giovanni e giacomo", "trio", "medusa", "passigato", "film", "cinema", "sala", "trailer", "teaser", "poster", "locandina", "uscita", "set", "riprese", "commedia", "cast", "anteprim", "bigliett", "prevendit"],
   "trio": ["aldo", "giovanni", "giacomo"],
   "parole_film": ["nuovo film", "anteprim", "saluti in sala", "in sala dal", "al cinema dal", "nelle sale dal", "medusa", "passigato", "riprese", "sul set", "prevendit", "bigliett", "magari un"],
   "escludi_senza_titolo": ["stasera in tv", "in tv stasera", "film in tv", "in onda", "palinsesto", "canale 5", "italia 1", "rete 4", "tv8", "rai 1", "rai 2", "rai 3", "rai movie", "netflix", "prime video", "sky cinema", "gta", "videogioc"],
+  "altri_film": ["zalone", "chiedimi se sono felice", "tre uomini e una gamba", "cosi e la vita", "odio l'estate", "il grande giorno", "fuga da reuma park", "la banda dei babbi natale", "il cosmo sul como"],
+  "film_nuovo": ["nuovo film di aldo", "nuovo film con aldo", "nuovo film del trio", "nuova commedia di aldo", "nuova commedia con aldo", "nuova commedia del trio"],
   "gruppi": {
-   "anteprima": ["anteprim", "saluti in sala", "saluto in sala", "salutano il pubblico", "saluteranno", "incontra il pubblico", "incontrano il pubblico", "incontreranno il pubblico", "incontro con il pubblico", "incontro con il cast", "con il cast in sala", "cast in sala", "in sala con", "in persona", "tour nei cinema", "tour nelle sale", "tour promozionale", "red carpet", "premiere", "prima nazionale", "prima assoluta", "evento speciale", "ospiti in sala", "gratis al cinema", "registrazione gratuita", "posti limitati"],
-   "biglietti": ["bigliett", "prevendit", "in vendita", "acquista", "sold out", "esaurit", "prenota il", "posti disponibili"],
+   "anteprima": ["anteprim", "saluti in sala", "saluto in sala", "salutano il pubblico", "saluteranno", "incontra il pubblico", "incontrano il pubblico", "incontreranno il pubblico", "incontro con il pubblico", "incontro con il cast", "con il cast in sala", "cast in sala", "in sala con il cast", "in sala con tutto il cast", "in sala con aldo", "in sala con il trio", "in sala con i protagonisti", "in sala con gli attori", "in sala con il regista", "presenti in sala", "saremo in sala", "tappe del tour", "proiezione speciale", "in persona", "tour nei cinema", "tour nelle sale", "tour promozionale", "red carpet", "premiere", "prima nazionale", "prima assoluta", "evento speciale", "ospiti in sala", "gratis al cinema", "registrazione gratuita", "posti limitati"],
+   "biglietti": ["bigliett", "prevendit", "in vendita", "acquista", "sold out", "esaurit", "prenota il", "posti disponibili", "pre-vendit", "pre vendit", "prenotazion", "prenotabil", "prenotare", "ticket"],
    "data": ["rinvi", "slitt", "posticip", "anticipa l'uscita", "uscita anticipata", "anticipata al", "anticipato al", "nuova data", "cambia data", "cambio di data", "uscita spostata", "spostata al", "spostato al"],
    "trailer": ["trailer", "teaser", "locandina", "poster", "prime immagini", "primo sguardo", "first look", "clip"]
   },
@@ -42,6 +44,9 @@
   {"nome": "Bing News: titolo e trio", "etichetta": "Bing News", "tipo": "bing", "q": "\"Magari un'altra volta\" Aldo Giovanni Giacomo"},
   {"nome": "Bing News: anteprime e incontri", "etichetta": "Bing News", "tipo": "bing", "q": "Aldo Giovanni Giacomo (anteprima OR \"saluti in sala\" OR \"incontrano il pubblico\")", "aggiunta": "2026-12-09"},
   {"nome": "Bing News: biglietti", "etichetta": "Bing News", "tipo": "bing", "q": "Aldo Giovanni Giacomo (biglietti OR prevendita)", "aggiunta": "2026-12-09"},
+  {"nome": "Bing News: titolo e trio, le più recenti", "etichetta": "Bing News", "tipo": "bing", "per_data": true, "q": "\"Magari un'altra volta\" Aldo Giovanni Giacomo", "aggiunta": "2026-12-23"},
+  {"nome": "Bing News: anteprime e incontri, le più recenti", "etichetta": "Bing News", "tipo": "bing", "per_data": true, "q": "Aldo Giovanni Giacomo (anteprima OR \"saluti in sala\" OR \"incontrano il pubblico\")", "aggiunta": "2026-12-23"},
+  {"nome": "Bing News: biglietti, le più recenti", "etichetta": "Bing News", "tipo": "bing", "per_data": true, "q": "Aldo Giovanni Giacomo (biglietti OR prevendita)", "aggiunta": "2026-12-23"},
   {"nome": "BadTaste", "etichetta": "BadTaste", "tipo": "rss", "url": "https://www.badtaste.it/feed"},
   {"nome": "Movieplayer", "etichetta": "Movieplayer", "tipo": "rss", "url": "https://movieplayer.it/feed/"},
   {"nome": "Cinefilos", "etichetta": "Cinefilos", "tipo": "rss", "url": "https://www.cinefilos.it/feed"},
@@ -58,9 +63,9 @@
  "pagine": [
   {"nome": "Medusa: notizie", "tipo": "elenco", "url": "https://www.medusa.it/notizia/", "deve_contenere": "medusa", "link_contiene": "/notizia/", "filtro": ["magari", "aldo", "giovanni e giacomo"], "gruppo": "notizia"},
   {"nome": "Medusa: scheda del film", "tipo": "esiste", "url": "https://www.medusa.it/movie/magari-unaltra-volta/", "gruppo": "trailer", "deve_contenere": "magari un'altra volta"},
-  {"nome": "ComingSoon: scheda del film", "tipo": "campo", "url": "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/", "deve_contenere": "magari un'altra volta", "campo": "data di uscita: (.+?) genere", "gruppo": "data"},
+  {"nome": "ComingSoon: scheda del film", "tipo": "campo", "url": "https://www.comingsoon.it/film/magari-un-altra-volta/69168/scheda/", "deve_contenere": "magari un'altra volta", "campo": "data di uscita: (.{1,40}?)(?= [a-z]+:)", "gruppo": "data"},
   {"nome": "MYmovies: scheda del film", "tipo": "segnali", "url": "https://www.mymovies.it/film/2027/magari-unaltra-volta/cast/", "deve_contenere": "magari un'altra volta", "segnali": {"anteprim": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti"}},
-  {"nome": "Sito del trio", "tipo": "segnali", "url": "https://www.aldogiovanniegiacomo.it/", "deve_contenere": "aldo", "segnali": {"magari un'altra volta": "notizia", "magari un altra volta": "notizia", "saluti in sala": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti", "nei cinema": "notizia", "al cinema": "notizia"}}
+  {"nome": "Sito del trio", "tipo": "segnali", "url": "https://www.aldogiovanniegiacomo.it/", "deve_contenere": "aldo", "segnali": {"magari un'altra volta": "notizia", "magari un altra volta": "notizia", "saluti in sala": "anteprima", "anteprima nazionale": "anteprima", "anteprime nazionali": "anteprima", "anteprima del film": "anteprima", "anteprime del film": "anteprima", "anteprime al cinema": "anteprima", "anteprima con": "anteprima", "anteprime con": "anteprima", "saremo in sala": "anteprima", "incontri con il pubblico": "anteprima", "incontro con il pubblico": "anteprima", "prevendit": "biglietti", "bigliett": "biglietti", "prenota": "biglietti", "in vendita": "biglietti", "nei cinema": "notizia", "al cinema": "notizia"}}
  ],
  "biglietti": {
   "prezzo": "Non ancora pubblicato per questo film. Le tariffe cambiano per sala, giorno e orario.",

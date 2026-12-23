@@ -595,8 +595,11 @@ function piuRecente(notizie) {
 // la prima notizia sui biglietti, per giorno di uscita (o di ritrovamento)
 function primaPrevendita() {
   let migliore = null, tMin = Infinity;
+  const delFilm = n => /magari un.{0,2}altra volta/i.test(n.titolo);
+  const conTitolo = dati.notizie.some(n => n.etichette.includes('biglietti') && delFilm(n));
   for (const n of dati.notizie) {
     if (!n.etichette.includes('biglietti')) continue;
+    if (conTitolo && !delFilm(n)) continue;
     const d = valida(n.data) || valida(n.trovata);
     if (d && +d < tMin) { tMin = +d; migliore = n; }
   }

@@ -88,6 +88,23 @@ RE_ANTEPRIMA_DI_CONTENUTI = re.compile(
     r"(?:trailer|teaser|clip|poster|locandina|foto|immagin|video|scen)"
     r"|(?:video|foto|clip|trailer|teaser|immagini) (?:in )?anteprima"
     r"|anteprima (?:del |della |dei |delle )?(?:video|trailer|teaser|clip|foto|immagini|poster|locandina)")
+# Dal 23 dicembre 2026. Un elenco di parole confonde «il film sarà in sala dal 28 gennaio» con «il trio sarà
+# in sala a Milano», e «la troupe si è spostata a Tunisi» con «spostato a febbraio»: qui conta che cosa segue.
+CITTA = ("milano|roma|torino|napoli|bologna|firenze|genova|venezia|mestre|verona|padova|vicenza|treviso|bergamo|"
+         "brescia|monza|como|varese|lecco|pavia|cremona|mantova|piacenza|parma|modena|reggio emilia|ferrara|rimini|"
+         "ancona|perugia|pescara|bari|lecce|salerno|palermo|catania|messina|cagliari|melzo|assago|rho|orio al serio")
+RE_IN_PERSONA = re.compile(
+    r"\bincontr(?:o|i|a|ano|era|eranno|are|eremo) (?:con |col )?(?:il |i |gli )?(?:loro )?(?:pubblico|fan|spettatori|cast)\b"
+    r"|\bdove incontrarli\b|\bin sala a (?:" + CITTA + r")\b"
+    r"|\b(?:sara|saranno|saremo) (?:presenti |ospiti )?in sala (?:lunedi|martedi|mercoledi|venerdi|sabato|domenica|"
+    r"stasera|domani|con (?:voi|il pubblico|gli spettatori)|per (?:salutar|incontrar|presentar)|al (?:cinema|multisala))"
+    r"|\bospit[ei] (?:del|al) (?:cinema|multisala)\b|\bal (?:cinema|multisala) [^.,:;]{3,40} per presentare\b")
+RE_ANTEPRIMA_VERA = re.compile(
+    r"anteprima (?:del film )?(?:a (?:" + CITTA + r")\b|al (?:cinema|multisala)\b)|\bl'anteprima del film\b")
+RE_RINVIO = re.compile(
+    r"\b(?:spostat|rimandat)[oa] (?:a (?:" + "|".join(MESI) + r"|primavera|data da)|al \d|dal \d)"
+    r"|\b(?:uscita|film) (?:e stat[oa] )?(?:rimandat|spostat)[oa]\b|\brimandat[oa] (?:l'uscita|il film)\b"
+    r"|\bcambia(?:no)? la data\b")
 ACCETTA_FEED = ("application/rss+xml, application/atom+xml, application/xml, text/xml, "
                 "text/html;q=0.9, */*;q=0.5")
 ACCETTA_PAGINA = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
@@ -503,8 +520,10 @@ def indirizzo_feed(fonte: dict) -> str:
         return "https://news.google.com/rss/search?" + urllib.parse.urlencode(
             {"q": fonte["q"], "hl": "it", "gl": "IT", "ceid": "IT:it"})
     if tipo == "bing":
-        return "https://www.bing.com/news/search?" + urllib.parse.urlencode(
-            {"q": fonte["q"], "format": "rss", "mkt": "it-IT"})
+        parametri = {"q": fonte["q"], "format": "rss", "mkt": "it-IT"}
+        if fonte.get("per_data"):  # il 23 dicembre 2026, su 15 ricerche: 51 articoli di meno di 48 ore invece di 14
+            parametri["qft"] = 'sortbydate="1"'
+        return "https://www.bing.com/news/search?" + urllib.parse.urlencode(parametri)
     return fonte["url"]
 
 
@@ -573,7 +592,8 @@ def leggi_youtube(fonte: dict, chiave: str) -> list[dict]:
 
 def prepara_regole(regole: dict) -> dict:
     pronte = dict(regole)
-    for chiave in ("titolo", "contesto", "trio", "parole_film", "escludi_senza_titolo", "anteprima_forte"):
+    for chiave in ("titolo", "contesto", "trio", "parole_film", "escludi_senza_titolo", "anteprima_forte",
+                   "altri_film", "film_nuovo"):
         pronte[chiave] = [normalizza(p) for p in regole.get(chiave, [])]
     pronte["gruppi"] = {g: [normalizza(p) for p in parole] for g, parole in regole["gruppi"].items()}
     pronte["pagine_scheda"] = {(normalizza(p["testata"]), normalizza(p["titolo"]))
@@ -598,8 +618,13 @@ def pertinente(testo: str, regole: dict, solo_titolo: bool = False, extra=()) ->
 
 def etichette_di(testo: str, regole: dict) -> list[str]:
     trovate = [g for g, parole in regole["gruppi"].items() if contiene(testo, parole)]
+    dal_vivo = RE_IN_PERSONA.search(testo) or RE_ANTEPRIMA_VERA.search(testo)
+    if dal_vivo and "anteprima" not in trovate:
+        trovate.append("anteprima")
+    if RE_RINVIO.search(testo) and "data" not in trovate:
+        trovate.append("data")
     if ("anteprima" in trovate and RE_ANTEPRIMA_DI_CONTENUTI.search(testo)
-            and not contiene(testo, regole["anteprima_forte"])):
+            and not dal_vivo and not contiene(testo, regole["anteprima_forte"])):
         # «in anteprima il trailer» vuol dire in esclusiva, non una proiezione
         trovate.remove("anteprima")
         if "trailer" not in trovate:
@@ -617,7 +642,9 @@ def date_di_uscita(testo: str, riferimento: date) -> list[str]:
         if m.group(3):
             anno = int(m.group(3))
         else:
-            anno = riferimento.year + (1 if (mese, giorno) < (riferimento.month, riferimento.day) else 0)
+            # il mese più vicino: a febbraio «dal 28 gennaio» è quello appena passato, a gennaio «dal 25 dicembre» pure
+            distanza = mese - riferimento.month
+            anno = riferimento.year + (1 if distanza < -3 else -1 if distanza > 8 else 0)
         try:
             valore = date(anno, mese, giorno).isoformat()
         except ValueError:
@@ -625,6 +652,23 @@ def date_di_uscita(testo: str, riferimento: date) -> list[str]:
         if valore not in trovate:
             trovate.append(valore)
     return trovate
+
+
+def data_smentita(testo: str, nota: str) -> bool:
+    """«Non più il 28 gennaio», «invece del 28 gennaio», «passa dal 28 gennaio al 4 febbraio»:
+    la data nota c'è, ma per dire che non vale più."""
+    giorno = date.fromisoformat(nota)
+    scritta = rf"(?:giovedi )?{giorno.day} {MESI[giorno.month - 1]}\b"
+    return re.search(
+        rf"\b(?:non(?: e)?(?: piu)?|anziche|invece(?: che)?|al posto) (?:esce |uscira |arriva |arrivera |in sala |al cinema )*"
+        rf"(?:piu )?(?:il |del |dal |di )?{scritta}|\b(?:passa|spostat[oa]|slitta) dal {scritta}", testo) is not None
+
+
+def senza_data_in_fondo(testo: str) -> str:
+    """Il titolo di una pagina a elenco senza la data di pubblicazione (vedi data_in_fondo)."""
+    testo = normalizza(testo)
+    con_anno = [m for m in RE_DATA.finditer(testo) if m.group(3)]
+    return testo[:con_anno[-1].start()] + testo[con_anno[-1].end():] if con_anno else testo
 
 
 def date_da_campo(valore: str, riferimento: date) -> list[str]:
@@ -681,11 +725,21 @@ def notizia_da_voce(voce: dict, fonte: dict, regole: dict, film: dict, ora: date
     riferimento = in_italia(pubblicata).date() if pubblicata else ora.date()
     date_citate = date_di_uscita(testo, riferimento)
     nota = film["uscita_nota"]
-    diverse = [d for d in date_citate if d != nota and "2026-12-01" <= d <= "2027-12-31"]
-    if diverse and contiene(testo, regole["titolo"]) and "anteprima" not in etichette:
-        etichette.append("data")
-    elif nota in date_citate:
+    # una data già passata non è un'uscita nuova; se c'è anche la data nota, l'altra è di un altro film della
+    # rassegna; e in una rassegna («i film di gennaio») il titolo dell'articolo non nomina né il film né il trio
+    diverse = [d for d in date_citate if d != nota and max("2026-12-01", riferimento.isoformat()) <= d <= "2027-12-31"]
+    con_titolo = contiene(testo, regole["titolo"])
+    in_testa = normalizza(titolo)
+    parla_di_loro = contiene(in_testa, regole["titolo"]) or all(nome in in_testa for nome in regole["trio"])
+    smentita = data_smentita(testo, nota)
+    if nota in date_citate and not smentita:
         etichette.append("conferma")
+    elif (diverse or smentita) and con_titolo and parla_di_loro and "anteprima" not in etichette:
+        etichette.append("data")
+    if (not con_titolo and contiene(testo, regole["altri_film"])
+            and not contiene(testo, regole["film_nuovo"])):
+        # senza il titolo del film, un testo che nomina un altro film parla di quello: riepilogo, niente squillo
+        etichette = [g for g in etichette if g not in regole["urgenti"]]
     return crea_notizia(
         chiave=f"{fonte['tipo']}|{voce['guid'] or voce['link'] or titolo}",
         titolo=titolo, link=voce["link"], testata=testata or fonte["etichetta"],
@@ -769,9 +823,14 @@ def guarda_pagina(pagina: dict, codice: int, dati: bytes, charset, ricordo: dict
             gruppo = pagina.get("gruppo", "notizia")
             if gruppo == "data" and film["uscita_nota"] in date_citate:
                 gruppo = "conferma"
-            nuove.append(notizia_da_pagina(
-                pagina, f"«{pagina['nome']}»: la data d'uscita passa da «{prima or 'vuota'}» a «{valore}»",
-                [gruppo], regole, ora, date_citate))
+            elif gruppo == "data" and not date_citate:
+                gruppo = "notizia"  # la data è sparita: si dice la sera, non è una data nuova
+            # il 22 dicembre 2026 ComingSoon ha cambiato la scheda e nel valore era finita mezza pagina:
+            # se la data è la stessa di prima si aggiorna la memoria e basta
+            if not date_citate or not set(date_citate) <= set(date_da_campo(prima, ora.date())):
+                nuove.append(notizia_da_pagina(
+                    pagina, f"«{pagina['nome']}»: la data d'uscita passa da «{prima[:60] or 'vuota'}» a «{valore}»",
+                    [gruppo], regole, ora, date_citate))
         if valore:
             ricordo["valore"] = valore
         nota = f"data d'uscita indicata: {valore or 'non trovata'}"
@@ -793,7 +852,11 @@ def guarda_pagina(pagina: dict, codice: int, dati: bytes, charset, ricordo: dict
                 continue
             insieme = normalizza(f"{indirizzo.replace('-', ' ')} {testo_link}")
             if contiene(insieme, filtro):
-                gruppi = etichette_di(insieme, regole) or [pagina.get("gruppo", "notizia")]
+                gruppi = etichette_di(insieme, regole)
+                citate = date_di_uscita(senza_data_in_fondo(testo_link), ora.date())
+                if contiene(insieme, regole["titolo"]) and citate and film["uscita_nota"] not in citate:
+                    gruppi.append("data")
+                gruppi = gruppi or [pagina.get("gruppo", "notizia")]
                 nuove.append(notizia_da_pagina(pagina, testo_link or indirizzo, gruppi, regole, ora,
                                                link=indirizzo, chiave=indirizzo,
                                                pubblicata=data_in_fondo(testo_link)))
@@ -859,7 +922,7 @@ def pacchetto_altre(lista: list[dict], pagina_url: str) -> dict:
     return con_pagina({
         "title": f"Altre {len(lista)} notizie importanti · Magari un'altra volta",
         "message": taglia("\n".join(righe)),
-        "priority": 4,
+        "priority": max(PRIORITA.get(n["etichette"][0], 3) for n in lista),
         "tags": ["rotating_light"],
     }, pagina_url)
 
@@ -977,12 +1040,30 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str,
     nuove: list[dict] = []
     robots_del_giro: dict = {}
     indirizzi_usati: set[str] = set()
+    conosciute = {n["id"]: n for n in notizie} | {normalizza(n["titolo"])[:140]: n for n in notizie}
+
+    def aggiorna(notizia: dict, vecchia: dict | None, partenza: bool) -> None:
+        """Un articolo già visto che adesso dice una cosa urgente in più (le prevendite aggiunte in un secondo
+        momento) suona una volta per quella cosa. Sulla pagina resta una voce sola."""
+        if vecchia is None or partenza or primo_giro:
+            return
+        in_piu = [g for g in notizia["etichette"] if g in regole["urgenti"] and g not in vecchia["etichette"]]
+        if not in_piu:
+            return
+        tutte = set(vecchia["etichette"]) | set(notizia["etichette"])
+        vecchia.update({k: notizia[k] for k in ("titolo", "link", "testata", "data", "solo_giorno", "trovata", "ts")})
+        vecchia.update(urgente=True, etichette=[g for g in ORDINE_GRUPPI if g in tutte and g != "notizia"],
+                       date_uscita=notizia["date_uscita"] or vecchia.get("date_uscita", []))
+        vecchia.pop("partenza", None)
+        nuove.append(dict(vecchia, etichette=in_piu))  # la notifica nomina solo la cosa in più
 
     def registra(notizia: dict, partenza: bool = False) -> None:
         """«partenza»: la prima lettura di una fonte appena aggiunta. Va sulla pagina, senza notifiche."""
         chiave = normalizza(notizia["titolo"])[:140]
         if notizia["id"] in visti or chiave in visti_titoli:
+            aggiorna(notizia, conosciute.get(notizia["id"]) or conosciute.get(chiave), partenza)
             return
+        conosciute[notizia["id"]] = conosciute[chiave] = notizia
         visti[notizia["id"]] = oggi
         visti_titoli[chiave] = oggi
         if primo_giro or partenza:
@@ -1036,6 +1117,8 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str,
                 if codice != 200:
                     raise ErroreFonte(f"HTTP {codice}")
                 voci = leggi_feed(dati)
+                if not voci and fonte["tipo"] == "rss":  # per Bing zero voci è una risposta, per un giornale no
+                    raise ErroreFonte("l'elenco delle notizie è arrivato vuoto")
         except Exception as errore:  # una fonte rotta non ferma le altre
             esito["nota"] = descrivi_errore(errore) if not isinstance(errore, ErroreFonte) else str(errore)
             continue
@@ -1102,6 +1185,7 @@ def giro(fonti: dict, stato: dict, a_schermo: bool, pagina_url: str,
         da_avvisare = [n for n in nuove if recente(n, ora)]
         tutto_subito = bool(impostazioni.get("tutto_subito"))
         subito = [n for n in da_avvisare if n["urgente"] or tutto_subito]
+        subito.sort(key=lambda n: ("biglietti" not in n["etichette"], -PRIORITA.get(n["etichette"][0], 3)))
         id_subito = {n["id"] for n in subito}
         massimo = int(impostazioni.get("massimo_per_giro", 4))
         for notizia in subito[:massimo]:

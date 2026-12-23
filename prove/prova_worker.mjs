@@ -145,5 +145,12 @@ controlla(!t.eccezione && t.avvisi.length === 0 && t.esito.problema !== null,
 const pagina = await W.default.fetch(new Request("https://esempio.workers.dev/"), ENV, {});
 controlla(pagina.status === 404, "l'indirizzo del Worker risponde 404 e non fa partire giri");
 
+// 13. dal 23 dicembre 2026: giri che partono e non finiscono mai bene. Ce n'è sempre uno in corso, e prima bastava a tacere
+const inCoda = (quanti, riuscito) => [...Array.from({ length: quanti }, (_, i) => giroGitHub(i * 5, "in_progress", null)), giroGitHub(riuscito)];
+t = await prova(ENV, { avvio: 204, giri: { codice: 200, lista: inCoda(8, 40) } });
+controlla(t.avvisi.length === 1, "otto giri partiti e nessuno riuscito da 40 minuti: avviso, anche se uno è in corso");
+t = await prova(ENV, { avvio: 204, giri: { codice: 200, lista: inCoda(3, 40) } });
+controlla(t.avvisi.length === 0, "tre giri in corso dopo l'ultimo riuscito: nessun avviso");
+
 console.log(`\n${errori.length} errori`);
 process.exit(errori.length ? 1 : 0);

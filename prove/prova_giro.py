@@ -562,6 +562,7 @@ controlla_che(ultimo == datetime(2026, 12, 10, 19, 55, tzinfo=UTC) and quanti ==
               "giri_del_worker chiede a GitHub i giri del Worker da 7 giorni fa, col gettone nell'intestazione")
 
 presi = []
+giro_intero = c.giro  # serve più sotto
 c.giro = lambda fonti, stato, a_schermo, pagina_url, controllo=None: (presi.append(controllo) or ({}, "giro finto"))
 c.carica_stato = lambda: {}
 c.salva_json = lambda percorso, dati: None
@@ -614,6 +615,112 @@ controlla_che(anteprima and anteprima["data"][:10] == "2026-12-09" and anteprima
               "una notizia del giorno prima prende la sua data, solo il giorno, e l'avviso parte")
 controlla_che(senza_data and senza_data["data"] == "" and c.recente(senza_data, ORA),
               "una notizia senza data nel testo resta com'era: l'avviso parte")
+
+# ----- dal 23 dicembre 2026: parole, date, articoli aggiornati, ComingSoon, Bing per data, elenchi vuoti
+TRIO, FILM_NOME = "Aldo, Giovanni e Giacomo", "Magari un'altra volta"
+QUEL_GIORNO = c.datetime(2027, 1, 14, 10, 2, tzinfo=c.FUSO)
+
+
+def gruppi_di(titolo, descrizione="", quando=QUEL_GIORNO):
+    n = c.notizia_da_voce({"titolo": titolo, "descrizione": descrizione, "link": "https://giornale.example/a", "guid": titolo,
+                           "testata": "", "data": quando}, {"tipo": "rss", "etichetta": "Giornale"}, REGOLE, FILM, quando)
+    return n["etichette"] if n else []
+
+
+for titolo, descrizione, atteso in (
+        (f"{FILM_NOME}: al via le pre-vendite del film di {TRIO}", "", "biglietti"),
+        (f"{FILM_NOME}: il film di {TRIO} è già prenotabile nei cinema", "", "biglietti"),
+        (f"{TRIO}, gli incontri con il pubblico per {FILM_NOME}", "", "anteprima"),
+        (f"{TRIO} in sala a Bergamo con {FILM_NOME}", "", "anteprima"),
+        (f"{TRIO} al cinema Jolly di Olginate per presentare {FILM_NOME}", "", "anteprima"),
+        (f"{FILM_NOME}, l'anteprima a Roma", f"Il film di {TRIO}: guarda il trailer in anteprima.", "anteprima"),
+        (f"{FILM_NOME} rimandato a febbraio", f"Il film di {TRIO}.", "data"),
+        (f"{FILM_NOME} passa dal 28 gennaio al 4 febbraio", f"Il film di {TRIO}.", "data"),
+        (f"{FILM_NOME} non esce più il 28 gennaio", f"Il film di {TRIO} arriva il 4 febbraio.", "data")):
+    controlla_che(atteso in gruppi_di(titolo, descrizione), f"suona ({atteso}): «{titolo}»")
+for titolo, descrizione in (
+        (f"{TRIO} saranno in sala dal 28 gennaio con {FILM_NOME}", ""),
+        (f"{TRIO} tornano in sala con {FILM_NOME}", ""),
+        (f"{FILM_NOME}, una clip in anteprima del film di {TRIO}", ""),
+        (f"{FILM_NOME}, la troupe di {TRIO} si è spostata a Tunisi", ""),
+        ("I film in uscita a gennaio", f"Mercy, al cinema dal 21 gennaio, poi {FILM_NOME} di {TRIO}, in sala dal 28 gennaio."),
+        ("I film in uscita a gennaio", f"Mercy, al cinema dal 21 gennaio, poi {FILM_NOME} di {TRIO}."),
+        (f"Checco Zalone, prevendite da record: superati {TRIO}", "La corsa ai biglietti continua."),
+        (f"Chiedimi se sono felice torna al cinema: biglietti in vendita per il film di {TRIO}", "")):
+    trovati = gruppi_di(titolo, descrizione)
+    controlla_che(trovati and not set(trovati) & set(REGOLE["urgenti"]), f"non suona, va nel riepilogo: «{titolo}» → {trovati}")
+controlla_che(c.date_di_uscita("al cinema dal 28 gennaio", c.date(2027, 2, 3)) == ["2027-01-28"],
+              "a febbraio «dal 28 gennaio» è quello appena passato, non il 2028")
+controlla_che(c.date_di_uscita("al cinema dal 25 dicembre", c.date(2027, 1, 10)) == ["2026-12-25"],
+              "a gennaio «dal 25 dicembre» è quello appena passato")
+
+campo = next(p for p in FONTI["pagine"] if p["tipo"] == "campo")
+
+
+def scheda(data_scritta):
+    return ("<html><body><h1>Magari un'altra volta</h1><p>" + "Scheda del film. " * 30
+            + f"Genere: Commedia Data di uscita: {data_scritta} Cast: Aldo, Giovanni, Giacomo</p></body></html>").encode("utf-8")
+
+
+ricordo = {"letta": True, "valore": "28 gennaio 2027 cast: aldo , giovanni e mezza pagina della scheda"}
+nuove, _ = c.guarda_pagina(campo, 200, scheda("28 gennaio 2027"), "utf-8", ricordo, REGOLE, FILM, ORA)
+controlla_che(not nuove and ricordo["valore"] == "28 gennaio 2027",
+              "ComingSoon: stessa data con un testo diverso, si aggiorna la memoria e nessuna notizia")
+nuove, _ = c.guarda_pagina(campo, 200, scheda("4 febbraio 2027"), "utf-8", ricordo, REGOLE, FILM, ORA)
+controlla_che(len(nuove) == 1 and nuove[0]["etichette"] == ["data"], "ComingSoon: una data nuova suona")
+nuove, _ = c.guarda_pagina(campo, 200, scheda("n.d."), "utf-8", ricordo, REGOLE, FILM, ORA)
+controlla_che(len(nuove) == 1 and not nuove[0]["urgente"], "ComingSoon: la data che sparisce va nel riepilogo")
+
+ricordo = {"letta": True, "link_visti": []}
+nuove, _ = c.guarda_pagina(elenco_medusa, 200, pagina_elenco(
+    ("magari-unaltra-volta-dal-4-febbraio", "Annunci e uscite Magari un’altra volta: al cinema dal 4 febbraio 14 gennaio 2027 · Magari un’altra volta"),
+    ("magari-unaltra-volta-il-trailer", "Annunci e uscite Magari un’altra volta: il trailer. Solo al cinema 14 gennaio 2027 · Magari un’altra volta")),
+    "utf-8", ricordo, REGOLE, FILM, ORA)
+controlla_che([n["urgente"] for n in nuove] == [True, False],
+              "Medusa: «al cinema dal 4 febbraio» suona, la data di pubblicazione da sola no")
+
+per_data = [f for f in FONTI["feed"] if f.get("per_data")]
+controlla_che(len(per_data) == 3 and all("qft=sortbydate" in c.indirizzo_feed(f) for f in per_data)
+              and not any("qft" in c.indirizzo_feed(f) for f in FONTI["feed"] if f["tipo"] == "bing" and not f.get("per_data")),
+              "tre ricerche di Bing partono dalla notizia più recente, le altre tre restano com'erano")
+
+# un giro intero con la rete finta: un articolo già visto a cui si aggiungono le prevendite, poi un elenco vuoto
+finte = {"film": FONTI["film"], "notifiche": FONTI["notifiche"], "regole": FONTI["regole"], "pagine": [],
+         "feed": [{"nome": "Giornale", "etichetta": "Giornale", "tipo": "rss", "url": "https://giornale.example/feed"}]}
+risposta = {"voci": ""}
+
+
+def scarica_finta(url, **altro):
+    return 200, ('<?xml version="1.0"?><rss version="2.0"><channel>' + risposta["voci"] + "</channel></rss>").encode("utf-8"), "utf-8"
+
+
+def articolo(descrizione):
+    return (f"<item><title>{FILM_NOME}, tutto sul film di {TRIO}</title><link>https://giornale.example/tutto</link>"
+            f"<guid>tutto</guid><pubDate>Thu, 14 Jan 2027 09:00:00 GMT</pubDate><description>{descrizione}</description></item>")
+
+
+veri = c.scarica, c.controlla_robots, c.manda_notifica, c.adesso
+suonate = []
+c.scarica, c.controlla_robots = scarica_finta, lambda *a: (True, "")
+c.manda_notifica = lambda pacchetto, a_schermo: suonate.append(pacchetto) or True
+c.adesso = lambda: QUEL_GIORNO
+memoria_finta = {"avviato": True}
+risposta["voci"] = articolo("La trama.")
+giro_intero(finte, memoria_finta, False, "")
+prima_delle_prevendite = len(suonate)
+risposta["voci"] = articolo("La trama. Aggiornamento: aperte le prevendite.")
+giro_intero(finte, memoria_finta, False, "")
+giro_intero(finte, memoria_finta, False, "")
+controlla_che(prima_delle_prevendite == 0 and len(suonate) == 1 and suonate[0]["priority"] == 5
+              and len(memoria_finta["notizie"]) == 1 and memoria_finta["notizie"][0]["urgente"],
+              "un articolo già visto che aggiunge le prevendite suona una volta sola, e sulla pagina resta una voce")
+risposta["voci"] = ""
+pagina_vuota, _ = giro_intero(finte, memoria_finta, False, "")
+controlla_che(not pagina_vuota["controlli"]["feed"][0]["ok"] and "vuoto" in pagina_vuota["controlli"]["feed"][0]["nota"],
+              "un giornale con l'elenco vuoto risulta non letto")
+c.scarica, c.controlla_robots, c.manda_notifica, c.adesso = veri
+altre = c.pacchetto_altre([{"titolo": "a", "testata": "b", "etichette": ["data"]}, {"titolo": "a", "testata": "b", "etichette": ["biglietti"]}], "")
+controlla_che(altre["priority"] == 5, "«Altre notizie importanti» prende la priorità della più urgente")
 
 print(f"\n{len(errori)} errori")
 sys.exit(1 if errori else 0)

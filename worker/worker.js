@@ -1,8 +1,8 @@
 // Worker di Cloudflare del controllo del film «Magari un'altra volta» (la strategia E, scelta il 2 dicembre 2026).
 //
 // Ogni 5 minuti fa partire il giro del controllo su GitHub, poi guarda come vanno i giri.
-// Sentinella: se GitHub rifiuta il gettone, o se da 30 minuti nessun giro è riuscito e nessuno è in corso,
-// manda un avviso su ntfy. Finché il guasto resta, ripete l'avviso al massimo una volta ogni 6 ore.
+// Sentinella: se GitHub rifiuta il gettone, o se da 30 minuti nessun giro è riuscito e nessuno è in corso
+// (o ne sono già partiti 6 senza che nessuno riesca), manda un avviso su ntfy. Finché il guasto resta, ripete l'avviso al massimo una volta ogni 6 ore.
 // Se si ferma Cloudflare stesso, questo Worker non può avvisare: sotto resta la pianificazione di GitHub,
 // ogni 30 minuti sulla carta e a volte con ore di ritardo. La pagina segna «Controllo in ritardo»
 // solo quando anche quella tarda, quindi da sola non dice che il Worker è fermo.
@@ -53,14 +53,15 @@ export async function leggiGiri(env, chiama, adesso) {
   const giri = (await risposta.json()).workflow_runs || [];
   const riuscito = giri.find((g) => g.conclusion === "success");
   const inCorso = giri.some((g) => g.status !== "completed" && adesso - Date.parse(g.created_at) < 10 * 60000);
-  return { codice: 200, riuscitoAlle: riuscito ? Date.parse(riuscito.updated_at) : null, inCorso };
+  const chiestiDopo = riuscito ? giri.indexOf(riuscito) : giri.length; // giri chiesti dopo l'ultimo riuscito
+  return { codice: 200, riuscitoAlle: riuscito ? Date.parse(riuscito.updated_at) : null, inCorso, chiestiDopo };
 }
 
 // Che cosa non va, in parole semplici; null se va tutto bene o se è un intoppo che passa da solo.
 export function problema(codiceAvvio, giri, adesso) {
   const rifiuto = [codiceAvvio, giri.codice].find((codice) => RIFIUTI.has(codice));
   if (rifiuto) return `GitHub rifiuta il Worker (codice ${rifiuto}): il gettone può essere scaduto o sbagliato.`;
-  if (giri.codice !== 200 || giri.inCorso) return null;
+  if (giri.codice !== 200 || (giri.inCorso && giri.chiestiDopo < 6)) return null;
   if (giri.riuscitoAlle === null) return "Fra gli ultimi 10 giri del controllo nessuno è riuscito.";
   const minuti = Math.floor((adesso - giri.riuscitoAlle) / 60000);
   if (minuti < FERMO_DOPO_MINUTI) return null;
