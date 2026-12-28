@@ -62,7 +62,8 @@
   "9756ebc6199d0e33": "2026-12-12",
   "a9819c9f3b9763d5": "2026-12-19",
   "1dafcf777af77b61": "2026-12-22",
-  "4cf6fdfd76a3c755": "2026-12-28"
+  "4cf6fdfd76a3c755": "2026-12-28",
+  "e6d9b00fdd810ff6": "2026-12-28"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -127,9 +128,28 @@
   "annunci e uscite dal 15 maggio sulle piattaforme tvod l'ultimo film di aldo, giovanni e giacomo 13 maggio 2020 · odio l'estate": "2026-12-12",
   "aldo, giovanni e giacomo, le prime immagini del nuovo film": "2026-12-19",
   "«comingsoon: scheda del film»: la data d'uscita passa da «n.d.» a «28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | fil": "2026-12-22",
-  "aldo, giovanni e giacomo tornano con magari un'altra volta: cast e regia": "2026-12-28"
+  "aldo, giovanni e giacomo tornano con magari un'altra volta: cast e regia": "2026-12-28",
+  "quando esce magari un'altra volta?": "2026-12-28"
  },
  "notizie": [
+  {
+   "id": "e6d9b00fdd810ff6",
+   "titolo": "Quando esce Magari un'altra volta?",
+   "link": "https://cpop.it/articoli/quando-esce-magari-unaltra-volta",
+   "testata": "CulturaPop",
+   "fonte": "Bing News",
+   "data": "2026-12-27T22:01:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-28T19:21:03+01:00",
+   "ts": 1798405260,
+   "etichette": [
+    "conferma"
+   ],
+   "urgente": false,
+   "date_uscita": [
+    "2027-01-28"
+   ]
+  },
   {
    "id": "4cf6fdfd76a3c755",
    "titolo": "Aldo, Giovanni e Giacomo tornano con Magari un’altra volta: cast e regia",
@@ -1312,7 +1332,8 @@
   }
  },
  "coda_riepilogo": [
-  "4cf6fdfd76a3c755"
+  "4cf6fdfd76a3c755",
+  "e6d9b00fdd810ff6"
  ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
@@ -1434,12 +1455,12 @@
    "permesso": true
   },
   "https://www.bing.com/news/search?q=Aldo+Giovanni+Giacomo+%28anteprima+OR+%22saluti+in+sala%22+OR+%22incontrano+il+pubblico%22%29&format=rss&mkt=it-IT": {
-   "letto": "2026-12-27T19:16:06+01:00",
+   "letto": "2026-12-28T19:21:03+01:00",
    "codice": 200,
    "permesso": true
   },
   "https://www.bing.com/news/search?q=Aldo+Giovanni+Giacomo+%28biglietti+OR+prevendita%29&format=rss&mkt=it-IT": {
-   "letto": "2026-12-27T19:16:06+01:00",
+   "letto": "2026-12-28T19:21:03+01:00",
    "codice": 200,
    "permesso": true
   },
