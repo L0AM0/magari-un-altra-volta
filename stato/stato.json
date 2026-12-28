@@ -61,7 +61,8 @@
   "1266169f325f8548": "2026-12-12",
   "9756ebc6199d0e33": "2026-12-12",
   "a9819c9f3b9763d5": "2026-12-19",
-  "1dafcf777af77b61": "2026-12-22"
+  "1dafcf777af77b61": "2026-12-22",
+  "4cf6fdfd76a3c755": "2026-12-28"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -125,9 +126,26 @@
   "dal set aldo, giovanni e giacomo sul set del nuovo film il piu bel giorno della nostra vita 21 giugno 2022": "2026-12-12",
   "annunci e uscite dal 15 maggio sulle piattaforme tvod l'ultimo film di aldo, giovanni e giacomo 13 maggio 2020 · odio l'estate": "2026-12-12",
   "aldo, giovanni e giacomo, le prime immagini del nuovo film": "2026-12-19",
-  "«comingsoon: scheda del film»: la data d'uscita passa da «n.d.» a «28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | fil": "2026-12-22"
+  "«comingsoon: scheda del film»: la data d'uscita passa da «n.d.» a «28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | fil": "2026-12-22",
+  "aldo, giovanni e giacomo tornano con magari un'altra volta: cast e regia": "2026-12-28"
  },
  "notizie": [
+  {
+   "id": "4cf6fdfd76a3c755",
+   "titolo": "Aldo, Giovanni e Giacomo tornano con Magari un’altra volta: cast e regia",
+   "link": "https://www.universinet.it/magari-un-altra-volta-aldo-giovanni-giacomo-cast-regia-uscita/",
+   "testata": "UniversiNet Magazine",
+   "fonte": "Bing News",
+   "data": "2026-12-27T21:06:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-28T05:26:05+01:00",
+   "ts": 1798401960,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
   {
    "id": "1dafcf777af77b61",
    "titolo": "«ComingSoon: scheda del film»: la data d'uscita passa da «n.d.» a «28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | film | 2027 | magari un'altra volta | trama e cast trama e cast video recensione streaming foto news la trama di magari un'altra volta magari un'altra volta, diret",
@@ -1293,7 +1311,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "4cf6fdfd76a3c755"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
