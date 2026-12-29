@@ -63,7 +63,8 @@
   "a9819c9f3b9763d5": "2026-12-19",
   "1dafcf777af77b61": "2026-12-22",
   "4cf6fdfd76a3c755": "2026-12-28",
-  "e6d9b00fdd810ff6": "2026-12-28"
+  "e6d9b00fdd810ff6": "2026-12-28",
+  "7c96937e9c0e1e40": "2026-12-29"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -129,9 +130,29 @@
   "aldo, giovanni e giacomo, le prime immagini del nuovo film": "2026-12-19",
   "«comingsoon: scheda del film»: la data d'uscita passa da «n.d.» a «28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | fil": "2026-12-22",
   "aldo, giovanni e giacomo tornano con magari un'altra volta: cast e regia": "2026-12-28",
-  "quando esce magari un'altra volta?": "2026-12-28"
+  "quando esce magari un'altra volta?": "2026-12-28",
+  "aldo, giovanni e giacomo tornano dopo quattro anni: il trailer ufficiale di magari un'altra volta potrebbe essere gia una garanzia": "2026-12-29"
  },
  "notizie": [
+  {
+   "id": "7c96937e9c0e1e40",
+   "titolo": "Aldo, Giovanni e Giacomo tornano dopo quattro anni: il trailer ufficiale di Magari Un’Altra Volta potrebbe essere già una garanzia",
+   "link": "https://www.libero.it/magazine/news/aldo-giovanni-e-giacomo-magari-un-altra-volta-nuovo-film-trailer-ufficiale-237884",
+   "testata": "Libero",
+   "fonte": "Bing News",
+   "data": "2026-12-28T16:13:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-29T13:21:02+01:00",
+   "ts": 1798470780,
+   "etichette": [
+    "trailer",
+    "conferma"
+   ],
+   "urgente": false,
+   "date_uscita": [
+    "2027-01-28"
+   ]
+  },
   {
    "id": "e6d9b00fdd810ff6",
    "titolo": "Quando esce Magari un'altra volta?",
@@ -1331,7 +1352,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "7c96937e9c0e1e40"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
