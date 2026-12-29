@@ -65,7 +65,8 @@
   "4cf6fdfd76a3c755": "2026-12-28",
   "e6d9b00fdd810ff6": "2026-12-28",
   "7c96937e9c0e1e40": "2026-12-29",
-  "0575d8d71e16c00b": "2026-12-29"
+  "0575d8d71e16c00b": "2026-12-29",
+  "cb30d59599d74aa3": "2026-12-29"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -133,9 +134,26 @@
   "aldo, giovanni e giacomo tornano con magari un'altra volta: cast e regia": "2026-12-28",
   "quando esce magari un'altra volta?": "2026-12-28",
   "aldo, giovanni e giacomo tornano dopo quattro anni: il trailer ufficiale di magari un'altra volta potrebbe essere gia una garanzia": "2026-12-29",
-  "riusciranno aldo, giovanni e giacomo a ritrovare il quarto amico misteriosamente scomparso? magari un'altra volta...": "2026-12-29"
+  "riusciranno aldo, giovanni e giacomo a ritrovare il quarto amico misteriosamente scomparso? magari un'altra volta...": "2026-12-29",
+  "magari un'altra volta: il trailer del nuovo film di aldo giovanni e giacomo": "2026-12-29"
  },
  "notizie": [
+  {
+   "id": "cb30d59599d74aa3",
+   "titolo": "Magari un'altra volta: il trailer del nuovo film di Aldo Giovanni e Giacomo",
+   "link": "https://cinema.everyeye.it/notizie/altra-volta-trailer-film-aldo-giovanni-giacomo-919018.html",
+   "testata": "Everyeye Cinema",
+   "fonte": "Everyeye Cinema",
+   "data": "2026-12-29T17:05:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-29T17:11:03+01:00",
+   "ts": 1798560300,
+   "etichette": [
+    "trailer"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
   {
    "id": "0575d8d71e16c00b",
    "titolo": "Riusciranno Aldo, Giovanni e Giacomo a ritrovare il quarto amico misteriosamente scomparso? Magari un'altra volta...",
@@ -1375,7 +1393,8 @@
  },
  "coda_riepilogo": [
   "7c96937e9c0e1e40",
-  "0575d8d71e16c00b"
+  "0575d8d71e16c00b",
+  "cb30d59599d74aa3"
  ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
