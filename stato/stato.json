@@ -66,7 +66,8 @@
   "e6d9b00fdd810ff6": "2026-12-28",
   "7c96937e9c0e1e40": "2026-12-29",
   "0575d8d71e16c00b": "2026-12-29",
-  "cb30d59599d74aa3": "2026-12-29"
+  "cb30d59599d74aa3": "2026-12-29",
+  "69967594a4ef505d": "2026-12-29"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -135,7 +136,8 @@
   "quando esce magari un'altra volta?": "2026-12-28",
   "aldo, giovanni e giacomo tornano dopo quattro anni: il trailer ufficiale di magari un'altra volta potrebbe essere gia una garanzia": "2026-12-29",
   "riusciranno aldo, giovanni e giacomo a ritrovare il quarto amico misteriosamente scomparso? magari un'altra volta...": "2026-12-29",
-  "magari un'altra volta: il trailer del nuovo film di aldo giovanni e giacomo": "2026-12-29"
+  "magari un'altra volta: il trailer del nuovo film di aldo giovanni e giacomo": "2026-12-29",
+  "magari un'altra volta: rilasciato il primo trailer del nuovo film di aldo, giovanni e giacomo": "2026-12-29"
  },
  "notizie": [
   {
@@ -148,6 +150,22 @@
    "solo_giorno": false,
    "trovata": "2026-12-29T17:11:03+01:00",
    "ts": 1798560300,
+   "etichette": [
+    "trailer"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
+  {
+   "id": "69967594a4ef505d",
+   "titolo": "Magari un’altra volta: rilasciato il primo trailer del nuovo film di Aldo, Giovanni e Giacomo",
+   "link": "https://www.moviemag.it/magari-unaltra-volta-rilasciato-il-primo-trailer-del-nuovo-film-di-aldo-giovanni-e-giacomo/",
+   "testata": "moviemag",
+   "fonte": "Bing News",
+   "data": "2026-12-29T10:19:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-29T18:41:04+01:00",
+   "ts": 1798535940,
    "etichette": [
     "trailer"
    ],
@@ -1394,7 +1412,8 @@
  "coda_riepilogo": [
   "7c96937e9c0e1e40",
   "0575d8d71e16c00b",
-  "cb30d59599d74aa3"
+  "cb30d59599d74aa3",
+  "69967594a4ef505d"
  ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
