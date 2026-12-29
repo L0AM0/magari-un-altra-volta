@@ -64,7 +64,8 @@
   "1dafcf777af77b61": "2026-12-22",
   "4cf6fdfd76a3c755": "2026-12-28",
   "e6d9b00fdd810ff6": "2026-12-28",
-  "7c96937e9c0e1e40": "2026-12-29"
+  "7c96937e9c0e1e40": "2026-12-29",
+  "0575d8d71e16c00b": "2026-12-29"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -131,9 +132,29 @@
   "«comingsoon: scheda del film»: la data d'uscita passa da «n.d.» a «28 gennaio 2027 cast: aldo , giovanni , giacomo , carlo amleto home | fil": "2026-12-22",
   "aldo, giovanni e giacomo tornano con magari un'altra volta: cast e regia": "2026-12-28",
   "quando esce magari un'altra volta?": "2026-12-28",
-  "aldo, giovanni e giacomo tornano dopo quattro anni: il trailer ufficiale di magari un'altra volta potrebbe essere gia una garanzia": "2026-12-29"
+  "aldo, giovanni e giacomo tornano dopo quattro anni: il trailer ufficiale di magari un'altra volta potrebbe essere gia una garanzia": "2026-12-29",
+  "riusciranno aldo, giovanni e giacomo a ritrovare il quarto amico misteriosamente scomparso? magari un'altra volta...": "2026-12-29"
  },
  "notizie": [
+  {
+   "id": "0575d8d71e16c00b",
+   "titolo": "Riusciranno Aldo, Giovanni e Giacomo a ritrovare il quarto amico misteriosamente scomparso? Magari un'altra volta...",
+   "link": "https://www.comingsoon.it/cinema/news/riusciranno-aldo-giovanni-e-giacomo-a-ritrovare-il-quarto-amico/n238845/",
+   "testata": "ComingSoon.it",
+   "fonte": "Bing News",
+   "data": "2026-12-29T05:31:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-29T13:36:10+01:00",
+   "ts": 1798518660,
+   "etichette": [
+    "trailer",
+    "conferma"
+   ],
+   "urgente": false,
+   "date_uscita": [
+    "2027-01-28"
+   ]
+  },
   {
    "id": "7c96937e9c0e1e40",
    "titolo": "Aldo, Giovanni e Giacomo tornano dopo quattro anni: il trailer ufficiale di Magari Un’Altra Volta potrebbe essere già una garanzia",
@@ -1353,7 +1374,8 @@
   }
  },
  "coda_riepilogo": [
-  "7c96937e9c0e1e40"
+  "7c96937e9c0e1e40",
+  "0575d8d71e16c00b"
  ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
