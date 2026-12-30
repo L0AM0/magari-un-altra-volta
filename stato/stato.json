@@ -69,7 +69,8 @@
   "cb30d59599d74aa3": "2026-12-29",
   "69967594a4ef505d": "2026-12-29",
   "183e17b6997b9590": "2026-12-29",
-  "d329b2af77b0e145": "2026-12-30"
+  "d329b2af77b0e145": "2026-12-30",
+  "ab2eca0bbaea35e3": "2026-12-30"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -141,9 +142,29 @@
   "magari un'altra volta: il trailer del nuovo film di aldo giovanni e giacomo": "2026-12-29",
   "magari un'altra volta: rilasciato il primo trailer del nuovo film di aldo, giovanni e giacomo": "2026-12-29",
   "magari un'altra volta: aldo, giovanni e giacomo tornano al cinema, ecco il primo trailer": "2026-12-29",
-  "'magari un'altra volta': il trailer del nuovo film del magico trio": "2026-12-30"
+  "'magari un'altra volta': il trailer del nuovo film del magico trio": "2026-12-30",
+  "aldo, giovanni e giacomo tornano al cinema con magari un'altra volta: le prime immagini dal set": "2026-12-30"
  },
  "notizie": [
+  {
+   "id": "ab2eca0bbaea35e3",
+   "titolo": "Aldo, Giovanni e Giacomo tornano al cinema con Magari un’altra volta: le prime immagini dal set",
+   "link": "https://orgoglionerd.it/magari-un-altra-volta-aldo-giovanni-giacomo/",
+   "testata": "orgoglionerd",
+   "fonte": "Bing News",
+   "data": "2026-12-30T07:39:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-30T15:46:02+01:00",
+   "ts": 1798612740,
+   "etichette": [
+    "trailer",
+    "conferma"
+   ],
+   "urgente": false,
+   "date_uscita": [
+    "2027-01-28"
+   ]
+  },
   {
    "id": "d329b2af77b0e145",
    "titolo": "‘Magari un’altra volta’: il trailer del nuovo film del magico trio",
@@ -1452,7 +1473,8 @@
   }
  },
  "coda_riepilogo": [
-  "d329b2af77b0e145"
+  "d329b2af77b0e145",
+  "ab2eca0bbaea35e3"
  ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
