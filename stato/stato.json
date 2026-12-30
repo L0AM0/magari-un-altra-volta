@@ -70,7 +70,8 @@
   "69967594a4ef505d": "2026-12-29",
   "183e17b6997b9590": "2026-12-29",
   "d329b2af77b0e145": "2026-12-30",
-  "ab2eca0bbaea35e3": "2026-12-30"
+  "ab2eca0bbaea35e3": "2026-12-30",
+  "aa13c676aabb5fff": "2026-12-30"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -143,9 +144,28 @@
   "magari un'altra volta: rilasciato il primo trailer del nuovo film di aldo, giovanni e giacomo": "2026-12-29",
   "magari un'altra volta: aldo, giovanni e giacomo tornano al cinema, ecco il primo trailer": "2026-12-29",
   "'magari un'altra volta': il trailer del nuovo film del magico trio": "2026-12-30",
-  "aldo, giovanni e giacomo tornano al cinema con magari un'altra volta: le prime immagini dal set": "2026-12-30"
+  "aldo, giovanni e giacomo tornano al cinema con magari un'altra volta: le prime immagini dal set": "2026-12-30",
+  "aldo, giovanni e giacomo tornano al cinema con “magari un'altra volta”": "2026-12-30"
  },
  "notizie": [
+  {
+   "id": "aa13c676aabb5fff",
+   "titolo": "Aldo, Giovanni e Giacomo tornano al cinema con “Magari un’altra volta”",
+   "link": "https://www.varesenews.it/2026/12/aldo-giovanni-e-giacomo-tornano-al-cinema-con-magari-unaltra-volta/2785345/",
+   "testata": "VareseNews",
+   "fonte": "Bing News",
+   "data": "2026-12-30T14:29:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-30T23:26:02+01:00",
+   "ts": 1798637340,
+   "etichette": [
+    "conferma"
+   ],
+   "urgente": false,
+   "date_uscita": [
+    "2027-01-28"
+   ]
+  },
   {
    "id": "ab2eca0bbaea35e3",
    "titolo": "Aldo, Giovanni e Giacomo tornano al cinema con Magari un’altra volta: le prime immagini dal set",
@@ -1472,7 +1492,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "aa13c676aabb5fff"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
