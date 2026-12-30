@@ -68,7 +68,8 @@
   "0575d8d71e16c00b": "2026-12-29",
   "cb30d59599d74aa3": "2026-12-29",
   "69967594a4ef505d": "2026-12-29",
-  "183e17b6997b9590": "2026-12-29"
+  "183e17b6997b9590": "2026-12-29",
+  "d329b2af77b0e145": "2026-12-30"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -139,9 +140,29 @@
   "riusciranno aldo, giovanni e giacomo a ritrovare il quarto amico misteriosamente scomparso? magari un'altra volta...": "2026-12-29",
   "magari un'altra volta: il trailer del nuovo film di aldo giovanni e giacomo": "2026-12-29",
   "magari un'altra volta: rilasciato il primo trailer del nuovo film di aldo, giovanni e giacomo": "2026-12-29",
-  "magari un'altra volta: aldo, giovanni e giacomo tornano al cinema, ecco il primo trailer": "2026-12-29"
+  "magari un'altra volta: aldo, giovanni e giacomo tornano al cinema, ecco il primo trailer": "2026-12-29",
+  "'magari un'altra volta': il trailer del nuovo film del magico trio": "2026-12-30"
  },
  "notizie": [
+  {
+   "id": "d329b2af77b0e145",
+   "titolo": "‘Magari un’altra volta’: il trailer del nuovo film del magico trio",
+   "link": "https://www.taxidrivers.it/575610/trailers/magari-unaltra-volta-il-trailer-del-nuovo-film-del-magico-trio.html",
+   "testata": "Taxidrivers.it",
+   "fonte": "Bing News",
+   "data": "2026-12-30T02:49:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-30T10:56:02+01:00",
+   "ts": 1798595340,
+   "etichette": [
+    "trailer",
+    "conferma"
+   ],
+   "urgente": false,
+   "date_uscita": [
+    "2027-01-28"
+   ]
+  },
   {
    "id": "183e17b6997b9590",
    "titolo": "Magari un’altra volta: Aldo, Giovanni e Giacomo tornano al cinema, ecco il primo trailer",
@@ -1430,7 +1451,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "d329b2af77b0e145"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
