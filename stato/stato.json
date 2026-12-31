@@ -71,7 +71,8 @@
   "183e17b6997b9590": "2026-12-29",
   "d329b2af77b0e145": "2026-12-30",
   "ab2eca0bbaea35e3": "2026-12-30",
-  "aa13c676aabb5fff": "2026-12-30"
+  "aa13c676aabb5fff": "2026-12-30",
+  "5b238aef241b52a6": "2026-12-31"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -145,9 +146,26 @@
   "magari un'altra volta: aldo, giovanni e giacomo tornano al cinema, ecco il primo trailer": "2026-12-29",
   "'magari un'altra volta': il trailer del nuovo film del magico trio": "2026-12-30",
   "aldo, giovanni e giacomo tornano al cinema con magari un'altra volta: le prime immagini dal set": "2026-12-30",
-  "aldo, giovanni e giacomo tornano al cinema con “magari un'altra volta”": "2026-12-30"
+  "aldo, giovanni e giacomo tornano al cinema con “magari un'altra volta”": "2026-12-30",
+  "film cinema gennaio 2027: tutte le uscite da vedere": "2026-12-31"
  },
  "notizie": [
+  {
+   "id": "5b238aef241b52a6",
+   "titolo": "Film cinema gennaio 2027: tutte le uscite da vedere",
+   "link": "https://www.lopinionista.it/film-cinema-gennaio-2027-233788.html",
+   "testata": "L'Opinionista",
+   "fonte": "Bing News",
+   "data": "2026-12-31T03:00:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2026-12-31T11:21:00+01:00",
+   "ts": 1798682400,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
   {
    "id": "aa13c676aabb5fff",
    "titolo": "Aldo, Giovanni e Giacomo tornano al cinema con “Magari un’altra volta”",
@@ -1493,7 +1511,8 @@
   }
  },
  "coda_riepilogo": [
-  "aa13c676aabb5fff"
+  "aa13c676aabb5fff",
+  "5b238aef241b52a6"
  ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
