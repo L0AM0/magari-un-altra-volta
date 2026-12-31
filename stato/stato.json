@@ -1531,18 +1531,14 @@
    "letta": true
   }
  },
- "coda_riepilogo": [
-  "aa13c676aabb5fff",
-  "5b238aef241b52a6",
-  "f3baec5f995bb376"
- ],
+ "coda_riepilogo": [],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
  "da_mandare": [],
  "battito": "2026-12-31",
  "versione": 1,
- "ultimo_riepilogo": "2026-12-30",
+ "ultimo_riepilogo": "2026-12-31",
  "letture": {},
  "fonti_lette": [
   "Bing News: titolo e trio",
