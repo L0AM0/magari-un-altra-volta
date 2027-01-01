@@ -73,7 +73,8 @@
   "ab2eca0bbaea35e3": "2026-12-30",
   "aa13c676aabb5fff": "2026-12-30",
   "5b238aef241b52a6": "2026-12-31",
-  "f3baec5f995bb376": "2026-12-31"
+  "f3baec5f995bb376": "2026-12-31",
+  "adf770e4ac502cb3": "2027-01-01"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -149,9 +150,26 @@
   "aldo, giovanni e giacomo tornano al cinema con magari un'altra volta: le prime immagini dal set": "2026-12-30",
   "aldo, giovanni e giacomo tornano al cinema con “magari un'altra volta”": "2026-12-30",
   "film cinema gennaio 2027: tutte le uscite da vedere": "2026-12-31",
-  "aldo, giovanni e giacomo: il trailer di magari un'altra volta": "2026-12-31"
+  "aldo, giovanni e giacomo: il trailer di magari un'altra volta": "2026-12-31",
+  "'magari un'altra volta', il trailer del film con aldo, giovanni e giacomo": "2027-01-01"
  },
  "notizie": [
+  {
+   "id": "adf770e4ac502cb3",
+   "titolo": "‘Magari un’altra volta’, il trailer del film con Aldo, Giovanni e Giacomo",
+   "link": "https://metropolitanmagazine.it/magari-unaltra-volta-il-trailer-del-film-con-aldo-giovanni-e-giacomo/",
+   "testata": "Metropolitan Magazine",
+   "fonte": "Bing News",
+   "data": "2027-01-01T03:20:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2027-01-01T11:41:12+01:00",
+   "ts": 1798770000,
+   "etichette": [
+    "trailer"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
   {
    "id": "f3baec5f995bb376",
    "titolo": "Aldo, Giovanni e Giacomo: il trailer di Magari un'altra volta",
@@ -1531,7 +1549,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "adf770e4ac502cb3"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
