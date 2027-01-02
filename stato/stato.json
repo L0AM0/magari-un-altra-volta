@@ -74,7 +74,8 @@
   "aa13c676aabb5fff": "2026-12-30",
   "5b238aef241b52a6": "2026-12-31",
   "f3baec5f995bb376": "2026-12-31",
-  "adf770e4ac502cb3": "2027-01-01"
+  "adf770e4ac502cb3": "2027-01-01",
+  "25c088f1a74386bc": "2027-01-02"
  },
  "visti_titoli": {
   "aldo, giovanni e giacomo, prime foto dal set di magari un'altra volta": "2026-11-27",
@@ -151,9 +152,26 @@
   "aldo, giovanni e giacomo tornano al cinema con “magari un'altra volta”": "2026-12-30",
   "film cinema gennaio 2027: tutte le uscite da vedere": "2026-12-31",
   "aldo, giovanni e giacomo: il trailer di magari un'altra volta": "2026-12-31",
-  "'magari un'altra volta', il trailer del film con aldo, giovanni e giacomo": "2027-01-01"
+  "'magari un'altra volta', il trailer del film con aldo, giovanni e giacomo": "2027-01-01",
+  "dal nuovo film di «star wars» al ritorno del «signore degli anelli» e di «shrek» passando per aldo, giovanni e giacomo: cosa non perdersi al": "2027-01-02"
  },
  "notizie": [
+  {
+   "id": "25c088f1a74386bc",
+   "titolo": "Dal nuovo film di «Star Wars» al ritorno del «Signore degli anelli» e di «Shrek» passando per Aldo, Giovanni e Giacomo: cosa non perdersi al cinema nel 2027",
+   "link": "https://www.corriere.it/spettacoli/27_gennaio_02/dal-nuovo-film-di-star-wars-al-ritorno-del-signore-degli-anelli-e-di-shrek-passando-per-aldo-giovanni-e-giacomo-cosa-non-68316a7c-2742-452e-80a8-946f92641xlk.shtml",
+   "testata": "Corriere della Sera",
+   "fonte": "Bing News",
+   "data": "2027-01-01T17:00:00+01:00",
+   "solo_giorno": false,
+   "trovata": "2027-01-02T07:21:05+01:00",
+   "ts": 1798819200,
+   "etichette": [
+    "notizia"
+   ],
+   "urgente": false,
+   "date_uscita": []
+  },
   {
    "id": "adf770e4ac502cb3",
    "titolo": "‘Magari un’altra volta’, il trailer del film con Aldo, Giovanni e Giacomo",
@@ -1549,7 +1567,9 @@
    "letta": true
   }
  },
- "coda_riepilogo": [],
+ "coda_riepilogo": [
+  "25c088f1a74386bc"
+ ],
  "avviato": true,
  "creato": "2026-11-27T11:24:34+01:00",
  "giri_falliti": 0,
