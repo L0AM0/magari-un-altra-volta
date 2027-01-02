@@ -1716,8 +1716,8 @@
   }
  },
  "sentinella_worker": {
-  "guardato": "2027-01-02T01:34:39+01:00",
-  "giri_7_giorni": 2023,
-  "ultimo_giro_worker": "2027-01-02T01:30:50+01:00"
+  "guardato": "2027-01-02T08:00:26+01:00",
+  "giri_7_giorni": 2100,
+  "ultimo_giro_worker": "2027-01-02T07:55:50+01:00"
  }
 }
